@@ -1,51 +1,30 @@
-## .NET Core / C# gitignore
-[Bb]in/
-[Oo]bj/
-[Pp]ublish/
-[Dd]ist/
-*.user
-*.userosscache
-*.sln.docstates
-.vs/
-.vscode/
+# Android / Gradle
+src/Printman.Mobile/local.properties
+src/Printman.Mobile/.gradle/
+src/Printman.Mobile/**/build/
+src/Printman.Mobile/.kotlin/
+src/Printman.Mobile/dist/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+
+# IDE / OS
 .idea/
-
-# Windows
+.vscode/
+.DS_Store
 Thumbs.db
-ehthumbs.db
 Desktop.ini
-$RECYCLE.BIN/
+*.swp
+*~
 
-# Test output prints
-*.xps
-
-# Test results / coverage output
-TestResults/
-*.trx
-*.coverage
-coverage.xml
-coverage.cobertura.xml
-*.coveragexml
-*.pdf.tmp
-[Cc]ache/
-
-# Internal tooling
-.agents/*
-!.agents/skills/
-
-# Secrets & credentials
+# Secrets
 .env
 .env.*
 *.pem
 *.key
-*.certSigningRequest
+*.pfx
+*.snk
 credentials.json
 secrets.json
-*.snk
-*.pfx
-
-# OS / editor
-.DS_Store
-*.swp
-*~
-.web-inspector/
