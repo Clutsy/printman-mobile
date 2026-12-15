@@ -3,6 +3,18 @@
 Native Android client for a Printman LAN print server. The app talks directly to the
 Printman HTTP API. It does not use a cloud service, a proxy, or a WebView for its UI.
 
+## Screenshots
+
+The screenshots below are from the app in English.
+
+| Print | Page options |
+| --- | --- |
+| <img src="docs/screenshots/print.png" width="260" alt="Print screen with server, files and print options"> | <img src="docs/screenshots/print-options.png" width="260" alt="Print options with page selection"> |
+
+| Queue | Settings |
+| --- | --- |
+| <img src="docs/screenshots/queue.png" width="260" alt="Queue screen"> | <img src="docs/screenshots/settings.png" width="260" alt="Settings screen"> |
+
 ## Features
 
 - Multiple Printman servers with URL, QR code, and PIN pairing.

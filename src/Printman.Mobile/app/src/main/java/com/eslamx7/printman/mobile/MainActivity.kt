@@ -23,7 +23,7 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        applyEdgeToEdge(binding.root)
+        applyEdgeToEdge(binding.root, binding.bottomNav)
         graph = (application as PrintmanApp).graph
 
         val startTab = savedInstanceState?.getInt(KEY_TAB, R.id.nav_print) ?: R.id.nav_print
