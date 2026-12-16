@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand_primary">#2563EB</color>
+    <color name="brand_on_primary">#FFFFFF</color>
+    <color name="brand_container">#E8F0FF</color>
+    <color name="brand_on_container">#17346E</color>
+    <color name="lane_web">#059669</color>
+    <color name="lane_web_container">#E1F7EF</color>
+    <color name="on_lane">#FFFFFF</color>
+
+    <color name="background">#F3F6FC</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="surface_variant">#EEF3FB</color>
+    <color name="on_surface">#0F172A</color>
+    <color name="on_surface_variant">#52607A</color>
+    <color name="outline">#CBD5E1</color>
+    <color name="outline_soft">#E2E8F0</color>
+
+    <!-- Brand gradients (icon: #3B82F6 -> #1D4ED8) -->
+    <color name="hero_gradient_start">#3B82F6</color>
+    <color name="hero_gradient_end">#1D4ED8</color>
+    <color name="hero_text_primary">#FFFFFF</color>
+    <color name="hero_text_secondary">#DCE8FF</color>
+    <color name="hero_text_error">#FFE4E6</color>
+    <color name="app_gradient_start">#E7F0FF</color>
+    <color name="app_gradient_center">#F3F6FC</color>
+    <color name="app_gradient_end">#EEF4FF</color>
+
+    <color name="status_success">#15803D</color>
+    <color name="status_warning">#B45309</color>
+    <color name="status_error">#B91C1C</color>
+    <color name="status_neutral">#475569</color>
+    <color name="badge_text">#FFFFFF</color>
+
+    <color name="alert_info_bg">#DBEAFE</color>
+    <color name="alert_info_fg">#1E3A8A</color>
+    <color name="alert_warning_bg">#FEF3C7</color>
+    <color name="alert_warning_fg">#78350F</color>
+    <color name="alert_error_bg">#FEE2E2</color>
+    <color name="alert_error_fg">#7F1D1D</color>
+    <color name="alert_success_bg">#DCFCE7</color>
+    <color name="alert_success_fg">#14532D</color>
+</resources>
