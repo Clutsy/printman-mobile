@@ -3,15 +3,16 @@ name: Android APK
 on:
   push:
     branches: [main]
+    tags: ['v*']
   pull_request:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
-    name: Build and test APK
+    name: Build, test and publish APK
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -43,3 +44,14 @@ jobs:
           name: PrintmanMobile-debug
           path: src/Printman.Mobile/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+
+      - name: Publish GitHub release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          cp src/Printman.Mobile/app/build/outputs/apk/debug/app-debug.apk "PrintmanMobile-${VERSION}.apk"
+          gh release create "$GITHUB_REF_NAME" "PrintmanMobile-${VERSION}.apk" \
+            --title "Printman Mobile v${VERSION}" \
+            --notes "Debug APK of the Printman Android client v${VERSION}. Requires Android 6.0 or newer and a Printman server on the same network."

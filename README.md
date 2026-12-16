@@ -57,6 +57,8 @@ src/Printman.Mobile/app/build/outputs/apk/debug/app-debug.apk
 A prebuilt debug APK is kept at `src/Printman.Mobile/dist/PrintmanMobile-1.2.0.apk`
 when it is present locally. The `dist/` folder is ignored by Git.
 
+The release APK is attached to [GitHub Releases](https://github.com/Clutsy/printman-mobile/releases).
+
 ## Tests
 
 ```bash
@@ -70,7 +72,8 @@ and print-service mapping. They do not print to a physical printer.
 
 `.github/workflows/android.yml` builds and tests the app on every push and pull
 request, and uploads the debug APK as a workflow artifact. It can also be started
-manually with `workflow_dispatch`.
+manually with `workflow_dispatch`. Pushing a tag that starts with `v` (for example
+`v1.2.0`) creates a GitHub Release with `PrintmanMobile-<version>.apk` attached.
 
 ## Security and privacy
 
