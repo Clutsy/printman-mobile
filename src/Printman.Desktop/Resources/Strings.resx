@@ -87,11 +87,11 @@
     <comment>Header subtitle</comment>
   </data>
   <data name="Subtitle_Sharing" xml:space="preserve">
-    <value>Sharing {0} printer(s) on IPP :{1}</value>
-    <comment>Header subtitle. {0} count, {1} port</comment>
+    <value>AirPrint and Mopria on port {0}</value>
+    <comment>Header subtitle. {0} IPP port</comment>
   </data>
   <data name="Subtitle_WebUi" xml:space="preserve">
-    <value>Web UI on :{0}</value>
+    <value>Web printing on port {0}</value>
     <comment>Header subtitle. {0} port</comment>
   </data>
   <data name="Starting_Services" xml:space="preserve">
@@ -599,7 +599,7 @@
     <comment>Lane title</comment>
   </data>
   <data name="Lane_NativeHelp" xml:space="preserve">
-    <value>Devices find these printers in their own Print menu. No app, no link. Uses AirPrint and Mopria.</value>
+    <value>Choose which printers appear in the Print menu on nearby devices.</value>
     <comment>Lane help</comment>
   </data>
   <data name="Lane_NativeDevices" xml:space="preserve">
@@ -611,7 +611,7 @@
     <comment>Lane title</comment>
   </data>
   <data name="Lane_WebHelp" xml:space="preserve">
-    <value>Any device opens a web page, picks a file and prints. Scan the code or type the address.</value>
+    <value>On the same Wi-Fi, scan the code or enter the address to print a file.</value>
     <comment>Lane help</comment>
   </data>
   <data name="Lane_On" xml:space="preserve">
@@ -701,5 +701,29 @@
   <data name="A11y_MinimizeToTray" xml:space="preserve">
     <value>Minimize to the system tray: closing the window keeps Printman running in the tray</value>
     <comment>Accessible name</comment>
+  </data>
+  <data name="Nav_Home" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="Nav_Connect" xml:space="preserve">
+    <value>Connect a phone</value>
+  </data>
+  <data name="Nav_Activity" xml:space="preserve">
+    <value>Activity</value>
+  </data>
+  <data name="Nav_Settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="Home_Ready" xml:space="preserve">
+    <value>Ready to share</value>
+  </data>
+  <data name="Home_Web" xml:space="preserve">
+    <value>Web printing</value>
+  </data>
+  <data name="Home_Printer_One" xml:space="preserve">
+    <value>{0} printer shared</value>
+  </data>
+  <data name="Home_Printer_Other" xml:space="preserve">
+    <value>{0} printers shared</value>
   </data>
 </root>

@@ -13,6 +13,11 @@ namespace Printman.Desktop.Views;
 /// </summary>
 public static class AutomationIds
 {
+    public const string NavHome = "main.nav.home";
+    public const string NavConnect = "main.nav.connect";
+    public const string NavActivity = "main.nav.activity";
+    public const string NavSettings = "main.nav.settings";
+
     // Main window: header
     public const string MainOpenWebUi = "main.open-web-ui";
     public const string MainPrimaryAction = "main.primary-action";

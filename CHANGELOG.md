@@ -8,6 +8,10 @@ A rendered version of this file is available at [printman.eslamx.com/changelog](
 
 ## [Unreleased]
 
+### Changed
+- Desktop opens on Home with sharing status and a full-width printer list. Use Connect a phone for browser access, QR codes, and PIN settings. Activity and Settings now have separate views (#45).
+- Browser printing uses the Home colors in both themes. Wide screens show uploads and print settings side by side. The file picker supports keyboard activation (#45).
+
 ## [2.5.0] - 2026-12-08
 
 ### Added

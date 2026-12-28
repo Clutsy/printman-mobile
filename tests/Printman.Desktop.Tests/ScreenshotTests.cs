@@ -89,9 +89,19 @@ public sealed class ScreenshotTests
                         var name = $"main-{variantName}-{(running ? "running" : "stopped")}";
                         window.CaptureRenderedFrame()!.Save(Path.Combine(dir, name + ".png"));
 
+                        foreach (var page in new[] { "Connect", "Activity", "Settings", "Home" })
+                        {
+                            window.FindControl<Avalonia.Controls.Button>(page + "Button")!.RaiseEvent(
+                                new Avalonia.Interactivity.RoutedEventArgs(Avalonia.Controls.Button.ClickEvent));
+                            Dispatcher.UIThread.RunJobs();
+                            window.UpdateLayout();
+                            window.CaptureRenderedFrame()!.Save(Path.Combine(dir, $"{name}-{page}.png"));
+                        }
+
                         if (!running)
                         {
-                            // Browser lane off: greyed out lane body.
+                            window.FindControl<Avalonia.Controls.Button>("ConnectButton")!.RaiseEvent(
+                                new Avalonia.Interactivity.RoutedEventArgs(Avalonia.Controls.Button.ClickEvent));
                             window.FindControl<Avalonia.Controls.ToggleSwitch>("EnableWebUiCheckBox")!.IsChecked = false;
                             Dispatcher.UIThread.RunJobs();
                             window.UpdateLayout();
@@ -99,7 +109,7 @@ public sealed class ScreenshotTests
                         }
                         else
                         {
-                            // Tall window: lanes take the extra height, the activity band stays fixed.
+                            // Tall window gives the printer list more room.
                             window.Width = 1380;
                             window.Height = 1300;
                             Dispatcher.UIThread.RunJobs();

@@ -26,8 +26,8 @@ Turn any USB printer into a **native Wi-Fi printer** for iPhone, iPad, Android, 
 ## ⚡ Quick Start (60 Seconds)
 
 1. **[Download Printman Desktop](#📥-download)** for Windows, macOS, or Linux. Make sure your USB printer already works on that computer.
-2. **Launch and click Start Sharing**, tick the printer(s) you want to share, then click **Start Sharing**. Closing the window minimizes Printman quietly to your system tray or menu bar.
-3. **Print from any device on the same Wi-Fi**, open **Print** in any app and pick **`Printman - <your printer>`**, or scan the QR code to upload documents from the Mobile Web UI.
+2. On **Home**, select the printers to share. Click **Start Sharing**. Closing the window sends Printman to the tray by default.
+3. **Print from any device on the same Wi-Fi**, open **Print** in any app and pick **`Printman - <your printer>`**, or choose **Connect a phone** on Home and scan the QR code.
 
 | Your Device | How to Print |
 | :--- | :--- |
@@ -46,9 +46,10 @@ Turn any USB printer into a **native Wi-Fi printer** for iPhone, iPad, Android, 
 ## 🖥️ Printman Desktop Highlights
 
 - **System Tray & Menu Bar App:** Lives quietly in the background on Windows, macOS, and Linux with instant tray actions (`Open Printman`, `Start Sharing` / `Stop Sharing`, `Open Web UI`, `Copy PIN`, `Check for Updates`, and `Quit`).
-- **Two Print Lanes:** **Native Wireless Printing** (AirPrint and Mopria) with a tick-one-by-one printer checklist and live refresh, and **Browser Printing** (web page and QR code). Each lane has its own switch, and Start Sharing runs the lanes that are on.
+- **Home** shows sharing status and printer selection. **Connect a phone** controls browser printing, the port, and the PIN. Each print method has its own switch.
 - **QR Code, PIN & Browser Web UI:** Built-in LAN Web UI with instant QR code, masked tray PIN (`Copy PIN` without exposing digits on screen), and `Open Web UI` in your default browser.
 - **IPP Addresses in the Printer List:** Each shared printer shows its IPP address with one-click `Copy URL`, plus a host selector across LAN IPs and `.local` mDNS hostnames.
+- **Settings** groups black and white printing, tray behavior, launch at login, and automatic sharing.
 - **Live Activity & Startup Diagnostics:** Real-time print job activity log plus actionable Windows firewall or Linux/macOS CUPS setup guidance.
 - **Built-in Update Checker:** Checks GitHub Releases on demand (or quietly at startup) from the **About** dialog.
 

@@ -6,6 +6,14 @@ namespace Printman.Desktop.Themes;
 /// </summary>
 public static class ThemeKeys
 {
+    public const string HomeCanvas = "HomeCanvasBrush";
+    public const string HomeInk = "HomeInkBrush";
+    public const string HomeSurface = "HomeSurfaceBrush";
+    public const string HomeAccent = "HomeAccentBrush";
+    public const string HomeOnAccent = "HomeOnAccentBrush";
+    public const string HomeWash = "HomeWashBrush";
+    public const string HomeBorder = "HomeBorderBrush";
+
     public const string StatusNeutral = "StatusNeutralBrush";
     public const string StatusNeutralForeground = "StatusNeutralForegroundBrush";
     public const string StatusSuccess = "StatusSuccessBrush";

@@ -12,6 +12,14 @@
     <ResourceDictionary.ThemeDictionaries>
 
         <ResourceDictionary x:Key="Light">
+            <SolidColorBrush x:Key="HomeCanvasBrush" Color="#F5F7FB" />
+            <SolidColorBrush x:Key="HomeSurfaceBrush" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="HomeInkBrush" Color="#112D4E" />
+            <SolidColorBrush x:Key="HomeBorderBrush" Color="#D6E1EF" />
+            <SolidColorBrush x:Key="HomeWashBrush" Color="#E6EFFB" />
+            <SolidColorBrush x:Key="HomeAccentBrush" Color="#3465A1" />
+            <SolidColorBrush x:Key="HomeOnAccentBrush" Color="#FFFFFF" />
+
             <!-- Status badge: fill / text on fill -->
             <SolidColorBrush x:Key="StatusNeutralBrush" Color="#475569" />
             <SolidColorBrush x:Key="StatusNeutralForegroundBrush" Color="#FFFFFF" />
@@ -45,6 +53,14 @@
         </ResourceDictionary>
 
         <ResourceDictionary x:Key="Dark">
+            <SolidColorBrush x:Key="HomeCanvasBrush" Color="#101B29" />
+            <SolidColorBrush x:Key="HomeSurfaceBrush" Color="#192B40" />
+            <SolidColorBrush x:Key="HomeInkBrush" Color="#EDF4FC" />
+            <SolidColorBrush x:Key="HomeBorderBrush" Color="#344B65" />
+            <SolidColorBrush x:Key="HomeWashBrush" Color="#213C5C" />
+            <SolidColorBrush x:Key="HomeAccentBrush" Color="#B6D6FA" />
+            <SolidColorBrush x:Key="HomeOnAccentBrush" Color="#112D4E" />
+
             <SolidColorBrush x:Key="StatusNeutralBrush" Color="#94A3B8" />
             <SolidColorBrush x:Key="StatusNeutralForegroundBrush" Color="#0F172A" />
             <SolidColorBrush x:Key="StatusSuccessBrush" Color="#4ADE80" />

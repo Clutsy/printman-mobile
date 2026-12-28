@@ -9,6 +9,15 @@ namespace Printman.Desktop.Resources;
 /// </summary>
 public static class Strings
 {
+    public static string Nav_Home => Loc.Get(nameof(Nav_Home));
+    public static string Nav_Connect => Loc.Get(nameof(Nav_Connect));
+    public static string Nav_Activity => Loc.Get(nameof(Nav_Activity));
+    public static string Nav_Settings => Loc.Get(nameof(Nav_Settings));
+    public static string Home_Ready => Loc.Get(nameof(Home_Ready));
+    public static string Home_Web => Loc.Get(nameof(Home_Web));
+    public static string Home_Printer_One => Loc.Get(nameof(Home_Printer_One));
+    public static string Home_Printer_Other => Loc.Get(nameof(Home_Printer_Other));
+
     /// <summary>Printman - Wireless Printer Sharing &amp; Web Print Server</summary>
     public static string Main_WindowTitle => Loc.Get(nameof(Main_WindowTitle));
 
@@ -66,10 +75,10 @@ public static class Strings
     /// <summary>Failed to start. Check details below.</summary>
     public static string Subtitle_Error => Loc.Get(nameof(Subtitle_Error));
 
-    /// <summary>Sharing {0} printer(s) on IPP :{1}</summary>
+    /// <summary>AirPrint and Mopria on port {0}</summary>
     public static string Subtitle_Sharing => Loc.Get(nameof(Subtitle_Sharing));
 
-    /// <summary>Web UI on :{0}</summary>
+    /// <summary>Web printing on port {0}</summary>
     public static string Subtitle_WebUi => Loc.Get(nameof(Subtitle_WebUi));
 
     /// <summary>Starting HTTP, IPP, and mDNS services...</summary>
@@ -450,7 +459,7 @@ public static class Strings
     /// <summary>Native Wireless Printing</summary>
     public static string Lane_NativeTitle => Loc.Get(nameof(Lane_NativeTitle));
 
-    /// <summary>Devices find these printers in their own Print menu. No app, no link. Uses AirPrint and Mopria.</summary>
+    /// <summary>Choose which printers appear in the Print menu on nearby devices.</summary>
     public static string Lane_NativeHelp => Loc.Get(nameof(Lane_NativeHelp));
 
     /// <summary>iPhone, iPad, Mac, Android, ChromeOS</summary>
@@ -459,7 +468,7 @@ public static class Strings
     /// <summary>Browser Printing</summary>
     public static string Lane_WebTitle => Loc.Get(nameof(Lane_WebTitle));
 
-    /// <summary>Any device opens a web page, picks a file and prints. Scan the code or type the address.</summary>
+    /// <summary>On the same Wi-Fi, scan the code or enter the address to print a file.</summary>
     public static string Lane_WebHelp => Loc.Get(nameof(Lane_WebHelp));
 
     /// <summary>On</summary>

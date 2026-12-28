@@ -28,6 +28,11 @@ public sealed class ThemeTests
     /// <summary>Every text brush and the fill it sits on.</summary>
     private static readonly (string Foreground, string Background)[] TextPairs =
     [
+        (ThemeKeys.HomeInk, ThemeKeys.HomeSurface),
+        (ThemeKeys.HomeInk, ThemeKeys.HomeCanvas),
+        (ThemeKeys.HomeInk, ThemeKeys.HomeWash),
+        (ThemeKeys.HomeAccent, ThemeKeys.HomeWash),
+        (ThemeKeys.HomeOnAccent, ThemeKeys.HomeAccent),
         (ThemeKeys.StatusNeutralForeground, ThemeKeys.StatusNeutral),
         (ThemeKeys.StatusSuccessForeground, ThemeKeys.StatusSuccess),
         (ThemeKeys.StatusWarningForeground, ThemeKeys.StatusWarning),

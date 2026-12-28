@@ -32,14 +32,15 @@ jobs:
       - name: Test with coverage
         run: dotnet test --project tests/Printman.Tests/Printman.Tests.csproj --no-build --configuration Release --coverage --coverage-output-format cobertura --coverage-settings coverage.runsettings
 
-      - name: Test Desktop UI
-        run: dotnet test --project tests/Printman.Desktop.Tests/Printman.Desktop.Tests.csproj --no-build --configuration Release
-
+      # Generate the summary before desktop checks so their failures cannot suppress it.
       - name: Enforce coverage ratchet
         id: coverage
         continue-on-error: true
         shell: pwsh
         run: ./eng/check-coverage.ps1
+
+      - name: Test Desktop UI
+        run: dotnet test --project tests/Printman.Desktop.Tests/Printman.Desktop.Tests.csproj --no-build --configuration Release
 
       # Sticky coverage report on the PR so pass/fail is visible without opening logs.
       - name: Comment coverage report

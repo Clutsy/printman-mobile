@@ -324,12 +324,12 @@ public partial class MainWindow
         foreach (var printer in printers)
         {
             var name = printer.Name;
-            var cb = new CheckBox { Content = name, Tag = name };
+            var cb = new CheckBox { Content = name, Tag = name, FontSize = 15, FontWeight = FontWeight.SemiBold };
             AutomationProperties.SetAutomationId(cb, UniqueId(AutomationIds.SettingsPrinter(name), usedIds));
             AutomationProperties.SetName(cb, Loc.Format(nameof(Strings.A11y_SharePrinter), name));
             cb.IsCheckedChanged += (_, _) => OnPrinterCheckChanged(cb);
 
-            var tag = new TextBlock { FontSize = 11.5, VerticalAlignment = VerticalAlignment.Center };
+            var tag = new TextBlock { FontSize = 13, VerticalAlignment = VerticalAlignment.Center };
             tag.Bind(TextBlock.ForegroundProperty, this.GetResourceObservable(ThemeKeys.TextMuted));
             var dot = new Ellipse { Width = 8, Height = 8, IsVisible = false, VerticalAlignment = VerticalAlignment.Center };
             dot.Bind(Shape.FillProperty, this.GetResourceObservable(ThemeKeys.StatusSuccess));
@@ -341,7 +341,7 @@ public partial class MainWindow
             var address = new SelectableTextBlock
             {
                 FontFamily = new FontFamily("Consolas,Menlo,monospace"),
-                FontSize = 11.5,
+                FontSize = 13,
                 FlowDirection = FlowDirection.LeftToRight,
                 VerticalAlignment = VerticalAlignment.Center
             };
@@ -371,22 +371,37 @@ public partial class MainWindow
 
             var grid = new Grid
             {
-                ColumnDefinitions = ColumnDefinitions.Parse("*,150"),
+                ColumnDefinitions = ColumnDefinitions.Parse("Auto,*,150"),
                 RowDefinitions = RowDefinitions.Parse("Auto,Auto"),
                 ColumnSpacing = 10
             };
-            Grid.SetColumn(tagPanel, 1);
+            var printerIcon = new Border
+            {
+                Child = NewIcon("IconPrinter"),
+                Width = 36,
+                Height = 36,
+                CornerRadius = new CornerRadius(10),
+                VerticalAlignment = VerticalAlignment.Center
+            };
+            printerIcon.Bind(Border.BackgroundProperty, this.GetResourceObservable(ThemeKeys.HomeWash));
+            Grid.SetRowSpan(printerIcon, 2);
+            grid.Children.Add(printerIcon);
+            Grid.SetColumn(cb, 1);
+            Grid.SetColumn(tagPanel, 2);
             grid.Children.Add(cb);
             grid.Children.Add(tagPanel);
-            var addressLine = new StackPanel { Orientation = Orientation.Horizontal };
+            var addressLine = new Grid { ColumnDefinitions = ColumnDefinitions.Parse("*,Auto") };
+            address.TextWrapping = TextWrapping.Wrap;
+            Grid.SetColumn(copy, 1);
             addressLine.Children.Add(address);
             addressLine.Children.Add(copy);
+            Grid.SetColumn(addressLine, 1);
             Grid.SetRow(addressLine, 1);
             grid.Children.Add(addressLine);
 
             var border = new Border
             {
-                Padding = new Thickness(12, 6),
+                Padding = new Thickness(14, 10),
                 BorderThickness = new Thickness(0, first ? 0 : 1, 0, 0),
                 Child = grid
             };
@@ -715,6 +730,8 @@ public partial class MainWindow
         bool pinOk = CommitPin();
         if (!portOk || !pinOk)
         {
+            ShowPage(ConnectButton);
+            (portOk ? CustomPinTextBox : WebPortTextBox).Focus();
             ApplyRestartButton.IsEnabled = true;
             return;
         }

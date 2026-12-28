@@ -314,8 +314,8 @@ public sealed class LocalizationTests
 
                     window.UpdateLayout();
                     double rtlX = primary.TranslatePoint(new Point(0, 0), window)!.Value.X;
-                    Assert.IsGreaterThan(window.Bounds.Width / 2, ltrX, "Primary action sits at the end (right) in LTR.");
-                    Assert.IsLessThan(window.Bounds.Width / 2, rtlX, "Primary action mirrors to the start (left) in RTL.");
+                    Assert.IsLessThan(window.Bounds.Width / 2, ltrX, "Actions start on the left in LTR.");
+                    Assert.IsGreaterThan(window.Bounds.Width / 2, rtlX, "Actions mirror to the right in RTL.");
                 }
 
                 Dispatcher.UIThread.RunJobs();

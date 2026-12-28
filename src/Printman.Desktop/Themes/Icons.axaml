@@ -7,6 +7,7 @@
         Icon buttons use Classes="iconButton": a 32 by 32 hit target with no frame until hover.
     -->
     <Styles.Resources>
+        <StreamGeometry x:Key="IconPrinter">M4 5V1.5h8V5 M4 11H1.5V5h13v6H12 M4 9h8v5H4Z M11.5 7h1</StreamGeometry>
         <StreamGeometry x:Key="IconCopy">M7 5.5h5A1.5 1.5 0 0 1 13.5 7v5A1.5 1.5 0 0 1 12 13.5H7A1.5 1.5 0 0 1 5.5 12V7A1.5 1.5 0 0 1 7 5.5Z M10.5 3.5V3.25A1.25 1.25 0 0 0 9.25 2h-4.5A1.25 1.25 0 0 0 3.5 3.25v4.5A1.25 1.25 0 0 0 4.75 9H5</StreamGeometry>
         <StreamGeometry x:Key="IconOpenExternal">M7 3.5H4.5A1.5 1.5 0 0 0 3 5v6.5A1.5 1.5 0 0 0 4.5 13H11a1.5 1.5 0 0 0 1.5-1.5V9 M9.5 2.5h4v4 M13.5 2.5L7.5 8.5</StreamGeometry>
         <StreamGeometry x:Key="IconLock">M5.5 7h5A1.5 1.5 0 0 1 12 8.5v4a1.5 1.5 0 0 1-1.5 1.5h-5A1.5 1.5 0 0 1 4 12.5v-4A1.5 1.5 0 0 1 5.5 7Z M5.5 7V5a2.5 2.5 0 0 1 5 0v2</StreamGeometry>

@@ -339,8 +339,25 @@ public sealed class MainWindowSettingsUiTests
                 Dispatcher.UIThread.RunJobs();
                 Assert.IsTrue(restartBar.IsVisible, "A server-affecting change shows the restart bar while running.");
 
-                // Apply hides the bar and restarts the server.
+                // Invalid connection fields must be visible when Apply is used on another page.
                 var applyBtn = window.FindControl<Button>("ApplyRestartButton")!;
+                Navigate(window, "ConnectButton");
+                var portBox = window.FindControl<TextBox>("WebPortTextBox")!;
+                portBox.Text = "65536";
+                Navigate(window, "HomeButton");
+                Navigate(window, "ApplyRestartButton");
+                Assert.IsTrue(window.FindControl<TextBlock>("PortValidationText")!.IsEffectivelyVisible);
+                Assert.IsTrue(restartBar.IsVisible);
+                portBox.Text = port.ToString();
+                var pinBox = window.FindControl<TextBox>("CustomPinTextBox")!;
+                pinBox.Text = "12";
+                Navigate(window, "SettingsButton");
+                Navigate(window, "ApplyRestartButton");
+                Assert.IsTrue(window.FindControl<TextBlock>("ValidationNoticeText")!.IsEffectivelyVisible);
+                Assert.IsTrue(restartBar.IsVisible);
+                pinBox.Text = "234567";
+
+                // Apply hides the bar and restarts the server.
                 applyBtn.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                 WaitUntil(() => !restartBar.IsVisible, TimeSpan.FromSeconds(10));
 
@@ -637,15 +654,26 @@ public sealed class MainWindowSettingsUiTests
             .Single(b => Avalonia.Automation.AutomationProperties.GetAutomationId(b) == id);
 
     [TestMethod]
-    public Task MainWindow_ShowsBothLanesAndGeneralByDefault_WithoutAnyClick() => WithWindow(new Settings(), (window, _, _) =>
+    public Task Home_NavigationKeepsOneWindowAndPreservesControls() => WithWindow(new Settings(), (window, _, _) =>
     {
-        Assert.IsNull(window.FindControl<Button>("OpenSettingsButton"), "There is no Settings toggle.");
-        Assert.AreEqual(0, window.OwnedWindows.Count, "Settings never opens a second window.");
-
-        foreach (var id in new[] { AutomationIds.SettingsGroupNative, AutomationIds.SettingsGroupWeb, AutomationIds.SettingsGroupGeneral })
-        {
-            Assert.IsTrue(GroupById(window, id).IsEffectivelyVisible, id + " shows on the main window.");
-        }
+        var home = GroupById(window, AutomationIds.SettingsGroupNative);
+        var connection = GroupById(window, AutomationIds.SettingsGroupWeb);
+        var options = GroupById(window, AutomationIds.SettingsGroupGeneral);
+        Assert.IsTrue(home.IsEffectivelyVisible);
+        Assert.IsFalse(connection.IsEffectivelyVisible);
+        Assert.IsFalse(options.IsEffectivelyVisible);
+        Navigate(window, "ConnectButton");
+        Assert.IsTrue(connection.IsEffectivelyVisible);
+        Assert.IsFalse(home.IsEffectivelyVisible);
+        Navigate(window, "SettingsButton");
+        Assert.IsTrue(options.IsEffectivelyVisible);
+        Assert.IsFalse(connection.IsEffectivelyVisible);
+        Navigate(window, "ActivityButton");
+        Assert.IsTrue(window.FindControl<Control>("ActivityLogPanel")!.IsEffectivelyVisible);
+        Navigate(window, "HomeButton");
+        Assert.IsTrue(home.IsEffectivelyVisible);
+        Assert.IsFalse(options.IsEffectivelyVisible);
+        Assert.AreEqual(0, window.OwnedWindows.Count);
 
         var texts = window.GetLogicalDescendants().OfType<TextBlock>().Select(t => t.Text).ToList();
         CollectionAssert.Contains(texts, "Native Wireless Printing");
@@ -779,39 +807,31 @@ public sealed class MainWindowSettingsUiTests
 
     private static double Top(Control c, Control root) => c.TranslatePoint(new Point(0, 0), root)!.Value.Y;
 
-    [TestMethod]
-    public Task Layout_GeneralIsAtTheBottom_LanesSplitEvenly_ActivityBandIsFixed() => WithWindow(new Settings(), (window, _, _) =>
+    private static void Navigate(MainWindow window, string name)
     {
-        window.Width = 1380;
-        window.Height = 940;
+        window.FindControl<Button>(name)!.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         Dispatcher.UIThread.RunJobs();
         window.UpdateLayout();
+    }
 
+    [TestMethod]
+    public Task Home_FitsSmallScreensAndGrowsPrinterList() => WithWindow(new Settings(), (window, _, _) =>
+    {
+        window.Width = 800;
+        window.Height = 650;
+        Dispatcher.UIThread.RunJobs();
+        window.UpdateLayout();
+        Assert.IsTrue(window.MinWidth <= 800 && window.MinHeight <= 650);
         var native = GroupById(window, AutomationIds.SettingsGroupNative);
-        var web = GroupById(window, AutomationIds.SettingsGroupWeb);
-        var general = GroupById(window, AutomationIds.SettingsGroupGeneral);
-        var activity = window.FindControl<TextBlock>("ActivityEmptyText")!.GetLogicalAncestors().OfType<Border>().First();
-        var footer = window.FindControl<TextBlock>("FooterStatusText")!.GetLogicalAncestors().OfType<Border>().First();
-
-        Assert.IsTrue(Math.Abs(native.Bounds.Width - web.Bounds.Width) < 1.5, "The two lanes split 50 and 50.");
-        Assert.IsTrue(Top(general, window) > Top(activity, window), "General is below the activity log.");
-        Assert.IsTrue(Top(footer, window) > Top(general, window), "General is just above the footer.");
-        Assert.IsTrue(Top(general, window) > Top(native, window) + native.Bounds.Height - 1, "General is below both lanes.");
-        Assert.IsTrue(general.Bounds.Width > native.Bounds.Width + web.Bounds.Width, "General spans the full width.");
-
-        var defaultActivity = activity.Bounds.Height;
-        var defaultLane = native.Bounds.Height;
-
-        window.Height = 1100;
+        Assert.IsTrue(native.Bounds.Width > 700);
+        Assert.IsTrue(Top(native, window) > Top(window.FindControl<Button>("PrimaryActionButton")!, window));
+        var height = native.Bounds.Height;
+        window.Height = 1000;
         Dispatcher.UIThread.RunJobs();
         window.UpdateLayout();
-        Assert.AreEqual(defaultActivity, activity.Bounds.Height, 0.5, "The activity log does not grow with the window.");
-        Assert.IsTrue(native.Bounds.Height > defaultLane + 150, "The lanes take the extra height.");
-
-        window.Height = window.MinHeight;
-        Dispatcher.UIThread.RunJobs();
-        window.UpdateLayout();
-        Assert.AreEqual(defaultActivity, activity.Bounds.Height, 0.5, "The activity log does not shrink with the window.");
+        Assert.IsTrue(native.Bounds.Height > height + 200);
+        Navigate(window, "ConnectButton");
+        Assert.IsTrue(GroupById(window, AutomationIds.SettingsGroupWeb).Bounds.Width > 700);
     });
 
     [TestMethod]
@@ -835,6 +855,7 @@ public sealed class MainWindowSettingsUiTests
             Assert.IsFalse(string.IsNullOrWhiteSpace(Avalonia.Automation.AutomationProperties.GetName(button)));
         }
 
+        Navigate(window, "ConnectButton");
         // QR code on top and centered. Settings in one centered row under it. Address row last.
         window.UpdateLayout();
         var port = window.FindControl<TextBox>("WebPortTextBox")!;
@@ -987,10 +1008,10 @@ public sealed class MainWindowSettingsUiTests
     [TestMethod]
     public Task DefaultAndMinimumSize_FitTheContent_WithSpare() => WithWindow(new Settings(), (window, _, _) =>
     {
-        Assert.AreEqual(1380, window.Width);
-        Assert.AreEqual(940, window.Height);
-        Assert.AreEqual(1200, window.MinWidth);
-        Assert.AreEqual(900, window.MinHeight);
+        Assert.AreEqual(930, window.Width);
+        Assert.AreEqual(780, window.Height);
+        Assert.AreEqual(760, window.MinWidth);
+        Assert.AreEqual(650, window.MinHeight);
 
         var scroller = window.FindControl<ScrollViewer>("RootScroller")!;
         foreach (var (w, h) in new[] { (window.Width, window.Height), (window.MinWidth, window.MinHeight) })
@@ -1000,23 +1021,47 @@ public sealed class MainWindowSettingsUiTests
             Dispatcher.UIThread.RunJobs();
             window.UpdateLayout();
             Assert.IsTrue(scroller.Extent.Height <= scroller.Viewport.Height + 0.5,
-                $"No scroll at {w}x{h}: content {scroller.Extent.Height}, viewport {scroller.Viewport.Height}.");
+                $"No scroll at {w}x{h}: content {scroller.Extent.Height}, viewport {scroller.Viewport.Height}, " +
+                $"hero {window.FindControl<Border>("HomeHero")!.Bounds.Height}, printers {GroupById(window, AutomationIds.SettingsGroupNative).Bounds.Height}.");
         }
+
+        foreach (var page in new[] { "ActivityButton", "SettingsButton", "HomeButton", "ConnectButton" })
+        {
+            Navigate(window, page);
+            Assert.IsTrue(scroller.Extent.Height <= scroller.Viewport.Height + 0.5,
+                $"{page}: content {scroller.Extent.Height}, viewport {scroller.Viewport.Height}.");
+        }
+        Navigate(window, "HomeButton");
 
         // Below the minimum the scroll fallback takes over.
         window.MinHeight = 0;
-        window.Height = 600;
+        window.Height = 450;
         Dispatcher.UIThread.RunJobs();
         window.UpdateLayout();
         Assert.IsTrue(scroller.Extent.Height > scroller.Viewport.Height, "Below the minimum the page scrolls.");
     });
 
     [TestMethod]
-    public Task Lanes_BalanceInHeight_AtDefaultSize() => WithWindow(new Settings(), (window, _, _) =>
+    public Task Home_LongPrinterListScrollsInsideItsPanel() => WithWindow(new Settings(), (window, _, _) =>
+    {
+        window.Width = window.MinWidth;
+        window.Height = window.MinHeight;
+        Dispatcher.UIThread.RunJobs();
+        window.UpdateLayout();
+        var root = window.FindControl<ScrollViewer>("RootScroller")!;
+        var list = window.FindControl<StackPanel>("PrintersListPanel")!.GetLogicalAncestors().OfType<ScrollViewer>().First();
+        Assert.IsTrue(list.Extent.Height > list.Viewport.Height && list.Viewport.Height >= 64);
+        Assert.IsTrue(root.Extent.Height <= root.Viewport.Height + 0.5);
+    }, Enumerable.Range(1, 20).Select(i => ($"Printer {i}", i == 1)).ToArray());
+
+    [TestMethod]
+    public Task ConnectionPage_FitsAtDefaultSize() => WithWindow(new Settings(), (window, _, _) =>
     {
         var native = GroupById(window, AutomationIds.SettingsGroupNative);
         var web = GroupById(window, AutomationIds.SettingsGroupWeb);
-        Assert.AreEqual(native.Bounds.Height, web.Bounds.Height, 0.5, "Both lanes share one row height.");
+        Navigate(window, "ConnectButton");
+        Assert.IsFalse(native.IsEffectivelyVisible);
+        Assert.IsTrue(web.IsEffectivelyVisible);
         var body = window.FindControl<Control>("WebBody")!;
         var free = web.Bounds.Height - (body.TranslatePoint(new Point(0, body.Bounds.Height), web)!.Value.Y) - 14;
         Assert.IsTrue(free is >= -0.5 and <= 200, "The browser lane fills its height with at most 200px spare (the window adds headroom): " + free);
