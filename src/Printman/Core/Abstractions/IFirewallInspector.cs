@@ -1,3 +1,5 @@
+using Printman.Core.Models;
+
 namespace Printman.Core.Abstractions;
 
 /// <summary>
@@ -11,4 +13,7 @@ public interface IFirewallInspector
     /// empty when everything looks allowed or the state cannot be determined confidently.
     /// </summary>
     IReadOnlyList<string> CheckInboundAccess(int tcpPort, bool needsMdns);
+
+    FirewallReport Inspect(int tcpPort, bool needsMdns) =>
+        new(CheckInboundAccess(tcpPort, needsMdns), false, false);
 }

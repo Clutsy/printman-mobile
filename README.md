@@ -87,7 +87,10 @@ Grab the latest standalone release from [**GitHub Releases**](https://github.com
 <details>
 <summary><strong>OS Setup & Firewall Notes (Windows, Linux/Pi, macOS)</strong></summary>
 
-- **Windows:** Launch `printman-desktop.exe` (or run `printman.exe share`). On first run, approve the Windows Firewall prompt for **Private** networks. If devices still cannot discover the printer, Printman displays the exact `netsh` rules needed.
+- **Windows:** Launch `printman-desktop.exe` (or run `printman.exe share`). On first run, approve the Windows Firewall prompt for **Private** networks. If rules are missing, the desktop notice offers **Copy commands** and **Run as admin**.
+  - Hover over **Copy commands** to inspect the rules. Paste them into an administrator PowerShell window if you prefer manual setup.
+  - **Run as admin** requests Windows approval for each missing rule. The rules apply only to Printman on private networks. They cover the current IPP port and active mDNS discovery.
+  - If Windows already blocks Printman, review the block in Windows Firewall. Printman does not remove block rules or change the network profile.
 - **Linux / Raspberry Pi:** Printman talks to your local **CUPS** print system. Install and start CUPS if it is not already installed:
   - **Debian / Ubuntu / Raspberry Pi OS:** `sudo apt install cups cups-filters && sudo systemctl enable --now cups`
   - **Fedora / RHEL:** `sudo dnf install cups cups-filters && sudo systemctl enable --now cups`

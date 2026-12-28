@@ -1006,6 +1006,30 @@ public sealed class MainWindowSettingsUiTests
     });
 
     [TestMethod]
+    public Task Firewall_CompactActionsPreserveOtherWarnings() => WithWindow(new Settings(), (window, _, _) =>
+    {
+        window.Width = window.MinWidth;
+        window.Height = window.MinHeight;
+        var info = new ServerRuntimeInfo
+        {
+            SharingEnabled = true, IppPort = 8631, MdnsActive = true,
+            Firewall = new FirewallReport(["[FIREWALL] test", "netsh untrusted"], true, true),
+            Warnings = ["Printer unavailable", "[FIREWALL] test", "netsh untrusted"]
+        };
+        window.PreviewConnectionInfo(info);
+        Dispatcher.UIThread.RunJobs();
+        window.UpdateLayout();
+        var notice = window.FindControl<Border>("FirewallBanner")!;
+        Assert.IsTrue(notice.IsEffectivelyVisible);
+        Assert.IsTrue(notice.Bounds.Height is > 0 and <= 54);
+        Assert.AreEqual("Printer unavailable", window.FindControl<TextBlock>("AlertBodyText")!.Text);
+        Assert.IsTrue(window.FindControl<Button>("CopyFirewallButton")!.IsEffectivelyVisible);
+        Assert.IsTrue(window.FindControl<Button>("RunFirewallButton")!.IsEffectivelyVisible);
+        window.PreviewConnectionInfo(info with { Warnings = [], Firewall = FirewallReport.Empty });
+        Assert.IsFalse(notice.IsVisible);
+    });
+
+    [TestMethod]
     public Task DefaultAndMinimumSize_FitTheContent_WithSpare() => WithWindow(new Settings(), (window, _, _) =>
     {
         Assert.AreEqual(930, window.Width);

@@ -116,12 +116,27 @@ public sealed class ScreenshotTests
                             window.UpdateLayout();
                             window.CaptureRenderedFrame()!.Save(Path.Combine(dir, $"main-{variantName}-running-tall-1380x1300.png"));
 
+                            var about = new AboutWindow { RequestedThemeVariant = variant };
+                            about.Show(window);
+                            Dispatcher.UIThread.RunJobs();
+                            about.UpdateLayout();
+                            about.CaptureRenderedFrame()!.Save(Path.Combine(dir, $"about-{variantName}.png"));
+                            about.Close();
+
                             // Smallest allowed window.
                             window.Width = window.MinWidth;
                             window.Height = window.MinHeight;
                             Dispatcher.UIThread.RunJobs();
                             window.UpdateLayout();
                             window.CaptureRenderedFrame()!.Save(Path.Combine(dir, $"main-{variantName}-running-min-size.png"));
+                            window.PreviewConnectionInfo(RunningInfo() with
+                            {
+                                Firewall = new FirewallReport(["[FIREWALL] test"], true, true),
+                                Warnings = ["[FIREWALL] test"]
+                            });
+                            Dispatcher.UIThread.RunJobs();
+                            window.UpdateLayout();
+                            window.CaptureRenderedFrame()!.Save(Path.Combine(dir, $"firewall-{variantName}.png"));
                         }
                     }
                     finally

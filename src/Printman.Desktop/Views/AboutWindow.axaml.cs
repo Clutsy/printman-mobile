@@ -39,13 +39,13 @@ public partial class AboutWindow : Window
     {
         if (result == null)
         {
-            UpdateStatusText.Text = Loc.Format(nameof(Strings.About_CurrentVersion), AppMetadata.Version);
+            UpdateStatusText.Text = Strings.About_Updates;
             OpenUpdateButton.IsVisible = false;
             _pendingUpdateUrl = null;
             return;
         }
 
-        UpdateStatusText.Text = result.Message ?? Loc.Format(nameof(Strings.About_CurrentVersion), AppMetadata.Version);
+        UpdateStatusText.Text = result.Message ?? Strings.About_Updates;
         if (result.Status == UpdateCheckStatus.UpdateAvailable)
         {
             _pendingUpdateUrl = result.DownloadUrl ?? result.ReleaseUrl ?? AppMetadata.ReleasesUrl;

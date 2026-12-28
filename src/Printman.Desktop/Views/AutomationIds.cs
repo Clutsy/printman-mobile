@@ -24,6 +24,9 @@ public static class AutomationIds
     public const string MainStatusBadge = "main.status-badge";
     public const string MainSubtitle = "main.subtitle";
 
+    public const string FirewallCopy = "main.firewall.copy";
+    public const string FirewallRun = "main.firewall.run";
+
     // Main window: alert banner
     public const string MainAlertTitle = "main.alert.title";
     public const string MainAlertBody = "main.alert.body";

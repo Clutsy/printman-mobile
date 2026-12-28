@@ -148,6 +148,7 @@ public partial class MainWindow : Window
     public void PreviewConnectionInfo(ServerRuntimeInfo info)
     {
         _previewRunning = true;
+        UpdateAlertBanner(DesktopServerState.Running, info);
         _activeRuntimeInfo = info;
         UpdateConnectionPanels(DesktopServerState.Running, info);
         UpdateFooterStatus(DesktopServerState.Running, info);
@@ -453,6 +454,7 @@ public partial class MainWindow : Window
     private void UpdateAlertBanner(DesktopServerState state, ServerRuntimeInfo? info)
     {
         _alertCopyCommand = null;
+        UpdateFirewallBanner(state == DesktopServerState.Running ? info : null);
 
         if (state == DesktopServerState.CupsUnavailable && _serverManager.CupsDiagnosticLines.Count > 0)
         {
@@ -486,12 +488,13 @@ public partial class MainWindow : Window
             return;
         }
 
-        if (state == DesktopServerState.Running && info != null && info.Warnings.Count > 0)
+        // Startup appends firewall hints to the CLI diagnostics. Only show unrelated notes here.
+        if (state == DesktopServerState.Running && info != null && info.Warnings.Count > info.Firewall.Hints.Count)
         {
             AlertBanner.IsVisible = true;
             ApplyAlertStyle(ThemeKeys.AlertWarningBackground, ThemeKeys.AlertWarningBorder, ThemeKeys.AlertWarningForeground);
             AlertTitleText.Text = Strings.Alert_NetworkTitle;
-            AlertBodyText.Text = string.Join(Environment.NewLine, info.Warnings);
+            AlertBodyText.Text = string.Join(Environment.NewLine, info.Warnings.Take(info.Warnings.Count - info.Firewall.Hints.Count));
             AlertCopyButton.IsVisible = false;
             AlertRetryButton.IsVisible = false;
             return;

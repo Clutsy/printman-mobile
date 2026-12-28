@@ -319,7 +319,7 @@
     <comment>Tooltip of the activity clear icon button</comment>
   </data>
   <data name="About_Tagline" xml:space="preserve">
-    <value>Turn any USB printer into a native AirPrint, Mopria, and Web printer. 100% local, zero cloud.</value>
+    <value>Share a USB printer over Wi-Fi with AirPrint, Mopria or a browser.</value>
     <comment>About window tagline</comment>
   </data>
   <data name="About_CreatedBy" xml:space="preserve">
@@ -346,9 +346,9 @@
     <value>© 2026 Eslam Hamouda. Released under the MIT License.</value>
     <comment>About window footer</comment>
   </data>
-  <data name="About_CurrentVersion" xml:space="preserve">
-    <value>Current version: v{0}</value>
-    <comment>About window update status. {0} version</comment>
+  <data name="About_Updates" xml:space="preserve">
+    <value>Software updates</value>
+    <comment>About window update section title</comment>
   </data>
   <data name="About_Checking" xml:space="preserve">
     <value>Checking GitHub Releases for updates...</value>
@@ -725,5 +725,44 @@
   </data>
   <data name="Home_Printer_Other" xml:space="preserve">
     <value>{0} printers shared</value>
+  </data>
+  <data name="Firewall_Message" xml:space="preserve">
+    <value>Windows Firewall may block printing.</value>
+  </data>
+  <data name="Firewall_Public" xml:space="preserve">
+    <value>Public network. Rules apply only on private networks.</value>
+  </data>
+  <data name="Firewall_Block" xml:space="preserve">
+    <value>A block rule prevents access. Review Windows Firewall.</value>
+  </data>
+  <data name="Firewall_Copy" xml:space="preserve">
+    <value>Copy commands</value>
+  </data>
+  <data name="Firewall_Run" xml:space="preserve">
+    <value>Run as admin</value>
+  </data>
+  <data name="Firewall_Help" xml:space="preserve">
+    <value>Allow Printman on private networks only. Windows may ask for approval for each rule.</value>
+  </data>
+  <data name="Firewall_Copied" xml:space="preserve">
+    <value>Copied. Paste into PowerShell as administrator.</value>
+  </data>
+  <data name="Firewall_CopyFailed" xml:space="preserve">
+    <value>Could not copy the commands. Try again.</value>
+  </data>
+  <data name="Firewall_Working" xml:space="preserve">
+    <value>Waiting for Windows Firewall…</value>
+  </data>
+  <data name="Firewall_Failed" xml:space="preserve">
+    <value>Could not add all rules. Review Windows Firewall.</value>
+  </data>
+  <data name="Firewall_Cancelled" xml:space="preserve">
+    <value>Administrator approval cancelled.</value>
+  </data>
+  <data name="Firewall_Success" xml:space="preserve">
+    <value>Private firewall rules added.</value>
+  </data>
+  <data name="Firewall_Host" xml:space="preserve">
+    <value>Run the Printman desktop executable to add firewall rules.</value>
   </data>
 </root>

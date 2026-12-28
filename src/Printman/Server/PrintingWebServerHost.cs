@@ -685,9 +685,10 @@ public class PrintingWebServerHost(
             }
         }
 
-        IReadOnlyList<string> firewallHints = sharing
-            ? _firewall.CheckInboundAccess(ippPort, advertising)
-            : [];
+        var firewall = sharing
+            ? _firewall.Inspect(ippPort, advertising)
+            : FirewallReport.Empty;
+        var firewallHints = firewall.Hints;
 
         string pinQuery = requireAuth ? $"?pin={pin}" : "";
         string? localUrl = webUi ? $"http://localhost:{port}/{pinQuery}" : null;
@@ -846,6 +847,7 @@ public class PrintingWebServerHost(
             MdnsActive = advertising,
             MdnsHostName = advertising ? _advertiser.HostName : null,
             SharedPrinters = sharedEndpoints,
+            Firewall = firewall,
             Warnings = allWarnings
         };
 

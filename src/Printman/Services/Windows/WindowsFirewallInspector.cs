@@ -1,3 +1,4 @@
+using Printman.Core.Models;
 using Printman.Core.Abstractions;
 
 namespace Printman.Services.Discovery;
@@ -14,22 +15,27 @@ public class WindowsFirewallInspector : IFirewallInspector
     private const int DirectionIn = 1;
     private const int ActionBlock = 0;
     private const int ActionAllow = 1;
+    private const int ProfilePrivate = 2;
+    private const int ProfilePublic = 4;
     private const int ProfileAll = 0x7FFFFFFF;
 
-    public IReadOnlyList<string> CheckInboundAccess(int tcpPort, bool needsMdns)
+    public IReadOnlyList<string> CheckInboundAccess(int tcpPort, bool needsMdns) =>
+        Inspect(tcpPort, needsMdns).Hints;
+
+    public FirewallReport Inspect(int tcpPort, bool needsMdns)
     {
         var exePath = Environment.ProcessPath;
         if (string.IsNullOrEmpty(exePath))
         {
-            return [];
+            return FirewallReport.Unknown;
         }
 
-        Verdict tcp, udp;
+        Verdict tcp, udp, privateTcp, privateUdp;
         int profiles;
         try
         {
             var policyType = Type.GetTypeFromProgID("HNetCfg.FwPolicy2");
-            if (policyType == null) return [];
+            if (policyType == null) return FirewallReport.Unknown;
             dynamic policy = Activator.CreateInstance(policyType)!;
             profiles = (int)policy.CurrentProfileTypes;
 
@@ -50,21 +56,24 @@ public class WindowsFirewallInspector : IFirewallInspector
                 catch { /* skip rules with unexpected shapes */ }
             }
 
+            // Only propose missing rules on the Private profile. Never override a block rule.
+            privateTcp = Evaluate(rules, exePath, ProtocolTcp, tcpPort, ProfilePrivate);
+            privateUdp = needsMdns ? Evaluate(rules, exePath, ProtocolUdp, 5353, ProfilePrivate) : Verdict.Allowed;
             tcp = Evaluate(rules, exePath, ProtocolTcp, tcpPort, profiles);
             udp = needsMdns ? Evaluate(rules, exePath, ProtocolUdp, 5353, profiles) : Verdict.Allowed;
         }
         catch
         {
-            return []; // Cannot inspect: stay quiet rather than guess
+            return FirewallReport.Unknown; // Cannot inspect: stay quiet rather than guess
         }
 
         if (tcp == Verdict.Allowed && udp == Verdict.Allowed)
         {
-            return [];
+            return FirewallReport.Empty;
         }
 
         var hints = new List<string>();
-        if ((profiles & 4) != 0)
+        if ((profiles & ProfilePublic) != 0)
         {
             hints.Add("[FIREWALL] This network is set to Public; Windows blocks most inbound traffic. Consider switching it to Private.");
         }
@@ -81,7 +90,12 @@ public class WindowsFirewallInspector : IFirewallInspector
         {
             hints.Add($"  netsh advfirewall firewall add rule name=\"Printman mDNS\" dir=in action=allow protocol=UDP localport=5353 program=\"{exePath}\" profile=private");
         }
-        return hints;
+        return new FirewallReport(hints,
+            tcp == Verdict.NoRule && privateTcp == Verdict.NoRule,
+            udp == Verdict.NoRule && privateUdp == Verdict.NoRule,
+            (profiles & ProfilePublic) != 0,
+            tcp == Verdict.Blocked || udp == Verdict.Blocked ||
+            privateTcp == Verdict.Blocked || privateUdp == Verdict.Blocked);
     }
 
     private enum Verdict { Allowed, Blocked, NoRule }

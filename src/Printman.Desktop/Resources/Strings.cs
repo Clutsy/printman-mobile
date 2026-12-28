@@ -9,6 +9,20 @@ namespace Printman.Desktop.Resources;
 /// </summary>
 public static class Strings
 {
+    public static string Firewall_Message => Loc.Get(nameof(Firewall_Message));
+    public static string Firewall_Public => Loc.Get(nameof(Firewall_Public));
+    public static string Firewall_Block => Loc.Get(nameof(Firewall_Block));
+    public static string Firewall_Copy => Loc.Get(nameof(Firewall_Copy));
+    public static string Firewall_Run => Loc.Get(nameof(Firewall_Run));
+    public static string Firewall_Help => Loc.Get(nameof(Firewall_Help));
+    public static string Firewall_Copied => Loc.Get(nameof(Firewall_Copied));
+    public static string Firewall_CopyFailed => Loc.Get(nameof(Firewall_CopyFailed));
+    public static string Firewall_Working => Loc.Get(nameof(Firewall_Working));
+    public static string Firewall_Failed => Loc.Get(nameof(Firewall_Failed));
+    public static string Firewall_Cancelled => Loc.Get(nameof(Firewall_Cancelled));
+    public static string Firewall_Success => Loc.Get(nameof(Firewall_Success));
+    public static string Firewall_Host => Loc.Get(nameof(Firewall_Host));
+
     public static string Nav_Home => Loc.Get(nameof(Nav_Home));
     public static string Nav_Connect => Loc.Get(nameof(Nav_Connect));
     public static string Nav_Activity => Loc.Get(nameof(Nav_Activity));
@@ -249,7 +263,7 @@ public static class Strings
     /// <summary>Clear activity</summary>
     public static string Activity_Clear => Loc.Get(nameof(Activity_Clear));
 
-    /// <summary>Turn any USB printer into a native AirPrint, Mopria, and Web printer. 100% local, zero cloud.</summary>
+    /// <summary>Share a USB printer over Wi-Fi with AirPrint, Mopria or a browser.</summary>
     public static string About_Tagline => Loc.Get(nameof(About_Tagline));
 
     /// <summary>Created by</summary>
@@ -270,8 +284,8 @@ public static class Strings
     /// <summary>© 2026 Eslam Hamouda. Released under the MIT License.</summary>
     public static string About_CopyrightLicense => Loc.Get(nameof(About_CopyrightLicense));
 
-    /// <summary>Current version: v{0}</summary>
-    public static string About_CurrentVersion => Loc.Get(nameof(About_CurrentVersion));
+    /// <summary>Software updates</summary>
+    public static string About_Updates => Loc.Get(nameof(About_Updates));
 
     /// <summary>Checking GitHub Releases for updates...</summary>
     public static string About_Checking => Loc.Get(nameof(About_Checking));

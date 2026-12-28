@@ -146,6 +146,27 @@
                         </Grid>
                     </Border>
                     <StackPanel Grid.Row="1">
+                    <Border x:Name="FirewallBanner" Margin="0,10,0,0" Padding="12,5" CornerRadius="10"
+                            Background="{DynamicResource AlertWarningBackgroundBrush}"
+                            BorderBrush="{DynamicResource AlertWarningBorderBrush}" BorderThickness="1" IsVisible="False">
+                        <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="8">
+                            <Path Width="18" Height="18" VerticalAlignment="Center" Stretch="Uniform"
+                                  Stroke="{DynamicResource AlertWarningForegroundBrush}" StrokeThickness="1.7"
+                                  Data="M10 1L18 4V9Q18 15 10 19Q2 15 2 9V4Z M10 5V11 M10 13V15" />
+                            <TextBlock x:Name="FirewallText" Grid.Column="1" MaxLines="1" TextTrimming="CharacterEllipsis"
+                                       VerticalAlignment="Center" FontSize="14" FontWeight="SemiBold"
+                                       Foreground="{DynamicResource AlertWarningForegroundBrush}" />
+                            <Button x:Name="CopyFirewallButton" Grid.Column="2" Padding="10,5" CornerRadius="7"
+                                    AutomationProperties.AutomationId="{x:Static views:AutomationIds.FirewallCopy}"
+                                    AutomationProperties.Name="{loc:Loc Firewall_Copy}" Content="{loc:Loc Firewall_Copy}"
+                                    Click="OnCopyFirewallClick" />
+                            <Button x:Name="RunFirewallButton" Grid.Column="3" Padding="10,5" CornerRadius="7"
+                                    Background="{DynamicResource HomeAccentBrush}" Foreground="{DynamicResource HomeOnAccentBrush}"
+                                    AutomationProperties.AutomationId="{x:Static views:AutomationIds.FirewallRun}"
+                                    AutomationProperties.Name="{loc:Loc Firewall_Run}" Content="{loc:Loc Firewall_Run}"
+                                    ToolTip.Tip="{loc:Loc Firewall_Help}" Click="OnRunFirewallClick" />
+                        </Grid>
+                    </Border>
                     <Border x:Name="AlertBanner"
                             Margin="0,12,0,0"
                             IsVisible="False"
