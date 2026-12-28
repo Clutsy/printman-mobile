@@ -27,7 +27,7 @@ Turn any USB printer into a **native Wi-Fi printer** for iPhone, iPad, Android, 
 
 1. **[Download Printman Desktop](#📥-download)** for Windows, macOS, or Linux. Make sure your USB printer already works on that computer.
 2. On **Home**, select the printers to share. Click **Start Sharing**. Closing the window sends Printman to the tray by default.
-3. **Print from any device on the same Wi-Fi**, open **Print** in any app and pick **`Printman - <your printer>`**, or choose **Connect a phone** on Home and scan the QR code.
+3. **Print from any device on the same Wi-Fi**, open **Print** in any app and pick **`Printman - <your printer>`**, or choose **Web Browser Printing** on Home and scan the QR code.
 
 | Your Device | How to Print |
 | :--- | :--- |
@@ -46,7 +46,7 @@ Turn any USB printer into a **native Wi-Fi printer** for iPhone, iPad, Android, 
 ## 🖥️ Printman Desktop Highlights
 
 - **System Tray & Menu Bar App:** Lives quietly in the background on Windows, macOS, and Linux with instant tray actions (`Open Printman`, `Start Sharing` / `Stop Sharing`, `Open Web UI`, `Copy PIN`, `Check for Updates`, and `Quit`).
-- **Home** shows sharing status and printer selection. **Connect a phone** controls browser printing, the port, and the PIN. Each print method has its own switch.
+- **Home** shows sharing status and printer selection. **Web Browser Printing** controls browser printing, the port, and the PIN. Each print method has its own switch.
 - **QR Code, PIN & Browser Web UI:** Built-in LAN Web UI with instant QR code, masked tray PIN (`Copy PIN` without exposing digits on screen), and `Open Web UI` in your default browser.
 - **IPP Addresses in the Printer List:** Each shared printer shows its IPP address with one-click `Copy URL`, plus a host selector across LAN IPs and `.local` mDNS hostnames.
 - **Settings** groups black and white printing, tray behavior, launch at login, and automatic sharing.
@@ -88,6 +88,7 @@ Grab the latest standalone release from [**GitHub Releases**](https://github.com
 <summary><strong>OS Setup & Firewall Notes (Windows, Linux/Pi, macOS)</strong></summary>
 
 - **Windows:** Launch `printman-desktop.exe` (or run `printman.exe share`). On first run, approve the Windows Firewall prompt for **Private** networks. If rules are missing, the desktop notice offers **Copy commands** and **Run as admin**.
+  - After Windows approval, the notice clears automatically when both active services have access. If no rule can be added, click **Refresh** to check again.
   - Hover over **Copy commands** to inspect the rules. Paste them into an administrator PowerShell window if you prefer manual setup.
   - **Run as admin** requests Windows approval for each missing rule. The rules apply only to Printman on private networks. They cover the current IPP port and active mDNS discovery.
   - If Windows already blocks Printman, review the block in Windows Firewall. Printman does not remove block rules or change the network profile.

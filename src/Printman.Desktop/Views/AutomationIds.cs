@@ -25,6 +25,7 @@ public static class AutomationIds
     public const string MainSubtitle = "main.subtitle";
 
     public const string FirewallCopy = "main.firewall.copy";
+    public const string FirewallRefresh = "main.firewall.refresh";
     public const string FirewallRun = "main.firewall.run";
 
     // Main window: alert banner

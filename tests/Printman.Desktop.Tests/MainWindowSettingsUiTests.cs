@@ -677,7 +677,7 @@ public sealed class MainWindowSettingsUiTests
 
         var texts = window.GetLogicalDescendants().OfType<TextBlock>().Select(t => t.Text).ToList();
         CollectionAssert.Contains(texts, "Native Wireless Printing");
-        CollectionAssert.Contains(texts, "Browser Printing");
+        CollectionAssert.Contains(texts, "Web Browser Printing");
         CollectionAssert.Contains(texts, "General");
         Assert.IsNull(window.FindControl<CheckBox>("ShareAllCheckBox"), "Share all printers is gone.");
 
@@ -1030,10 +1030,76 @@ public sealed class MainWindowSettingsUiTests
     });
 
     [TestMethod]
+    public Task Firewall_ExternalApprovalClearsOnlyFirewallWarning() => WithWindow(new Settings(), (window, _, _) =>
+    {
+        var info = new ServerRuntimeInfo
+        {
+            SharingEnabled = true, IppPort = 8631, MdnsActive = true,
+            Firewall = new FirewallReport(["blocked"], false, false, Blocked: true),
+            Warnings = ["Printer unavailable", "blocked"]
+        };
+        window.PreviewConnectionInfo(info);
+        var refresh = window.FindControl<Button>("RefreshFirewallButton")!;
+        Assert.IsTrue(refresh.IsEffectivelyVisible);
+        var banner = window.FindControl<Border>("FirewallBanner")!;
+        window.FirewallProbe = _ => Task.FromResult(FirewallReport.Unknown);
+        Navigate(window, "RefreshFirewallButton");
+        Assert.IsTrue(banner.IsVisible);
+        window.FirewallProbe = _ => Task.FromResult(FirewallReport.Empty);
+        Navigate(window, "RefreshFirewallButton");
+        Assert.IsFalse(banner.IsVisible);
+        Assert.IsTrue(window.FindControl<Border>("AlertBanner")!.IsVisible);
+        Assert.AreEqual("Printer unavailable", window.FindControl<TextBlock>("AlertBodyText")!.Text);
+    });
+
+    [TestMethod]
+    public Task Firewall_LateProbeCannotClearNewSession() => WithWindow(new Settings(), (window, _, _) =>
+    {
+        var info = new ServerRuntimeInfo
+        {
+            SharingEnabled = true, IppPort = 8631,
+            Firewall = new FirewallReport(["blocked"], false, false, Blocked: true)
+        };
+        window.PreviewConnectionInfo(info);
+        var pending = new TaskCompletionSource<FirewallReport>();
+        window.FirewallProbe = _ => pending.Task;
+        var work = window.RefreshFirewallAsync();
+        window.PreviewConnectionInfo(info with { IppPort = 8640 });
+        pending.SetResult(FirewallReport.Empty);
+        Dispatcher.UIThread.RunJobs();
+        Assert.IsTrue(work.IsCompletedSuccessfully);
+        Assert.IsTrue(window.FindControl<Border>("FirewallBanner")!.IsVisible);
+    });
+
+    [TestMethod]
+    public Task Home_FiveSharedPrintersFitAtDefaultSize() => WithWindow(
+        new Settings { Sharing = new SharingSettings { Enabled = true, SelectedPrinters = ["A", "B", "C", "D", "E"] } },
+        (window, _, _) =>
+        {
+            Assert.AreEqual("Web Browser Printing", window.FindControl<Button>("ConnectButton")!.Content);
+            window.PreviewConnectionInfo(new ServerRuntimeInfo
+            {
+                SharingEnabled = true, IppPort = 8631, MdnsActive = true,
+                SharedPrinters = new[] { "A", "B", "C", "D", "E" }.Select(name => new SharedPrinterEndpoint
+                {
+                    SystemName = name, DisplayName = name, ResourcePath = $"printers/{name}",
+                    IppUrls = [$"ipp://192.168.1.20:8631/printers/{name}"]
+                }).ToList()
+            });
+            Dispatcher.UIThread.RunJobs();
+            window.UpdateLayout();
+            var panel = window.FindControl<StackPanel>("PrintersListPanel")!;
+            Assert.AreEqual(5, panel.Children.Count);
+            var list = panel.GetLogicalAncestors().OfType<ScrollViewer>().First();
+            Assert.IsTrue(list.Extent.Height <= list.Viewport.Height + 0.5,
+                $"Five printers need {list.Extent.Height}, viewport {list.Viewport.Height}.");
+        }, ("A", true), ("B", false), ("C", false), ("D", false), ("E", false));
+
+    [TestMethod]
     public Task DefaultAndMinimumSize_FitTheContent_WithSpare() => WithWindow(new Settings(), (window, _, _) =>
     {
         Assert.AreEqual(930, window.Width);
-        Assert.AreEqual(780, window.Height);
+        Assert.AreEqual(890, window.Height);
         Assert.AreEqual(760, window.MinWidth);
         Assert.AreEqual(650, window.MinHeight);
 

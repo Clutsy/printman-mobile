@@ -479,7 +479,7 @@ public static class Strings
     /// <summary>iPhone, iPad, Mac, Android, ChromeOS</summary>
     public static string Lane_NativeDevices => Loc.Get(nameof(Lane_NativeDevices));
 
-    /// <summary>Browser Printing</summary>
+    /// <summary>Web Browser Printing</summary>
     public static string Lane_WebTitle => Loc.Get(nameof(Lane_WebTitle));
 
     /// <summary>On the same Wi-Fi, scan the code or enter the address to print a file.</summary>

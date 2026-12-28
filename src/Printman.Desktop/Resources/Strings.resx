@@ -607,7 +607,7 @@
     <comment>Device hint</comment>
   </data>
   <data name="Lane_WebTitle" xml:space="preserve">
-    <value>Browser Printing</value>
+    <value>Web Browser Printing</value>
     <comment>Lane title</comment>
   </data>
   <data name="Lane_WebHelp" xml:space="preserve">
@@ -706,7 +706,7 @@
     <value>Home</value>
   </data>
   <data name="Nav_Connect" xml:space="preserve">
-    <value>Connect a phone</value>
+    <value>Web Browser Printing</value>
   </data>
   <data name="Nav_Activity" xml:space="preserve">
     <value>Activity</value>

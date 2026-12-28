@@ -8,9 +8,13 @@ A rendered version of this file is available at [printman.eslamx.com/changelog](
 
 ## [Unreleased]
 
+### Fixed
+- The firewall notice now rechecks Windows after approval. A Refresh button appears when no rule can be added (#49).
+
 ### Changed
+- The desktop window opens taller to fit five printers. Home now calls the browser page Web Browser Printing (#49).
 - Desktop About now uses the Home design. A compact Windows Firewall notice can copy PowerShell commands or request administrator approval for missing private network rules (#47).
-- Desktop opens on Home with sharing status and a full-width printer list. Use Connect a phone for browser access, QR codes, and PIN settings. Activity and Settings now have separate views (#45).
+- Desktop opens on Home with sharing status and a full-width printer list. Use Web Browser Printing for browser access, QR codes, and PIN settings. Activity and Settings now have separate views (#45).
 - Browser printing uses the Home colors in both themes. Wide screens show uploads and print settings side by side. The file picker supports keyboard activation (#45).
 
 ## [2.5.0] - 2026-12-08

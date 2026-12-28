@@ -69,6 +69,7 @@ public partial class MainWindow : Window
 
         ApplyFooterUpdateState(_updateChecker.LastResult);
         ShowPage(HomeButton);
+        InitializeFirewallRefresh();
         InitializeSettingsSection();
         RefreshView();
     }

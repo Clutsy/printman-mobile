@@ -10,7 +10,7 @@
         Background="{DynamicResource HomeCanvasBrush}"
         Foreground="{DynamicResource HomeInkBrush}"
         Width="930"
-        Height="780"
+        Height="890"
         MinWidth="760"
         MinHeight="650"
         WindowStartupLocation="CenterScreen">
@@ -156,6 +156,10 @@
                             <TextBlock x:Name="FirewallText" Grid.Column="1" MaxLines="1" TextTrimming="CharacterEllipsis"
                                        VerticalAlignment="Center" FontSize="14" FontWeight="SemiBold"
                                        Foreground="{DynamicResource AlertWarningForegroundBrush}" />
+                            <Button x:Name="RefreshFirewallButton" Grid.Column="3" Padding="10,5" CornerRadius="7"
+                                    AutomationProperties.AutomationId="{x:Static views:AutomationIds.FirewallRefresh}"
+                                    AutomationProperties.Name="{loc:Loc Action_Refresh}" Content="{loc:Loc Action_Refresh}"
+                                    Click="OnRefreshFirewallClick" />
                             <Button x:Name="CopyFirewallButton" Grid.Column="2" Padding="10,5" CornerRadius="7"
                                     AutomationProperties.AutomationId="{x:Static views:AutomationIds.FirewallCopy}"
                                     AutomationProperties.Name="{loc:Loc Firewall_Copy}" Content="{loc:Loc Firewall_Copy}"
@@ -309,7 +313,7 @@
                                 </Grid>
                             </Grid>
                         </Border>
-                        <Border x:Name="WebConnectionPanel"
+                        <Border x:Name="WebConnectionPanel" VerticalAlignment="Top"
                                 AutomationProperties.AutomationId="{x:Static views:AutomationIds.SettingsGroupWeb}"
                                 IsVisible="False"
                                 CornerRadius="15"

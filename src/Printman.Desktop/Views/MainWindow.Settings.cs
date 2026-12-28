@@ -401,7 +401,7 @@ public partial class MainWindow
 
             var border = new Border
             {
-                Padding = new Thickness(14, 10),
+                Padding = new Thickness(14, 6),
                 BorderThickness = new Thickness(0, first ? 0 : 1, 0, 0),
                 Child = grid
             };

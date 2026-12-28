@@ -151,7 +151,7 @@ public sealed class MainWindowUiTests
             {
                 Assert.AreEqual(AppMetadata.WindowTitle, window.Title);
                 Assert.AreEqual(930, window.Width);
-                Assert.AreEqual(780, window.Height);
+                Assert.AreEqual(890, window.Height);
                 AssertNoDisallowedPunctuation(window.Title, "MainWindow.Title");
 
                 bool hasQuitButton = window.GetLogicalDescendants()

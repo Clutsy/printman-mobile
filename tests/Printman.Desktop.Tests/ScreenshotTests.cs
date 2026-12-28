@@ -21,7 +21,7 @@ public sealed class ScreenshotTests
     private static HeadlessUnitTestSession Session =>
         HeadlessUnitTestSession.GetOrStartForAssembly(typeof(ScreenshotTests).Assembly);
 
-    private static readonly string[] Names = ["HP LaserJet Pro M404", "Canon PIXMA G3020", "Brother QL-800 Labels", "Microsoft Print to PDF"];
+    private static readonly string[] Names = ["HP LaserJet Pro M404", "Canon PIXMA G3020", "Brother QL-800 Labels", "Microsoft Print to PDF", "Epson EcoTank L3250"];
 
     private static ServerRuntimeInfo RunningInfo() => new()
     {
@@ -35,7 +35,7 @@ public sealed class ScreenshotTests
         SharingEnabled = true,
         IppPort = 8631,
         MdnsActive = true,
-        SharedPrinters = Names.Take(2).Select(n => new SharedPrinterEndpoint
+        SharedPrinters = Names.Select(n => new SharedPrinterEndpoint
         {
             SystemName = n,
             DisplayName = "Printman - " + n,
@@ -68,7 +68,7 @@ public sealed class ScreenshotTests
                         .Invoke(serverManager, [Names.Select((n, i) => new PrinterInfo { Name = n, IsDefault = i == 0 }).ToList()]);
                     var settings = new Settings
                     {
-                        Sharing = new SharingSettings { Enabled = true, SelectedPrinters = Names.Take(2).ToList() },
+                        Sharing = new SharingSettings { Enabled = true, SelectedPrinters = Names.ToList() },
                         WebUi = new WebUiSettings { Enabled = true, Port = 5050, RequirePin = true, Pin = "482913" },
                         General = new GeneralSettings { StartMinimized = true }
                     };
