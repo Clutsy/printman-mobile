@@ -195,10 +195,8 @@ public sealed class MainView : UserControl
     private void BuildShell()
     {
         var p = AppTheme.P;
-        var print = PrintTab;
-        var queue = QueueTab;
-        var activity = ActivityTab;
-        var settings = SettingsTab;
+        // Create only the tab that is visible now; the other tabs are built on first use.
+        var current = TabView(_currentTab);
 
         _mainGrid.RowDefinitions = new RowDefinitions("Auto,*,Auto");
         _mainGrid.Children.Clear();
@@ -220,9 +218,10 @@ public sealed class MainView : UserControl
 
         if (_tabHost == null) _tabHost = new Grid();
         else _tabHost.Children.Clear();
-        foreach (var tab in new Control[] { print, queue, activity, settings })
+        foreach (var tab in new Control?[] { _printTab, _queueTab, _activityTab, _settingsTab })
         {
-            tab.IsVisible = TabView(_currentTab) == tab;
+            if (tab == null) continue;
+            tab.IsVisible = ReferenceEquals(tab, current);
             _tabHost.Children.Add(tab);
         }
         Grid.SetRow(_tabHost, 1);
@@ -274,9 +273,10 @@ public sealed class MainView : UserControl
         Grid.SetRow(navWrap, 2);
         _mainGrid.Children.Add(navWrap);
 
-        foreach (var tab in new ITabHost[] { print, queue, activity, settings })
+        foreach (var tab in new ITabHost?[] { _printTab, _queueTab, _activityTab, _settingsTab })
         {
-            if (ReferenceEquals(tab, CurrentTabView())) tab.OnShown();
+            if (tab == null) continue;
+            if (ReferenceEquals(tab, current)) tab.OnShown();
             else tab.OnHidden();
         }
     }

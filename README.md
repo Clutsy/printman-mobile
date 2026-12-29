@@ -79,8 +79,11 @@ For development, `dotnet build src/Printman.Mobile/Printman.Mobile.csproj -c Deb
 skips linking and AOT and writes the Debug APK to
 `src/Printman.Mobile/bin/Debug/net10.0-android/com.eslamx7.printman.mobile-Signed.apk`.
 
-A prebuilt Release APK is kept at `src/Printman.Mobile/dist/PrintmanMobile-1.4.0.apk`
-when it is present locally. The `dist/` folder is ignored by Git.
+A prebuilt Release APK is kept at `src/Printman.Mobile/dist/PrintmanMobile-1.4.1.apk`
+when it is present locally. For 32-bit ARM phones such as the Galaxy Note 3, an
+`armeabi-v7a`-only build is kept at
+`src/Printman.Mobile/dist/PrintmanMobile-1.4.1-armeabi-v7a.apk`; build it with
+`-p:RuntimeIdentifiers=android-arm`. The `dist/` folder is ignored by Git.
 
 Release APKs are also attached to [GitHub Releases](https://github.com/Clutsy/printman-mobile/releases).
 
@@ -98,7 +101,7 @@ validation, page-mode helpers, and print-service mapping. They do not print to a
 `.github/workflows/android.yml` installs the .NET Android workload, runs the unit
 tests, builds the Release APK on every push and pull request, and uploads the APK as a
 workflow artifact. It can also be started manually with `workflow_dispatch`. Pushing a
-tag that starts with `v` (for example `v1.4.0`) creates a GitHub Release with
+tag that starts with `v` (for example `v1.4.1`) creates a GitHub Release with
 `PrintmanMobile-<version>.apk` attached.
 
 ## Credits

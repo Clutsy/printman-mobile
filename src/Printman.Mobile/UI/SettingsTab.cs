@@ -11,7 +11,7 @@ namespace Printman.Mobile.UI;
 
 public sealed class SettingsTab : UserControl, ITabHost
 {
-    private const string AppVersion = "1.4.0";
+    private const string AppVersion = "1.4.1";
     private readonly MainView _shell;
     private readonly AppGraph _graph;
 

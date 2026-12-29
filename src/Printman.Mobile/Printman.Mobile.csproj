@@ -10,8 +10,8 @@
     <RootNamespace>Printman.Mobile</RootNamespace>
     <AssemblyName>Printman.Mobile</AssemblyName>
     <ApplicationId>com.eslamx7.printman.mobile</ApplicationId>
-    <ApplicationVersion>4</ApplicationVersion>
-    <ApplicationDisplayVersion>1.4.0</ApplicationDisplayVersion>
+    <ApplicationVersion>5</ApplicationVersion>
+    <ApplicationDisplayVersion>1.4.1</ApplicationDisplayVersion>
     <AndroidPackageFormat>apk</AndroidPackageFormat>
     <EmbedAssembliesIntoApk>true</EmbedAssembliesIntoApk>
     <NoWarn>$(NoWarn);CA1422;CS0618;XOBS0</NoWarn>

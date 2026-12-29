@@ -148,7 +148,7 @@ public sealed class QueueTab : UserControl, ITabHost
         }
         else
         {
-            ShowEmpty(Loc.T("queue_empty"), Loc.T("queue_empty_hint"));
+            ShowEmpty(Loc.T("loading"), Loc.T("queue_empty_hint"));
         }
         UpdateLiveText();
     }
@@ -206,6 +206,9 @@ public sealed class QueueTab : UserControl, ITabHost
         }
         _generation++;
         _refreshing = false;
+        _queuesLoaded = false;
+        _lastQueues = Array.Empty<QueueSnapshot>();
+        ShowEmpty(Loc.T("loading"), Loc.T("queue_empty_hint"));
         _activeServer = server;
         _activeApi = _graph.ApiFor(server);
         _graph.Events.SelectServer(server.Id);
@@ -298,6 +301,8 @@ public sealed class QueueTab : UserControl, ITabHost
         {
             var useAllQueues = _graph.CapabilitiesFor(server.Id).Feature("allQueues");
             var cachedPrinters = _graph.Printers.TryGetValue(server.Id, out var cached) ? cached : null;
+            var partial = new List<QueueSnapshot>();
+            var partialLock = new object();
             var queues = await Task.Run(async () =>
             {
                 IReadOnlyList<string>? known = cachedPrinters?.Select(pr => pr.Name).ToList();
@@ -307,7 +312,19 @@ public sealed class QueueTab : UserControl, ITabHost
                     _graph.Printers[server.Id] = fetched;
                     known = fetched.Select(pr => pr.Name).ToList();
                 }
-                return await api.GetAllQueuesAsync(useAllQueues, known).ConfigureAwait(false);
+                // Render each queue as soon as it arrives on legacy servers, where every
+                // printer status can take a few seconds.
+                return await api.GetAllQueuesAsync(useAllQueues, known, default, snapshot =>
+                {
+                    lock (partialLock) partial.Add(snapshot);
+                    Dispatcher.UIThread.Post(() =>
+                    {
+                        if (gen != _generation) return;
+                        List<QueueSnapshot> current;
+                        lock (partialLock) current = partial.ToList();
+                        RenderQueues(current);
+                    });
+                }).ConfigureAwait(false);
             }).ConfigureAwait(true);
             if (gen != _generation) return;
             RenderQueues(queues);

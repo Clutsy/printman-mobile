@@ -139,7 +139,8 @@ public sealed class PrintmanApi : IDisposable
     }
 
     public async Task<List<QueueSnapshot>> GetAllQueuesAsync(bool useAllQueuesEndpoint,
-        IEnumerable<string>? knownPrinters = null, CancellationToken ct = default)
+        IEnumerable<string>? knownPrinters = null, CancellationToken ct = default,
+        Action<QueueSnapshot>? onQueue = null)
     {
         await EnsureSessionAsync(ct).ConfigureAwait(false);
         if (useAllQueuesEndpoint)
@@ -154,12 +155,15 @@ public sealed class PrintmanApi : IDisposable
             }
         }
         var names = knownPrinters?.ToList() ?? (await GetPrintersAsync(ct).ConfigureAwait(false)).Select(p => p.Name).ToList();
-        var result = new List<QueueSnapshot>();
-        foreach (var name in names)
+        // Legacy servers (Printman 2.6.0) have no /api/queues: fetch each printer queue in parallel.
+        var tasks = names.Select(async name =>
         {
-            result.Add(await GetQueueAsync(name, ct).ConfigureAwait(false));
-        }
-        return result;
+            var snapshot = await GetQueueAsync(name, ct).ConfigureAwait(false);
+            onQueue?.Invoke(snapshot);
+            return snapshot;
+        }).ToList();
+        var snapshots = await Task.WhenAll(tasks).ConfigureAwait(false);
+        return snapshots.ToList();
     }
 
     public async Task<UploadResponse> UploadFileAsync(string filePath, string uploadName, long maxBytes,
