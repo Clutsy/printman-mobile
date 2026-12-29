@@ -124,6 +124,8 @@
                     android:id="@+id/themeSpinner"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:background="@drawable/bg_spinner"
                     android:minHeight="48dp" />
 
                 <TextView
@@ -137,6 +139,8 @@
                     android:id="@+id/languageSpinner"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:background="@drawable/bg_spinner"
                     android:minHeight="48dp" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
@@ -236,6 +240,38 @@
                     android:layout_height="wrap_content"
                     android:text="@string/license_text"
                     android:textAppearance="@style/TextAppearance.Printman.Body" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/section_credits"
+                    android:textAppearance="@style/TextAppearance.Printman.Muted" />
+
+                <TextView
+                    android:id="@+id/creditMobileLink"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp"
+                    android:text="@string/credit_mobile"
+                    android:textAppearance="@style/TextAppearance.Printman.Link" />
+
+                <TextView
+                    android:id="@+id/creditUpstreamLink"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp"
+                    android:text="@string/credit_upstream"
+                    android:textAppearance="@style/TextAppearance.Printman.Link" />
 
                 <TextView
                     android:layout_width="match_parent"

@@ -8,20 +8,24 @@ import kotlin.math.min
 /** Pure conversion helpers from Android print attributes to Printman API values (unit tested on the JVM). */
 object PrintServiceMapper {
 
+    /**
+     * Android PrintDocumentAdapter page ranges are 0-based (0..0 is page 1), while the
+     * Printman server is 1-based. Convert every range by adding one to both ends.
+     */
     fun pageRangeString(ranges: List<Pair<Int, Int>>?, allPages: Boolean = false): String {
         if (allPages || ranges.isNullOrEmpty()) return "all"
         val parts = mutableListOf<String>()
-        for ((start, end) in ranges) {
-            if (start <= 0 && end >= Int.MAX_VALUE) return "all"
-            if (start <= 0 || end <= 0) continue
-            if (end == Int.MAX_VALUE) {
-                parts.add("$start-")
-            } else if (start == end) {
-                parts.add("$start")
+        for ((rawStart, rawEnd) in ranges) {
+            if (rawStart <= 0 && rawEnd >= Int.MAX_VALUE) return "all"
+            val start = min(rawStart, rawEnd)
+            val end = max(rawStart, rawEnd)
+            if (end < 0) continue
+            val first = start.coerceAtLeast(0) + 1
+            if (end >= Int.MAX_VALUE) {
+                parts.add("$first-")
             } else {
-                val lo = min(start, end)
-                val hi = max(start, end)
-                parts.add("$lo-$hi")
+                val last = end + 1
+                if (first == last) parts.add("$first") else parts.add("$first-$last")
             }
         }
         return if (parts.isEmpty()) "all" else parts.joinToString(",")

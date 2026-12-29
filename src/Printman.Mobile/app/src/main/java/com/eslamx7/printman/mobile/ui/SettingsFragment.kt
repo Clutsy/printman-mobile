@@ -90,6 +90,12 @@ class SettingsFragment : Fragment() {
         binding.openPrintSettingsButton.setOnClickListener { openAndroidPrintSettings() }
         binding.testConnectionButton.setOnClickListener { runDiagnostics() }
         binding.aboutVersionText.text = getString(R.string.about_version, BuildConfig.VERSION_NAME)
+        binding.creditMobileLink.setOnClickListener {
+            requireContext().openUrl("https://github.com/Clutsy/printman-mobile")
+        }
+        binding.creditUpstreamLink.setOnClickListener {
+            requireContext().openUrl("https://github.com/EslaMx7/printman")
+        }
         updatePrintServiceStatus()
         updateDiagnosticsInfo()
     }
@@ -185,7 +191,7 @@ class SettingsFragment : Fragment() {
     private fun updatePrintServiceStatus() {
         val b = _binding ?: return
         val enabled = isPrintServiceEnabled()
-        val label = getString(if (enabled) R.string.diagnostics_yes else R.string.diagnostics_no)
+        val label = getString(if (enabled) R.string.service_enabled_yes else R.string.service_enabled_no)
         b.printServiceStatusText.text = getString(R.string.print_service_status, label)
     }
 

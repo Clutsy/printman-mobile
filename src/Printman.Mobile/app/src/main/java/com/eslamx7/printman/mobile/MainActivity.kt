@@ -1,5 +1,6 @@
 package com.eslamx7.printman.mobile
 
+import android.content.ContentResolver
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
@@ -136,27 +137,36 @@ class MainActivity : AppCompatActivity() {
         null
     }
 
+    /** Only content:// URIs are accepted from share intents, so other apps cannot pass file:// paths. */
+    private fun isShareableUri(uri: Uri?): Boolean = uri != null && uri.scheme == ContentResolver.SCHEME_CONTENT
+
     @Suppress("DEPRECATION")
     private fun streamUri(intent: Intent): Uri? {
-        return if (Build.VERSION.SDK_INT >= 33) {
+        val uri = if (Build.VERSION.SDK_INT >= 33) {
             intent.getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java)
         } else {
             intent.getParcelableExtra(Intent.EXTRA_STREAM)
         }
+        return uri?.takeIf { isShareableUri(it) }
     }
 
     @Suppress("DEPRECATION")
     private fun streamUris(intent: Intent): List<Uri> {
         val result = LinkedHashSet<Uri>()
         if (Build.VERSION.SDK_INT >= 33) {
-            intent.getParcelableArrayListExtra(Intent.EXTRA_STREAM, Uri::class.java)?.let { result.addAll(it) }
+            intent.getParcelableArrayListExtra(Intent.EXTRA_STREAM, Uri::class.java)?.let { uris ->
+                uris.filterTo(result) { isShareableUri(it) }
+            }
         } else {
-            intent.getParcelableArrayListExtra<Uri>(Intent.EXTRA_STREAM)?.let { result.addAll(it) }
+            intent.getParcelableArrayListExtra<Uri>(Intent.EXTRA_STREAM)?.let { uris ->
+                uris.filterTo(result) { isShareableUri(it) }
+            }
         }
         val clip = intent.clipData
         if (clip != null) {
             for (i in 0 until clip.itemCount) {
-                clip.getItemAt(i).uri?.let { result.add(it) }
+                val uri = clip.getItemAt(i).uri
+                if (isShareableUri(uri)) uri?.let { result.add(it) }
             }
         }
         return result.toList()

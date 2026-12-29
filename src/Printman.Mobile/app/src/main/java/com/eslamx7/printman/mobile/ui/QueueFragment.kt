@@ -39,6 +39,7 @@ class QueueFragment : Fragment() {
     private var debounceJob: Job? = null
     private var refreshing = false
     private var generation = 0
+    private var resumed = false
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         _binding = FragmentQueueBinding.inflate(inflater, container, false)
@@ -56,7 +57,7 @@ class QueueFragment : Fragment() {
         viewLifecycleOwner.lifecycleScope.launch {
             graph.events.connected.collect { connected ->
                 updateLiveText()
-                if (connected && graph.events.serverId.value == activeServer?.id) {
+                if (!isHidden && connected && graph.events.serverId.value == activeServer?.id) {
                     refresh(showError = false)
                 }
             }
@@ -66,7 +67,7 @@ class QueueFragment : Fragment() {
         }
         viewLifecycleOwner.lifecycleScope.launch {
             graph.events.events.collect { serverEvent ->
-                if (serverEvent.serverId == activeServer?.id) {
+                if (!isHidden && serverEvent.serverId == activeServer?.id) {
                     scheduleRefresh()
                 }
             }
@@ -76,19 +77,26 @@ class QueueFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
+        resumed = true
         reloadServers()
-        startPolling()
+        if (!isHidden) startPolling()
     }
 
     override fun onHiddenChanged(hidden: Boolean) {
         super.onHiddenChanged(hidden)
-        if (!hidden) {
+        if (hidden) {
+            // Stop polling when the user opens another tab.
+            pollJob?.cancel()
+            debounceJob?.cancel()
+        } else {
             reloadServers()
             refresh(showError = false)
+            if (resumed) startPolling()
         }
     }
 
     override fun onPause() {
+        resumed = false
         pollJob?.cancel()
         debounceJob?.cancel()
         super.onPause()
@@ -147,16 +155,20 @@ class QueueFragment : Fragment() {
         pollJob = viewLifecycleOwner.lifecycleScope.launch {
             while (isActive) {
                 delay(8000)
-                refresh(showError = false)
+                val server = activeServer ?: continue
+                // Live server events (SSE) already refresh the queue. Poll only as a fallback.
+                val live = graph.events.connected.value && graph.events.serverId.value == server.id
+                if (!live) refresh(showError = false)
             }
         }
     }
 
     private fun scheduleRefresh() {
+        if (isHidden) return
         debounceJob?.cancel()
         debounceJob = viewLifecycleOwner.lifecycleScope.launch {
             delay(500)
-            refresh(showError = false)
+            if (!isHidden) refresh(showError = false)
         }
     }
 
@@ -227,8 +239,11 @@ class QueueFragment : Fragment() {
             if (status != null) {
                 val (labelRes, colorRes) = friendlyPrinterStatus(status.kind)
                 applyBadge(printerRow.queuePrinterStatus, getString(labelRes), colorRes)
-                val detail = if (status.statusText.isNotBlank()) status.statusText else getString(labelRes)
+                val detail = status.statusText.takeIf {
+                    it.isNotBlank() && !it.equals(getString(labelRes), ignoreCase = true)
+                }.orEmpty()
                 printerRow.queuePrinterDetail.text = detail
+                printerRow.queuePrinterDetail.visibility = if (detail.isBlank()) View.GONE else View.VISIBLE
             } else {
                 printerRow.queuePrinterStatus.visibility = View.GONE
                 printerRow.queuePrinterDetail.text = ""

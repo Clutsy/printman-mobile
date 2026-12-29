@@ -26,22 +26,28 @@
     <string name="clear">Clear</string>
 
     <!-- Home / print -->
-    <string name="title_print">Print</string>
+    <string name="title_print">Print a document</string>
     <string name="tagline_print">Direct to your Printman server</string>
     <string name="add_files">Add files</string>
     <string name="choose_files">Choose files</string>
+    <string name="choose_files_title">Choose files to print</string>
+    <string name="choose_files_hint">PDF, images and text files</string>
+    <plurals name="files_count">
+        <item quantity="one">%1$d file</item>
+        <item quantity="other">%1$d files</item>
+    </plurals>
     <string name="no_server_title">No server configured</string>
     <string name="no_server_body">Add a Printman server with the QR code, its LAN URL or the pairing PIN. The server must run with the web UI enabled (printman serve or the desktop app).</string>
     <string name="add_server">Add server</string>
     <string name="server_label">Server</string>
-    <string name="printer_label">Printer</string>
+    <string name="printer_label">Target printer</string>
     <string name="paper_label">Paper size</string>
     <string name="copies_label">Copies</string>
-    <string name="pages_label">Pages</string>
+    <string name="pages_label">Page range</string>
     <string name="pages_hint">all, 1:3, 1,3,5, 2-</string>
     <string name="orientation_label">Orientation</string>
     <string name="duplex_label">Two-sided</string>
-    <string name="color_label">Color</string>
+    <string name="color_label">Color mode</string>
     <string name="orientation_auto">Automatic</string>
     <string name="orientation_portrait">Portrait</string>
     <string name="orientation_landscape">Landscape</string>
@@ -58,7 +64,7 @@
     <string name="force_mono_note">The server forces black and white printing. Color is disabled.</string>
     <string name="duplicate_warning">Warning: a file with the same name is already in the queue for this printer.</string>
     <string name="duplicate_in_files">Some selected files have the same name.</string>
-    <string name="files_empty">No files selected. Supported formats include PDF, images, text and PWG/URF. Other formats can use Android Share or the system Print menu.</string>
+    <string name="files_empty">PDF, images, text and PWG/URF are supported. Other formats: use Android Share or the system Print menu.</string>
     <string name="files_preview_hint">Tap a file or the eye icon to preview it before printing.</string>
     <string name="file_pages">%1$d pages</string>
     <string name="file_page_one">1 page</string>
@@ -97,7 +103,7 @@
     <string name="file_preparing">Preparing…</string>
     <string name="file_unknown_size">Unknown size</string>
     <string name="max_upload_hint">Upload limit: %1$s</string>
-    <string name="options_title">Print options</string>
+    <string name="options_title">Print settings</string>
     <string name="files_title">Files</string>
     <string name="server_unreachable_short">Server unreachable</string>
     <string name="refresh_printers">Refresh printers</string>
@@ -185,6 +191,8 @@
     <string name="section_print_service">Android print service</string>
     <string name="print_service_info">The Printman print service adds every printer of your saved servers to the Android print dialog. Documents from other apps (office files, e-mail, web pages) arrive as PDF and are sent directly to the server.</string>
     <string name="print_service_status">Service enabled: %1$s</string>
+    <string name="service_enabled_yes">Yes</string>
+    <string name="service_enabled_no">No</string>
     <string name="open_android_print_settings">Open Android print settings</string>
     <string name="section_appearance">Appearance</string>
     <string name="theme_label">Theme</string>
@@ -212,9 +220,12 @@
     <string name="diagnostics_testing">Testing…</string>
     <string name="section_about">About</string>
     <string name="about_version">Printman Mobile %1$s</string>
-    <string name="about_description">Native Android client for the Printman LAN server. Direct connection, no cloud and no proxy.</string>
+    <string name="about_description">Native Android client for the Printman LAN server by EslaMx7. Direct connection, no cloud and no proxy.</string>
     <string name="license_label">License</string>
     <string name="license_text">MIT License. Copyright (c) 2026 Printman Contributors.</string>
+    <string name="section_credits">Credits</string>
+    <string name="credit_mobile">Printman Mobile by Clutsy</string>
+    <string name="credit_upstream">Printman by EslaMx7</string>
     <string name="cleartext_warning">LAN connections use HTTP without TLS. Use Printman only on trusted networks. The pairing PIN is stored encrypted on this device.</string>
 
     <!-- Server edit -->

@@ -1,30 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="brand_primary">#2563EB</color>
+    <!-- Printman 2.6.0 light palette (same tokens as src/Printman.Desktop/Themes/AppTheme.axaml). -->
+    <color name="brand_primary">#3465A1</color>
     <color name="brand_on_primary">#FFFFFF</color>
-    <color name="brand_container">#E8F0FF</color>
-    <color name="brand_on_container">#17346E</color>
-    <color name="lane_web">#059669</color>
-    <color name="lane_web_container">#E1F7EF</color>
+    <color name="brand_container">#E6EFFB</color>
+    <color name="brand_on_container">#112D4E</color>
+    <color name="lane_web">#127A4C</color>
+    <color name="lane_web_container">#E7F6EE</color>
     <color name="on_lane">#FFFFFF</color>
 
-    <color name="background">#F3F6FC</color>
+    <color name="background">#F5F7FB</color>
     <color name="surface">#FFFFFF</color>
-    <color name="surface_variant">#EEF3FB</color>
-    <color name="on_surface">#0F172A</color>
-    <color name="on_surface_variant">#52607A</color>
-    <color name="outline">#CBD5E1</color>
-    <color name="outline_soft">#E2E8F0</color>
+    <color name="surface_variant">#EFF4FA</color>
+    <color name="on_surface">#112D4E</color>
+    <color name="on_surface_variant">#485F79</color>
+    <color name="outline">#B2C4D9</color>
+    <color name="outline_soft">#D6E1EF</color>
+    <color name="wash">#E6EFFB</color>
 
-    <!-- Brand gradients (icon: #3B82F6 -> #1D4ED8) -->
-    <color name="hero_gradient_start">#3B82F6</color>
-    <color name="hero_gradient_end">#1D4ED8</color>
-    <color name="hero_text_primary">#FFFFFF</color>
-    <color name="hero_text_secondary">#DCE8FF</color>
-    <color name="hero_text_error">#FFE4E6</color>
-    <color name="app_gradient_start">#E7F0FF</color>
-    <color name="app_gradient_center">#F3F6FC</color>
-    <color name="app_gradient_end">#EEF4FF</color>
+    <!-- Hero card: HomeWashBrush with ink text. -->
+    <color name="hero_gradient_start">#E6EFFB</color>
+    <color name="hero_gradient_end">#E6EFFB</color>
+    <color name="hero_text_primary">#112D4E</color>
+    <color name="hero_text_secondary">#485F79</color>
+    <color name="hero_text_error">#B42135</color>
+    <color name="app_gradient_start">#F5F7FB</color>
+    <color name="app_gradient_center">#F5F7FB</color>
+    <color name="app_gradient_end">#F5F7FB</color>
 
     <color name="status_success">#15803D</color>
     <color name="status_warning">#B45309</color>

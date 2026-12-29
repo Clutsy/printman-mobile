@@ -9,15 +9,21 @@ import org.junit.Test
 class PrintServiceMapperTest {
 
     @Test
-    fun pageRangesMapToServerSyntax() {
+    fun pageRangesMapFromAndroidZeroBasedToServerOneBased() {
         assertEquals("all", PrintServiceMapper.pageRangeString(null))
         assertEquals("all", PrintServiceMapper.pageRangeString(emptyList()))
-        assertEquals("all", PrintServiceMapper.pageRangeString(listOf(1 to 3), allPages = true))
+        assertEquals("all", PrintServiceMapper.pageRangeString(listOf(0 to 3), allPages = true))
         assertEquals("all", PrintServiceMapper.pageRangeString(listOf(0 to Int.MAX_VALUE)))
-        assertEquals("1-3", PrintServiceMapper.pageRangeString(listOf(1 to 3)))
-        assertEquals("2", PrintServiceMapper.pageRangeString(listOf(2 to 2)))
-        assertEquals("1-3,5,7-", PrintServiceMapper.pageRangeString(listOf(1 to 3, 5 to 5, 7 to Int.MAX_VALUE)))
-        assertEquals("all", PrintServiceMapper.pageRangeString(listOf(0 to 0)))
+        // Android 0..0 is the first page; the server starts at page 1.
+        assertEquals("1", PrintServiceMapper.pageRangeString(listOf(0 to 0)))
+        // Android 0..2 is the first three pages.
+        assertEquals("1-3", PrintServiceMapper.pageRangeString(listOf(0 to 2)))
+        // Android 1..3 becomes pages 2 through 4 on the server.
+        assertEquals("2-4", PrintServiceMapper.pageRangeString(listOf(1 to 3)))
+        assertEquals("3", PrintServiceMapper.pageRangeString(listOf(2 to 2)))
+        assertEquals("1-3,6,8-", PrintServiceMapper.pageRangeString(listOf(0 to 2, 5 to 5, 7 to Int.MAX_VALUE)))
+        // Reversed ranges are normalized.
+        assertEquals("2-4", PrintServiceMapper.pageRangeString(listOf(3 to 1)))
     }
 
     @Test

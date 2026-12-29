@@ -20,6 +20,9 @@ import android.print.PrintDocumentAdapter
 import android.print.PrintDocumentInfo
 import android.provider.OpenableColumns
 import android.text.Html
+import android.webkit.WebResourceRequest
+import android.webkit.WebResourceResponse
+import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import com.eslamx7.printman.mobile.data.Capabilities
@@ -28,12 +31,14 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import org.json.JSONObject
+import java.io.ByteArrayInputStream
 import java.io.File
 import java.io.FileInputStream
 import java.io.FileOutputStream
 import java.io.InputStreamReader
 import java.io.OutputStreamWriter
 import java.nio.ByteBuffer
+import java.nio.CharBuffer
 import java.nio.charset.CharacterCodingException
 import java.nio.charset.Charset
 import java.nio.charset.CodingErrorAction
@@ -417,11 +422,28 @@ class FileStager(private val context: Context) {
             webView.settings.javaScriptEnabled = false
             webView.settings.allowFileAccess = false
             webView.settings.allowContentAccess = false
+            webView.settings.databaseEnabled = false
+            webView.settings.cacheMode = WebSettings.LOAD_NO_CACHE
+            @Suppress("DEPRECATION")
+            webView.settings.blockNetworkImage = true
+            webView.settings.blockNetworkLoads = true
             val loaded = kotlinx.coroutines.CompletableDeferred<Unit>()
             webView.webViewClient = object : WebViewClient() {
                 override fun onPageFinished(view: WebView?, url: String?) {
                     if (!loaded.isCompleted) loaded.complete(Unit)
                 }
+
+                override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest?): Boolean = true
+
+                @Suppress("DEPRECATION")
+                override fun shouldOverrideUrlLoading(view: WebView?, url: String?): Boolean = true
+
+                override fun shouldInterceptRequest(view: WebView?, request: WebResourceRequest?): WebResourceResponse? =
+                    blockNonLocalRequest(request?.url)
+
+                @Suppress("DEPRECATION")
+                override fun shouldInterceptRequest(view: WebView?, url: String?): WebResourceResponse? =
+                    blockNonLocalRequest(url?.let { Uri.parse(it) })
             }
             webView.loadDataWithBaseURL(null, html, "text/html", "utf-8", null)
             withTimeoutOrNull(8000) { loaded.await() }
@@ -478,6 +500,16 @@ class FileStager(private val context: Context) {
             try { bitmap?.recycle() } catch (_: Exception) {}
             try { webView?.destroy() } catch (_: Exception) {}
         }
+    }
+
+    /**
+     * Stops shared HTML from loading external or LAN resources. Only inline data: and about: URLs
+     * are allowed; every other request (http, https, file, content, ftp...) gets an empty reply.
+     */
+    private fun blockNonLocalRequest(uri: Uri?): WebResourceResponse? {
+        val scheme = uri?.scheme?.lowercase(Locale.US)
+        if (scheme == "data" || scheme == "about") return null
+        return WebResourceResponse("text/plain", "utf-8", ByteArrayInputStream(ByteArray(0)))
     }
 
     private fun normalizeTextToUtf8(input: File, output: File, charset: Charset): Int {
@@ -558,29 +590,48 @@ class FileStager(private val context: Context) {
             return StandardCharsets.UTF_16BE
         }
         // Validate the full stream as UTF-8; if it is invalid, fall back to Windows-1252.
+        return if (isValidUtf8(file)) StandardCharsets.UTF_8 else Charset.forName("windows-1252")
+    }
+
+    /**
+     * The three-argument decode() returns a CoderResult and does not throw on bad input.
+     * Check result.isError on every call, including the final decode and flush.
+     */
+    private fun isValidUtf8(file: File): Boolean {
+        val decoder = StandardCharsets.UTF_8.newDecoder()
+            .onMalformedInput(CodingErrorAction.REPORT)
+            .onUnmappableCharacter(CodingErrorAction.REPORT)
+        val input = ByteBuffer.allocate(8192).apply { limit(0) }
+        val output = CharBuffer.allocate(8192)
         return try {
-            val decoder = StandardCharsets.UTF_8.newDecoder()
-                .onMalformedInput(CodingErrorAction.REPORT)
-                .onUnmappableCharacter(CodingErrorAction.REPORT)
+            var valid = true
             FileInputStream(file).use { fis ->
                 val channel = fis.channel
-                val buffer = ByteBuffer.allocate(8192)
                 while (true) {
-                    buffer.clear()
-                    val count = channel.read(buffer)
-                    if (count == -1) break
-                    buffer.flip()
-                    decoder.decode(buffer, java.nio.CharBuffer.allocate(8192), false)
+                    input.compact()
+                    val read = channel.read(input)
+                    input.flip()
+                    val endOfInput = read == -1
+                    while (true) {
+                        val result = decoder.decode(input, output, endOfInput)
+                        output.clear()
+                        if (result.isError) {
+                            valid = false
+                            return@use
+                        }
+                        if (!result.isOverflow) break
+                    }
+                    if (endOfInput) {
+                        if (decoder.flush(output).isError) valid = false
+                        return@use
+                    }
                 }
-                buffer.clear()
-                decoder.decode(buffer, java.nio.CharBuffer.allocate(8192), true)
-                decoder.flush(java.nio.CharBuffer.allocate(8192))
             }
-            StandardCharsets.UTF_8
+            valid
         } catch (_: CharacterCodingException) {
-            Charset.forName("windows-1252")
+            false
         } catch (_: Exception) {
-            StandardCharsets.UTF_8
+            false
         }
     }
 

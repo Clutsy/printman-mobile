@@ -40,12 +40,15 @@
             android:id="@+id/queueServerSpinner"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/bg_spinner"
             android:minHeight="48dp" />
 
         <TextView
             android:id="@+id/queueLiveText"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
             android:layout_marginBottom="8dp"
             android:textAppearance="@style/TextAppearance.Printman.Muted" />
     </LinearLayout>

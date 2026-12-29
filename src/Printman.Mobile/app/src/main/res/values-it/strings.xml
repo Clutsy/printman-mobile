@@ -26,22 +26,28 @@
     <string name="clear">Pulisci</string>
 
     <!-- Home / print -->
-    <string name="title_print">Stampa</string>
+    <string name="title_print">Stampa un documento</string>
     <string name="tagline_print">Diretto al tuo server Printman</string>
     <string name="add_files">Aggiungi file</string>
     <string name="choose_files">Scegli file</string>
+    <string name="choose_files_title">Scegli i file da stampare</string>
+    <string name="choose_files_hint">PDF, immagini e file di testo</string>
+    <plurals name="files_count">
+        <item quantity="one">%1$d file</item>
+        <item quantity="other">%1$d file</item>
+    </plurals>
     <string name="no_server_title">Nessun server configurato</string>
     <string name="no_server_body">Aggiungi un server Printman con il codice QR, l\'URL in LAN o il PIN di abbinamento. Il server deve avere la UI web attiva (printman serve o l\'app desktop).</string>
     <string name="add_server">Aggiungi server</string>
     <string name="server_label">Server</string>
-    <string name="printer_label">Stampante</string>
+    <string name="printer_label">Stampante di destinazione</string>
     <string name="paper_label">Formato carta</string>
     <string name="copies_label">Copie</string>
-    <string name="pages_label">Pagine</string>
+    <string name="pages_label">Intervallo pagine</string>
     <string name="pages_hint">all, 1:3, 1,3,5, 2-</string>
     <string name="orientation_label">Orientamento</string>
     <string name="duplex_label">Fronte/retro</string>
-    <string name="color_label">Colore</string>
+    <string name="color_label">Modalità colore</string>
     <string name="orientation_auto">Automatico</string>
     <string name="orientation_portrait">Verticale</string>
     <string name="orientation_landscape">Orizzontale</string>
@@ -58,7 +64,7 @@
     <string name="force_mono_note">Il server forza la stampa in bianco e nero. Il colore è disattivato.</string>
     <string name="duplicate_warning">Attenzione: un file con lo stesso nome è già in coda per questa stampante.</string>
     <string name="duplicate_in_files">Alcuni file selezionati hanno lo stesso nome.</string>
-    <string name="files_empty">Nessun file selezionato. I formati supportati includono PDF, immagini, testo e PWG/URF. Per gli altri formati usa Condividi di Android o il menu Stampa di sistema.</string>
+    <string name="files_empty">Sono supportati PDF, immagini, testo e PWG/URF. Per gli altri formati usa Condividi di Android o il menu Stampa di sistema.</string>
     <string name="file_pages">%1$d pagine</string>
     <string name="file_page_one">1 pagina</string>
     <string name="file_converting">Conversione…</string>
@@ -96,7 +102,7 @@
     <string name="file_preparing">Preparazione…</string>
     <string name="file_unknown_size">Dimensione sconosciuta</string>
     <string name="max_upload_hint">Limite caricamento: %1$s</string>
-    <string name="options_title">Opzioni di stampa</string>
+    <string name="options_title">Impostazioni di stampa</string>
     <string name="files_title">File</string>
     <string name="server_unreachable_short">Server non raggiungibile</string>
 
@@ -166,6 +172,8 @@
     <string name="section_print_service">Servizio di stampa Android</string>
     <string name="print_service_info">Il servizio di stampa Printman aggiunge tutte le stampanti dei server salvati al menu Stampa di Android. I documenti delle altre app (ufficio, e-mail, pagine web) arrivano come PDF e vengono inviati direttamente al server.</string>
     <string name="print_service_status">Servizio attivo: %1$s</string>
+    <string name="service_enabled_yes">Sì</string>
+    <string name="service_enabled_no">No</string>
     <string name="open_android_print_settings">Apri impostazioni di stampa Android</string>
     <string name="section_appearance">Aspetto</string>
     <string name="theme_label">Tema</string>
@@ -189,9 +197,12 @@
     <string name="diagnostics_testing">Verifica…</string>
     <string name="section_about">Informazioni</string>
     <string name="about_version">Printman Mobile %1$s</string>
-    <string name="about_description">Client Android nativo per il server LAN Printman. Connessione diretta, senza cloud e senza proxy.</string>
+    <string name="about_description">Client Android nativo per il server LAN Printman di EslaMx7. Connessione diretta, senza cloud e senza proxy.</string>
     <string name="license_label">Licenza</string>
     <string name="license_text">Licenza MIT. Copyright (c) 2026 Printman Contributors.</string>
+    <string name="section_credits">Crediti</string>
+    <string name="credit_mobile">Printman Mobile by Clutsy</string>
+    <string name="credit_upstream">Printman by EslaMx7</string>
     <string name="cleartext_warning">Le connessioni in LAN usano HTTP senza TLS. Usa Printman solo su reti affidabili. Il PIN di abbinamento è salvato cifrato sul dispositivo.</string>
 
     <!-- Server edit -->

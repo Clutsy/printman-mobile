@@ -1,7 +1,10 @@
 package com.eslamx7.printman.mobile.ui
 
+import android.content.ActivityNotFoundException
 import android.content.Context
+import android.content.Intent
 import android.content.res.ColorStateList
+import android.net.Uri
 import android.view.View
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
@@ -16,6 +19,17 @@ import com.eslamx7.printman.mobile.data.PrinterStatusKind
 
 fun Context.toast(message: String) {
     Toast.makeText(this, message, Toast.LENGTH_LONG).show()
+}
+
+/** Opens a project or documentation link in the browser. */
+fun Context.openUrl(url: String) {
+    try {
+        startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+    } catch (_: ActivityNotFoundException) {
+        toast(getString(R.string.error_generic, url))
+    } catch (_: Exception) {
+        toast(getString(R.string.error_generic, url))
+    }
 }
 
 /** Simple value-backed spinner helper that suppresses callbacks during programmatic updates. */

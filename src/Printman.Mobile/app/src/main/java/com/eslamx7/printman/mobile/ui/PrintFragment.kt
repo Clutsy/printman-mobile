@@ -194,6 +194,12 @@ class PrintFragment : Fragment() {
         binding.copiesMinusButton.setOnClickListener { changeCopies(-1) }
         binding.copiesPlusButton.setOnClickListener { changeCopies(1) }
         binding.cancelBatchButton.setOnClickListener { cancelActiveBatch() }
+        binding.creditMobileLink.setOnClickListener {
+            requireContext().openUrl("https://github.com/Clutsy/printman-mobile")
+        }
+        binding.creditUpstreamLink.setOnClickListener {
+            requireContext().openUrl("https://github.com/EslaMx7/printman")
+        }
         binding.rememberCheckBox.isChecked = graph.settings.rememberSettings
         binding.rememberCheckBox.setOnCheckedChangeListener { _, checked ->
             if (!suppressOptionEvents) {
@@ -1182,6 +1188,7 @@ class PrintFragment : Fragment() {
         b.headerAddServerButton.visibility = if (noServers) View.GONE else View.VISIBLE
         b.printRefreshButton.isEnabled = !uploading && !batchActive
         b.printRefreshButton.alpha = if (uploading || batchActive) 0.4f else 1f
+        b.filesCountText.text = resources.getQuantityString(R.plurals.files_count, stagedFiles.size, stagedFiles.size)
         b.filesEmptyText.visibility = if (stagedFiles.isEmpty()) View.VISIBLE else View.GONE
         b.filesPreparingText.visibility = if (stagedFiles.any { it.status == StageStatus.PREPARING }) View.VISIBLE else View.GONE
         b.chooseFilesButton.isEnabled = !uploading && !batchActive
