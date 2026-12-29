@@ -22,6 +22,7 @@ public sealed class AppGraph
     private readonly object _shareLock = new();
     private readonly List<SharedInput> _pendingShareUris = new();
     private string? _pendingShareText;
+    private string? _pendingPairing;
 
     public bool OpenPrintServiceSettingsRequested { get; set; }
 
@@ -79,6 +80,21 @@ public sealed class AppGraph
     public void AddShareText(string text)
     {
         lock (_shareLock) _pendingShareText = text;
+    }
+
+    public void SetPendingPairing(string raw)
+    {
+        lock (_shareLock) _pendingPairing = raw;
+    }
+
+    public string? ConsumePendingPairing()
+    {
+        lock (_shareLock)
+        {
+            var value = _pendingPairing;
+            _pendingPairing = null;
+            return value;
+        }
     }
 
     public (List<SharedInput> Inputs, string? Text) TakeShares()

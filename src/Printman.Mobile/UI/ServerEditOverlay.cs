@@ -33,6 +33,12 @@ public sealed class ServerEditOverlay : UserControl, ISafeAware, IDisposable
     private readonly TextBlock _statusText;
     private readonly TapControl _scanButton, _testButton, _saveButton;
 
+    private readonly NsdDiscoveryService? _discovery;
+    private readonly StackPanel? _discoverList;
+    private readonly TextBlock? _discoverStatus;
+    private DispatcherTimer? _discoverTimer;
+    private int _discoveredCount;
+
     private bool _testing;
     private bool _closed;
     private CancellationTokenSource? _testCts;
@@ -41,7 +47,7 @@ public sealed class ServerEditOverlay : UserControl, ISafeAware, IDisposable
 
     private sealed record Inputs(string Url, string Pin, string Name);
 
-    public ServerEditOverlay(MainView shell, AppGraph graph, string? editingId)
+    public ServerEditOverlay(MainView shell, AppGraph graph, string? editingId, string? initialPairing = null)
     {
         _shell = shell;
         _graph = graph;
@@ -68,10 +74,10 @@ public sealed class ServerEditOverlay : UserControl, ISafeAware, IDisposable
 
         _nameField = new TextField(Loc.T("server_name_optional"), existing?.Name ?? "");
         _urlField = new TextField("http://192.168.1.10:5000", existing?.Url ?? "");
-        _pinField = new TextField(Loc.T("server_pin_hint"), existing?.Pin ?? "", maxLength: 4);
+        _pinField = new TextField(Loc.T("server_pin_hint"), existing?.Pin ?? "", maxLength: 8);
         _pinField.TextChanged += value =>
         {
-            var clean = new string(value.Where(char.IsDigit).Take(4).ToArray());
+            var clean = new string(value.Where(c => !char.IsWhiteSpace(c)).Take(8).ToArray());
             if (clean != value) _pinField.Text = clean;
         };
         _defaultCheck = new CheckBox
@@ -92,6 +98,21 @@ public sealed class ServerEditOverlay : UserControl, ISafeAware, IDisposable
         var form = Ui.V(10);
         form.Margin = new Thickness(16, 14, 16, 24);
         form.Children.Add(Ui.Muted(Loc.T("server_edit_subtitle")));
+        if (existing == null)
+        {
+            var discover = Ui.V(8);
+            discover.Children.Add(Ui.Section(Loc.T("discover_title")));
+            discover.Children.Add(Ui.Muted(Loc.T("discover_hint")));
+            _discoverStatus = Ui.Muted(Loc.T("discover_searching"));
+            discover.Children.Add(_discoverStatus);
+            _discoverList = Ui.V(6);
+            discover.Children.Add(_discoverList);
+            form.Children.Add(discover);
+            form.Children.Add(Ui.Line(p.OutlineSoft));
+            _discovery = new NsdDiscoveryService(graph.Context);
+            _discovery.ServerFound += OnDiscovered;
+            _discovery.Finished += OnDiscoveryFinished;
+        }
         form.Children.Add(Ui.Muted(Loc.T("server_name_label")));
         form.Children.Add(_nameField);
         form.Children.Add(Ui.Muted(Loc.T("server_url_label")));
@@ -120,6 +141,15 @@ public sealed class ServerEditOverlay : UserControl, ISafeAware, IDisposable
 
         _root = new Border { Background = p.Background, Child = grid };
         Content = _root;
+
+        if (!string.IsNullOrWhiteSpace(initialPairing)) ApplyScannedText(initialPairing!);
+        if (_discovery != null)
+        {
+            _discovery.Start();
+            _discoverTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(6) };
+            _discoverTimer.Tick += (_, _) => StopDiscovery();
+            _discoverTimer.Start();
+        }
     }
 
     public void SetSafeArea(Thickness safe)
@@ -131,6 +161,76 @@ public sealed class ServerEditOverlay : UserControl, ISafeAware, IDisposable
     {
         _closed = true;
         try { _testCts?.Cancel(); } catch (Exception) { }
+        StopDiscovery();
+        if (_discovery != null)
+        {
+            _discovery.ServerFound -= OnDiscovered;
+            _discovery.Finished -= OnDiscoveryFinished;
+        }
+    }
+
+    // ------------------------------------------------------------------
+    // Nearby Printman servers (DNS-SD)
+    // ------------------------------------------------------------------
+
+    private void StopDiscovery()
+    {
+        _discoverTimer?.Stop();
+        _discoverTimer = null;
+        _discovery?.Stop();
+    }
+
+    private void OnDiscovered(DiscoveredPrintmanServer server)
+    {
+        Dispatcher.UIThread.Post(() => AddDiscovered(server));
+    }
+
+    private void OnDiscoveryFinished()
+    {
+        Dispatcher.UIThread.Post(() =>
+        {
+            if (_closed || _discoverStatus == null) return;
+            if (_discoveredCount == 0)
+            {
+                _discoverStatus.Text = Loc.T("discover_empty");
+                _discoverStatus.IsVisible = true;
+            }
+        });
+    }
+
+    private void AddDiscovered(DiscoveredPrintmanServer server)
+    {
+        if (_closed || _discoverList == null) return;
+        _discoveredCount++;
+        if (_discoverStatus != null) _discoverStatus.IsVisible = false;
+        var p = AppTheme.P;
+        var content = Ui.V(2);
+        content.Children.Add(Ui.Text(server.Name, 14, p.OnSurface, FontWeight.SemiBold));
+        content.Children.Add(Ui.Muted(server.Url));
+        var row = new TapControl
+        {
+            Background = p.Surface,
+            BorderBrush = p.OutlineSoft,
+            BorderThickness = new Thickness(1),
+            CornerRadius = new CornerRadius(12),
+            Padding = new Thickness(12, 10),
+            Child = content,
+            Tap = () => UseDiscovered(server),
+        };
+        _discoverList.Children.Add(row);
+    }
+
+    private void UseDiscovered(DiscoveredPrintmanServer server)
+    {
+        if (_closed || _testing) return;
+        _urlField.Text = server.Url;
+        if (string.IsNullOrWhiteSpace(_nameField.Text))
+            _nameField.Text = server.PrinterName ?? HostPart(server.Url);
+        _pinField.Text = "";
+        ClearStatus();
+        _ = TestClickedAsync();
+        StopDiscovery();
+        _pinField.Focus();
     }
 
     private void Close()

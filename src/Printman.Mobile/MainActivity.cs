@@ -24,6 +24,7 @@ namespace Printman.Mobile;
 [IntentFilter(new[] { Intent.ActionMain }, Categories = new[] { Intent.CategoryLauncher })]
 [IntentFilter(new[] { Intent.ActionSend }, Categories = new[] { Intent.CategoryDefault }, DataMimeType = "*/*")]
 [IntentFilter(new[] { Intent.ActionSendMultiple }, Categories = new[] { Intent.CategoryDefault }, DataMimeType = "*/*")]
+[IntentFilter(new[] { Intent.ActionView }, Categories = new[] { Intent.CategoryDefault, Intent.CategoryBrowsable }, DataScheme = "printman", DataHost = "pair")]
 public class MainActivity : AvaloniaMainActivity
 {
     public const string ExtraOpenPrintServiceSettings = "open_print_service_settings";
@@ -91,6 +92,18 @@ public class MainActivity : AvaloniaMainActivity
             intent.RemoveExtra(ExtraOpenPrintServiceSettings);
             graph.OpenPrintServiceSettingsRequested = true;
             MainView.Current?.OpenPrintServiceSettings();
+        }
+
+        if (intent.Action == Intent.ActionView)
+        {
+            var data = intent.DataString;
+            if (!string.IsNullOrWhiteSpace(data) &&
+                data!.StartsWith("printman://", StringComparison.OrdinalIgnoreCase))
+            {
+                graph.SetPendingPairing(data);
+                MainView.Current?.OpenPendingPairing();
+                return;
+            }
         }
 
         if (AddSharedContent(intent, graph))

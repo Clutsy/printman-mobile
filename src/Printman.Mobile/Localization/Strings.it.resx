@@ -291,4 +291,8 @@ Aggiungi o modifica i server qui o nella app, poi scegli Printman dal menu Stamp
   <data name="pages_none_match" xml:space="preserve"><value>Nessuna pagina corrisponde a questa selezione.</value></data>
   <data name="pages_unknown_count" xml:space="preserve"><value>Il numero di pagine non è disponibile per questo file.</value></data>
   <data name="preview_zoom_hint" xml:space="preserve"><value>Pizzica per ingrandire</value></data>
+  <data name="discover_title" xml:space="preserve"><value>Server Printman vicini</value></data>
+  <data name="discover_hint" xml:space="preserve"><value>Rilevati sulla tua rete tramite Printman Desktop o un server Printman che condivide stampanti.</value></data>
+  <data name="discover_searching" xml:space="preserve"><value>Ricerca di server Printman sulla rete…</value></data>
+  <data name="discover_empty" xml:space="preserve"><value>Nessun server Printman trovato nelle vicinanze. Usa il codice QR o inserisci l'indirizzo.</value></data>
 </root>

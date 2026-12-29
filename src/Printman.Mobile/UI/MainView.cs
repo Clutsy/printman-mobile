@@ -136,6 +136,7 @@ public sealed class MainView : UserControl
             _graph.OpenPrintServiceSettingsRequested = false;
             OpenPrintServiceSettings();
         }
+        OpenPendingPairing();
     }
 
     private void OnDetached(object? sender, VisualTreeAttachmentEventArgs e)
@@ -336,10 +337,16 @@ public sealed class MainView : UserControl
         entry.OnClosed?.Invoke();
     }
 
-    public void OpenServerEdit(string? serverId)
+    public void OpenServerEdit(string? serverId, string? pairingText = null)
     {
-        var overlay = new ServerEditOverlay(this, _graph, serverId);
+        var overlay = new ServerEditOverlay(this, _graph, serverId, pairingText);
         PushOverlay(overlay);
+    }
+
+    public void OpenPendingPairing()
+    {
+        var pairing = _graph.ConsumePendingPairing();
+        if (!string.IsNullOrWhiteSpace(pairing)) OpenServerEdit(null, pairing);
     }
 
     public void OpenPrintServiceSettings()

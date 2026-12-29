@@ -21,6 +21,9 @@ The screenshots below show the app in English.
 ## Features
 
 - Multiple Printman servers with URL, QR code, and PIN pairing.
+- Automatic discovery of nearby Printman servers and Printman Desktop instances on the
+  same network, through the DNS-SD records that Printman advertises for its shared printers.
+- Pairing links (`printman://pair?...`) and QR payloads made by Printman Desktop or the server.
 - Print files from the app, from Android Share, or from the Android system print dialog.
 - Android `PrintService` that publishes every printer of every saved server.
 - File sources: gallery, files, and PDF picker.
@@ -63,7 +66,7 @@ the command-line tools). The debug APK is written to:
 src/Printman.Mobile/bin/Debug/net10.0-android/com.eslamx7.printman.mobile-Signed.apk
 ```
 
-A prebuilt debug APK is kept at `src/Printman.Mobile/dist/PrintmanMobile-1.3.0.apk`
+A prebuilt debug APK is kept at `src/Printman.Mobile/dist/PrintmanMobile-1.4.0.apk`
 when it is present locally. The `dist/` folder is ignored by Git.
 
 The release APK is attached to [GitHub Releases](https://github.com/Clutsy/printman-mobile/releases).
@@ -74,15 +77,15 @@ The release APK is attached to [GitHub Releases](https://github.com/Clutsy/print
 dotnet test tests/Printman.Mobile.Tests/Printman.Mobile.Tests.csproj
 ```
 
-The unit tests cover pairing URL parsing, page-range validation, page-mode helpers,
-and print-service mapping. They do not print to a physical printer.
+The unit tests cover pairing URL parsing, nearby-server DNS-SD parsing, page-range
+validation, page-mode helpers, and print-service mapping. They do not print to a physical printer.
 
 ## Continuous integration
 
 `.github/workflows/android.yml` installs the .NET Android workload, runs the unit
 tests, builds the debug APK on every push and pull request, and uploads the APK as a
 workflow artifact. It can also be started manually with `workflow_dispatch`. Pushing a
-tag that starts with `v` (for example `v1.3.0`) creates a GitHub Release with
+tag that starts with `v` (for example `v1.4.0`) creates a GitHub Release with
 `PrintmanMobile-<version>.apk` attached.
 
 ## Credits
@@ -101,10 +104,14 @@ maintainer asked to keep `EslaMx7/printman` .NET-only and to publish this Androi
 as a standalone community project under `Clutsy/printman-mobile`. This repository
 therefore lives outside the upstream repo.
 
-This Android client is now a .NET app as well: it uses .NET 10 for Android and
-Avalonia 12.2.2 (the same UI toolkit as the Printman desktop app) with C# code for all
-screens. The Android-specific parts (PrintService, share intents, PDF rendering, the
-HTML-to-PDF WebView with network blocked, Keystore encryption, camera capture for QR
+This Android client is now a .NET app as well: .NET 10 for Android with Avalonia 12.2.2,
+the same UI toolkit as Printman Desktop, and C# code for all screens. It shares the
+desktop theme dictionary (`Themes/AppTheme.axaml`, copied from
+`src/Printman.Desktop/Themes/AppTheme.axaml`), finds nearby Printman Desktop and server
+instances from the mDNS records that Printman publishes for its shared printers, and
+opens `printman://pair` pairing links and QR payloads. The Android-specific parts
+(PrintService, share intents, PDF rendering, the HTML-to-PDF WebView with network
+blocked, Keystore encryption, camera capture and network service discovery for QR
 pairing) use the .NET for Android bindings. No Java or Kotlin sources are used.
 
 ## Security and privacy

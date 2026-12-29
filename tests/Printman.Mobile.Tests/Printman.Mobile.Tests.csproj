@@ -15,6 +15,7 @@
     <Compile Include="..\..\src\Printman.Mobile\Core\PageRangeValidator.cs" Link="Core\PageRangeValidator.cs" />
     <Compile Include="..\..\src\Printman.Mobile\Core\PageSelection.cs" Link="Core\PageSelection.cs" />
     <Compile Include="..\..\src\Printman.Mobile\Core\PrintServiceMapper.cs" Link="Core\PrintServiceMapper.cs" />
+    <Compile Include="..\..\src\Printman.Mobile\Core\Discovery\PrintmanNsdParser.cs" Link="Core\Discovery\PrintmanNsdParser.cs" />
   </ItemGroup>
 
   <ItemGroup>

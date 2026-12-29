@@ -1,11 +1,15 @@
 using Application = Avalonia.Application;
 using Avalonia;
+using Avalonia.Controls;
 using Avalonia.Media;
 using Avalonia.Styling;
 
 namespace Printman.Mobile.UI;
 
-/// <summary>Printman 2.6.0 color tokens (same values as src/Printman.Desktop/Themes/AppTheme.axaml).</summary>
+/// <summary>
+/// Printman colors. Shared tokens are read from Themes/AppTheme.axaml, the same dictionary used by
+/// Printman Desktop. Only tokens that exist only in the mobile design are defined here.
+/// </summary>
 public sealed class Palette
 {
     public IBrush BrandPrimary = null!, BrandOnPrimary = null!, BrandContainer = null!, BrandOnContainer = null!;
@@ -19,37 +23,61 @@ public sealed class Palette
 
     private static IBrush B(string hex) => new SolidColorBrush(Color.Parse(hex));
 
-    public static Palette Light() => new()
+    private static IBrush Shared(string key, ThemeVariant variant, string fallbackHex)
     {
-        BrandPrimary = B("#3465A1"), BrandOnPrimary = B("#FFFFFF"), BrandContainer = B("#E6EFFB"), BrandOnContainer = B("#112D4E"),
-        LaneWeb = B("#127A4C"), LaneWebContainer = B("#E7F6EE"), OnLane = B("#FFFFFF"),
-        Background = B("#F5F7FB"), Surface = B("#FFFFFF"), SurfaceVariant = B("#EFF4FA"), OnSurface = B("#112D4E"), OnSurfaceVariant = B("#485F79"),
-        Outline = B("#B2C4D9"), OutlineSoft = B("#D6E1EF"), Wash = B("#E6EFFB"),
-        HeroTextPrimary = B("#112D4E"), HeroTextSecondary = B("#485F79"), HeroTextError = B("#B42135"),
-        StatusSuccess = B("#15803D"), StatusWarning = B("#B45309"), StatusError = B("#B91C1C"), StatusNeutral = B("#475569"), BadgeText = B("#FFFFFF"),
-        AlertInfoBg = B("#DBEAFE"), AlertInfoFg = B("#1E3A8A"), AlertWarningBg = B("#FEF3C7"), AlertWarningFg = B("#78350F"),
-        AlertErrorBg = B("#FEE2E2"), AlertErrorFg = B("#7F1D1D"), AlertSuccessBg = B("#DCFCE7"), AlertSuccessFg = B("#14532D"),
-    };
+        var app = Application.Current;
+        if (app != null && app.TryFindResource(key, variant, out var value) && value is IBrush brush)
+            return brush;
+        return B(fallbackHex);
+    }
 
-    public static Palette Dark() => new()
+    public static Palette Light() => Build(ThemeVariant.Light, false);
+    public static Palette Dark() => Build(ThemeVariant.Dark, true);
+
+    private static Palette Build(ThemeVariant variant, bool dark) => new()
     {
-        BrandPrimary = B("#B6D6FA"), BrandOnPrimary = B("#112D4E"), BrandContainer = B("#213C5C"), BrandOnContainer = B("#EDF4FC"),
-        LaneWeb = B("#4FCF93"), LaneWebContainer = B("#183528"), OnLane = B("#052E1E"),
-        Background = B("#101B29"), Surface = B("#192B40"), SurfaceVariant = B("#233950"), OnSurface = B("#EDF4FC"), OnSurfaceVariant = B("#C2D3E6"),
-        Outline = B("#547294"), OutlineSoft = B("#344B65"), Wash = B("#213C5C"),
-        HeroTextPrimary = B("#EDF4FC"), HeroTextSecondary = B("#C2D3E6"), HeroTextError = B("#FF98A2"),
-        StatusSuccess = B("#4ADE80"), StatusWarning = B("#FBBF24"), StatusError = B("#F87171"), StatusNeutral = B("#94A3B8"), BadgeText = B("#0F172A"),
-        AlertInfoBg = B("#1E3A8A"), AlertInfoFg = B("#FFFFFF"), AlertWarningBg = B("#78350F"), AlertWarningFg = B("#FFFFFF"),
-        AlertErrorBg = B("#7F1D1D"), AlertErrorFg = B("#FFFFFF"), AlertSuccessBg = B("#14532D"), AlertSuccessFg = B("#FFFFFF"),
+        BrandPrimary = Shared(ThemeKeys.HomeAccent, variant, dark ? "#B6D6FA" : "#3465A1"),
+        BrandOnPrimary = Shared(ThemeKeys.HomeOnAccent, variant, dark ? "#112D4E" : "#FFFFFF"),
+        BrandContainer = Shared(ThemeKeys.HomeWash, variant, dark ? "#213C5C" : "#E6EFFB"),
+        BrandOnContainer = Shared(ThemeKeys.HomeInk, variant, dark ? "#EDF4FC" : "#112D4E"),
+        LaneWeb = Shared(ThemeKeys.LaneWebAccent, variant, dark ? "#4FCF93" : "#127A4C"),
+        LaneWebContainer = Shared(ThemeKeys.LaneWebTint, variant, dark ? "#183528" : "#E7F6EE"),
+        OnLane = B(dark ? "#052E1E" : "#FFFFFF"),
+        Background = Shared(ThemeKeys.HomeCanvas, variant, dark ? "#101B29" : "#F5F7FB"),
+        Surface = Shared(ThemeKeys.HomeSurface, variant, dark ? "#192B40" : "#FFFFFF"),
+        SurfaceVariant = B(dark ? "#233950" : "#EFF4FA"),
+        OnSurface = Shared(ThemeKeys.HomeInk, variant, dark ? "#EDF4FC" : "#112D4E"),
+        OnSurfaceVariant = B(dark ? "#C2D3E6" : "#485F79"),
+        Outline = B(dark ? "#547294" : "#B2C4D9"),
+        OutlineSoft = Shared(ThemeKeys.HomeBorder, variant, dark ? "#344B65" : "#D6E1EF"),
+        Wash = Shared(ThemeKeys.HomeWash, variant, dark ? "#213C5C" : "#E6EFFB"),
+        HeroTextPrimary = Shared(ThemeKeys.HomeInk, variant, dark ? "#EDF4FC" : "#112D4E"),
+        HeroTextSecondary = B(dark ? "#C2D3E6" : "#485F79"),
+        HeroTextError = B(dark ? "#FF98A2" : "#B42135"),
+        StatusSuccess = Shared(ThemeKeys.StatusSuccess, variant, dark ? "#4ADE80" : "#15803D"),
+        StatusWarning = Shared(ThemeKeys.StatusWarning, variant, dark ? "#FBBF24" : "#B45309"),
+        StatusError = Shared(ThemeKeys.StatusError, variant, dark ? "#F87171" : "#B91C1C"),
+        StatusNeutral = Shared(ThemeKeys.StatusNeutral, variant, dark ? "#94A3B8" : "#475569"),
+        BadgeText = Shared(ThemeKeys.StatusNeutralForeground, variant, dark ? "#0F172A" : "#FFFFFF"),
+        AlertInfoBg = Shared(ThemeKeys.AlertInfoBackground, variant, dark ? "#1E3A8A" : "#DBEAFE"),
+        AlertInfoFg = Shared(ThemeKeys.AlertInfoForeground, variant, dark ? "#FFFFFF" : "#1E3A8A"),
+        AlertWarningBg = Shared(ThemeKeys.AlertWarningBackground, variant, dark ? "#78350F" : "#FEF3C7"),
+        AlertWarningFg = Shared(ThemeKeys.AlertWarningForeground, variant, dark ? "#FFFFFF" : "#78350F"),
+        AlertErrorBg = Shared(ThemeKeys.AlertErrorBackground, variant, dark ? "#7F1D1D" : "#FEE2E2"),
+        AlertErrorFg = Shared(ThemeKeys.AlertErrorForeground, variant, dark ? "#FFFFFF" : "#7F1D1D"),
+        AlertSuccessBg = B(dark ? "#14532D" : "#DCFCE7"),
+        AlertSuccessFg = B(dark ? "#FFFFFF" : "#14532D"),
     };
 }
 
 public static class AppTheme
 {
-    private static readonly Palette LightPalette = Palette.Light();
-    private static readonly Palette DarkPalette = Palette.Dark();
+    private static Palette? _lightPalette;
+    private static Palette? _darkPalette;
 
-    public static Palette P => Application.Current?.ActualThemeVariant == ThemeVariant.Dark ? DarkPalette : LightPalette;
+    public static Palette P => IsDark
+        ? _darkPalette ??= Palette.Dark()
+        : _lightPalette ??= Palette.Light();
 
     public static bool IsDark => Application.Current?.ActualThemeVariant == ThemeVariant.Dark;
 

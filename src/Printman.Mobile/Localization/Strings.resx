@@ -291,4 +291,8 @@ Add or edit servers here or in the app, then choose Printman from any app print 
   <data name="pages_none_match" xml:space="preserve"><value>No pages match this selection.</value></data>
   <data name="pages_unknown_count" xml:space="preserve"><value>Page count is not available for this file.</value></data>
   <data name="preview_zoom_hint" xml:space="preserve"><value>Pinch to zoom</value></data>
+  <data name="discover_title" xml:space="preserve"><value>Nearby Printman servers</value></data>
+  <data name="discover_hint" xml:space="preserve"><value>Found on your network through Printman Desktop or a Printman server that shares printers.</value></data>
+  <data name="discover_searching" xml:space="preserve"><value>Searching for Printman servers on your network…</value></data>
+  <data name="discover_empty" xml:space="preserve"><value>No nearby Printman server found. Use the QR code or type the address.</value></data>
 </root>

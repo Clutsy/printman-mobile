@@ -53,6 +53,15 @@ public class PairUrlParserTests
     }
 
     [Fact]
+    public void AcceptsSixDigitServerPin()
+    {
+        var result = PairUrlParser.Parse("http://host:5000/?pin=123456");
+        Assert.True(result.Success);
+        Assert.Equal("http://host:5000", result.Parsed!.Url);
+        Assert.Equal("123456", result.Parsed.Pin);
+    }
+
+    [Fact]
     public void NestedPairUrlOverridesPin()
     {
         var nested = Uri.EscapeDataString("http://host:5000/?pin=1111");
@@ -79,6 +88,72 @@ public class PairUrlParserTests
     public void ValidPinCheck(string pin, bool expected)
     {
         Assert.Equal(expected, PairUrlParser.IsValidPin(pin));
+    }
+}
+
+public class PrintmanNsdParserTests
+{
+    private static Dictionary<string, string> Txt(params (string Key, string Value)[] pairs)
+    {
+        var map = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var pair in pairs) map[pair.Key] = pair.Value;
+        return map;
+    }
+
+    [Fact]
+    public void ResolvesDesktopServiceWithAdminUrl()
+    {
+        var txt = Txt(
+            ("ty", "Printman Microsoft Print to PDF"),
+            ("product", "(Printman Microsoft Print to PDF)"),
+            ("adminurl", "http://desktop-printman.local:5000/"));
+        var server = PrintmanNsdParser.FromTxt(txt, "192.168.1.52", "Microsoft Print to PDF");
+        Assert.NotNull(server);
+        Assert.Equal("http://192.168.1.52:5000", server!.Url);
+        Assert.Equal("Printman · Microsoft Print to PDF", server.Name);
+        Assert.Equal("Microsoft Print to PDF", server.PrinterName);
+        Assert.Equal("192.168.1.52", server.Host);
+        Assert.Equal(5000, server.Port);
+    }
+
+    [Fact]
+    public void FallsBackToAdvertisedMdnsHost()
+    {
+        var txt = Txt(
+            ("ty", "Printman Desk"),
+            ("adminurl", "http://desktop-printman.local:5000/"));
+        var server = PrintmanNsdParser.FromTxt(txt, null, "Desk");
+        Assert.NotNull(server);
+        Assert.Equal("http://desktop-printman.local:5000", server!.Url);
+    }
+
+    [Fact]
+    public void IgnoresServicesWithoutPrintmanMarkerOrAdminUrl()
+    {
+        var otherPrinter = Txt(("ty", "HP LaserJet"), ("adminurl", "http://printer.local/"));
+        Assert.Null(PrintmanNsdParser.FromTxt(otherPrinter, "192.168.1.20", "HP LaserJet"));
+        var noAdminUrl = Txt(("ty", "Printman Desk"), ("product", "(Printman Desk)"));
+        Assert.Null(PrintmanNsdParser.FromTxt(noAdminUrl, "192.168.1.52", "Desk"));
+        Assert.Null(PrintmanNsdParser.FromTxt(Txt(), "192.168.1.52", "Desk"));
+    }
+
+    [Fact]
+    public void HandlesScopedIpv6Host()
+    {
+        var txt = Txt(("ty", "Printman Desk"), ("adminurl", "http://desktop-printman.local:5000/"));
+        var server = PrintmanNsdParser.FromTxt(txt, "fe80::1%wlan0", "Desk");
+        Assert.NotNull(server);
+        Assert.Equal("http://[fe80::1]:5000", server!.Url);
+    }
+
+    [Fact]
+    public void UsesServiceNameWhenTypeHasNoPrinter()
+    {
+        var txt = Txt(("product", "(Printman)"), ("adminurl", "http://desk.local:5050/"));
+        var server = PrintmanNsdParser.FromTxt(txt, "10.0.0.5", "Printman - Desk");
+        Assert.NotNull(server);
+        Assert.Equal("http://10.0.0.5:5050", server!.Url);
+        Assert.Equal("Printman - Desk", server.PrinterName);
     }
 }
 

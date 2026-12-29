@@ -10,7 +10,8 @@ is not part of this repository. Do not add server code or a WebView UI.
 - `src/Printman.Mobile/`
   - `Core/` — direct HTTP API client, SSE client, models, parsers, repositories,
     settings, file staging, page selection and validation, the Android `PrintService`
-    and print-job mapping, QR capture helpers.
+    and print-job mapping, QR capture helpers, nearby-server discovery
+    (`Core/Discovery/PrintmanNsdParser.cs`, `Core/NsdDiscoveryService.cs`).
   - `UI/` — Avalonia views built in C# (`MainView`, tabs, overlays, dialogs, theme
     palettes in `Theme.cs`, icons).
   - `Localization/` — `Strings.resx` plus five satellite `.resx` files.
@@ -48,7 +49,14 @@ or a virtual printer. Never send test jobs to a real printer.
 
 - Keep edge-to-edge insets on every screen: use `MainView` safe-area handling
   (`ISafeAware`) for overlays and dialogs.
-- Keep light and dark palettes in `UI/Theme.cs` aligned with the Printman 2.6.0 colors.
+- Shared light and dark color tokens live in `Themes/AppTheme.axaml`, copied verbatim
+  from `src/Printman.Desktop/Themes/AppTheme.axaml`. `UI/Theme.cs` reads them by key
+  (`Themes/ThemeKeys.cs`) and defines only mobile-only tokens. Keep both aligned with
+  the Printman 2.6.0 colors.
+- Nearby-server discovery reads the `_ipp._tcp` TXT keys that Printman advertises
+  (`ty`/`product` with "Printman" and `adminurl`). Do not list services without `adminurl`
+  or without the Printman marker.
+- Keep the `printman://pair` deep link and `ServerEditOverlay` pairing prefill working.
 - Add every new string to all six `.resx` files: `Strings.resx`, `Strings.it.resx`,
   `Strings.es.resx`, `Strings.fr.resx`, `Strings.de.resx`, `Strings.pt.resx`.
   Keep placeholders identical.

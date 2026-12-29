@@ -291,4 +291,8 @@ Füge hier oder in der App Server hinzu oder bearbeite sie, und wähle dann Prin
   <data name="pages_none_match" xml:space="preserve"><value>Keine Seite entspricht dieser Auswahl.</value></data>
   <data name="pages_unknown_count" xml:space="preserve"><value>Die Seitenzahl ist für diese Datei nicht verfügbar.</value></data>
   <data name="preview_zoom_hint" xml:space="preserve"><value>Zum Zoomen zusammenziehen</value></data>
+  <data name="discover_title" xml:space="preserve"><value>Printman-Server in der Nähe</value></data>
+  <data name="discover_hint" xml:space="preserve"><value>Im Netzwerk gefunden über Printman Desktop oder einen Printman-Server, der Drucker freigibt.</value></data>
+  <data name="discover_searching" xml:space="preserve"><value>Suche nach Printman-Servern im Netzwerk…</value></data>
+  <data name="discover_empty" xml:space="preserve"><value>Kein Printman-Server in der Nähe gefunden. Nutze den QR-Code oder gib die Adresse ein.</value></data>
 </root>
