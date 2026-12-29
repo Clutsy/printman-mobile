@@ -218,7 +218,8 @@ public sealed class MainView : UserControl
         Grid.SetRow(topWrap, 0);
         _mainGrid.Children.Add(topWrap);
 
-        _tabHost = new Grid();
+        if (_tabHost == null) _tabHost = new Grid();
+        else _tabHost.Children.Clear();
         foreach (var tab in new Control[] { print, queue, activity, settings })
         {
             tab.IsVisible = TabView(_currentTab) == tab;

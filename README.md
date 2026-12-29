@@ -18,6 +18,10 @@ The screenshots below show the app in English.
 | --- | --- |
 | <img src="docs/screenshots/queue.png" width="260" alt="Queue screen"> | <img src="docs/screenshots/settings.png" width="260" alt="Settings screen"> |
 
+| Add server and nearby discovery |
+| --- |
+| <img src="docs/screenshots/discovery.png" width="260" alt="Add server screen with a nearby Printman server found through DNS-SD discovery"> |
+
 ## Features
 
 - Multiple Printman servers with URL, QR code, and PIN pairing.
@@ -55,21 +59,30 @@ platform API 36 (build-tools and platform-tools).
 
 ```bash
 dotnet workload install android
-dotnet build src/Printman.Mobile/Printman.Mobile.csproj -c Debug
+dotnet publish src/Printman.Mobile/Printman.Mobile.csproj -c Release
 ```
 
 If the Android SDK is not found automatically, pass
 `-p:AndroidSdkDirectory="<path to Android SDK>"` (and set `ANDROID_HOME` if you use
-the command-line tools). The debug APK is written to:
+the command-line tools).
+
+The project builds three Android ABIs: `armeabi-v7a` (`android-arm`), `arm64-v8a`
+(`android-arm64`), and `x86_64` (`android-x64`). The Release build uses SDK-only
+linking and profile-guided AOT compilation, which keeps the APK smaller and makes
+cold start much faster on older 32-bit ARM phones. The Release APK is written to:
 
 ```text
-src/Printman.Mobile/bin/Debug/net10.0-android/com.eslamx7.printman.mobile-Signed.apk
+src/Printman.Mobile/bin/Release/net10.0-android/com.eslamx7.printman.mobile-Signed.apk
 ```
 
-A prebuilt debug APK is kept at `src/Printman.Mobile/dist/PrintmanMobile-1.4.0.apk`
+For development, `dotnet build src/Printman.Mobile/Printman.Mobile.csproj -c Debug`
+skips linking and AOT and writes the Debug APK to
+`src/Printman.Mobile/bin/Debug/net10.0-android/com.eslamx7.printman.mobile-Signed.apk`.
+
+A prebuilt Release APK is kept at `src/Printman.Mobile/dist/PrintmanMobile-1.4.0.apk`
 when it is present locally. The `dist/` folder is ignored by Git.
 
-The release APK is attached to [GitHub Releases](https://github.com/Clutsy/printman-mobile/releases).
+Release APKs are also attached to [GitHub Releases](https://github.com/Clutsy/printman-mobile/releases).
 
 ## Tests
 
@@ -83,7 +96,7 @@ validation, page-mode helpers, and print-service mapping. They do not print to a
 ## Continuous integration
 
 `.github/workflows/android.yml` installs the .NET Android workload, runs the unit
-tests, builds the debug APK on every push and pull request, and uploads the APK as a
+tests, builds the Release APK on every push and pull request, and uploads the APK as a
 workflow artifact. It can also be started manually with `workflow_dispatch`. Pushing a
 tag that starts with `v` (for example `v1.4.0`) creates a GitHub Release with
 `PrintmanMobile-<version>.apk` attached.

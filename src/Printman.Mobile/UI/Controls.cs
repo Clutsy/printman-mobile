@@ -14,7 +14,9 @@ namespace Printman.Mobile.UI;
 
 public class TapControl : Border
 {
+    private const double TapSlop = 12;
     private bool _pressed;
+    private Point _pressPoint;
     public Action? Tap { get; set; }
     public bool Interactive { get; set; } = true;
     public bool Enabled => Interactive;
@@ -31,6 +33,7 @@ public class TapControl : Border
     {
         if (!Interactive) return;
         _pressed = true;
+        _pressPoint = e.GetPosition(this);
         Opacity = 0.72;
         e.Pointer.Capture(this);
         e.Handled = true;
@@ -39,10 +42,12 @@ public class TapControl : Border
     private void OnReleased(object? sender, PointerReleasedEventArgs e)
     {
         if (!_pressed) return;
+        var end = e.GetPosition(this);
+        var isTap = Math.Abs(end.X - _pressPoint.X) <= TapSlop && Math.Abs(end.Y - _pressPoint.Y) <= TapSlop;
         ResetPress();
         e.Pointer.Capture(null);
         e.Handled = true;
-        if (Interactive) Tap?.Invoke();
+        if (Interactive && isTap) Tap?.Invoke();
     }
 
     private void ResetPress()

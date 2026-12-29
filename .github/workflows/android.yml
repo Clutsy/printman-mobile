@@ -36,13 +36,13 @@ jobs:
         run: dotnet test tests/Printman.Mobile.Tests/Printman.Mobile.Tests.csproj -c Debug
 
       - name: Build APK
-        run: dotnet build src/Printman.Mobile/Printman.Mobile.csproj -c Debug -p:AndroidSdkDirectory="$ANDROID_HOME"
+        run: dotnet publish src/Printman.Mobile/Printman.Mobile.csproj -c Release -p:AndroidSdkDirectory="$ANDROID_HOME"
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: PrintmanMobile-debug
-          path: src/Printman.Mobile/bin/Debug/net10.0-android/com.eslamx7.printman.mobile-Signed.apk
+          name: PrintmanMobile-release
+          path: src/Printman.Mobile/bin/Release/net10.0-android/com.eslamx7.printman.mobile-Signed.apk
           if-no-files-found: error
 
       - name: Publish GitHub release
@@ -51,7 +51,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           VERSION="${GITHUB_REF_NAME#v}"
-          cp src/Printman.Mobile/bin/Debug/net10.0-android/com.eslamx7.printman.mobile-Signed.apk "PrintmanMobile-${VERSION}.apk"
+          cp src/Printman.Mobile/bin/Release/net10.0-android/com.eslamx7.printman.mobile-Signed.apk "PrintmanMobile-${VERSION}.apk"
           gh release create "$GITHUB_REF_NAME" "PrintmanMobile-${VERSION}.apk" \
             --title "Printman Mobile v${VERSION}" \
-            --notes "Debug APK of the Printman Android client v${VERSION}. Requires Android 6.0 or newer and a Printman server on the same network."
+            --notes "Release APK of the Printman Android client v${VERSION} for armeabi-v7a, arm64-v8a and x86_64. Requires Android 6.0 or newer and a Printman server on the same network."

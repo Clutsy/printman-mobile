@@ -33,13 +33,18 @@ platform API 36.
 ```bash
 dotnet workload install android
 dotnet test tests/Printman.Mobile.Tests/Printman.Mobile.Tests.csproj
-dotnet build src/Printman.Mobile/Printman.Mobile.csproj -c Debug
+dotnet publish src/Printman.Mobile/Printman.Mobile.csproj -c Release
 ```
 
 If the Android SDK is not found automatically, pass
 `-p:AndroidSdkDirectory="<path to Android SDK>"`.
 
-The debug APK is written to
+The Release APK is written to
+`src/Printman.Mobile/bin/Release/net10.0-android/com.eslamx7.printman.mobile-Signed.apk`.
+Keep `RuntimeIdentifiers` covering `android-arm` (`armeabi-v7a`), `android-arm64`,
+and `android-x64`. Release must stay linked (`SdkOnly`) with profile-guided AOT so
+32-bit ARM devices start quickly. For local UI work the Debug build
+(`dotnet build ... -c Debug`) is acceptable; its APK is written to
 `src/Printman.Mobile/bin/Debug/net10.0-android/com.eslamx7.printman.mobile-Signed.apk`.
 
 Do not print to physical printers in tests. Use a test server with `--output-dir`
@@ -79,6 +84,6 @@ or a virtual printer. Never send test jobs to a real printer.
 
 ## Release
 
-The GitHub Actions workflow tests the pure logic, builds the debug APK, and uploads it
-as an artifact. A release APK must be signed with a private keystore; never commit
-keystores or passwords.
+The GitHub Actions workflow tests the pure logic, builds the Release APK, uploads it
+as an artifact, and attaches it to a GitHub Release for `v*` tags. A release APK must
+be signed with a private keystore; never commit keystores or passwords.

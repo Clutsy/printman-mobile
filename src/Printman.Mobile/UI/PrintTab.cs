@@ -57,7 +57,7 @@ public sealed class PrintTab : UserControl, ITabHost
     private CancellationTokenSource? _batchCts;
 
     // Controls, recreated by Rebuild().
-    private TextBlock? _statusText, _filesCountText, _filesEmptyText, _filesPreparingText, _previewHint, _preparingText,
+    private TextBlock? _statusText, _filesCountText, _filesEmptyText, _filesPreparingText, _previewHint,
         _uploadLimitText, _duplicateWarningText, _uploadProgressText, _forceMonoNoteText, _batchMessage;
     private Border? _serverCard, _noServerCard, _duplicateWarningBox, _forceMonoNoteBox, _batchCard;
     private StackPanel? _printContent, _uploadProgressContainer;
@@ -113,7 +113,7 @@ public sealed class PrintTab : UserControl, ITabHost
     public void Rebuild()
     {
         var p = AppTheme.P;
-        _statusText = _filesCountText = _filesEmptyText = _filesPreparingText = _previewHint = _preparingText = null;
+        _statusText = _filesCountText = _filesEmptyText = _filesPreparingText = _previewHint = null;
         _uploadLimitText = _duplicateWarningText = _uploadProgressText = _forceMonoNoteText = _batchMessage = null;
         _serverCard = _noServerCard = _duplicateWarningBox = _forceMonoNoteBox = _batchCard = null;
         _printContent = null;
@@ -204,8 +204,9 @@ public sealed class PrintTab : UserControl, ITabHost
         filesStack.Children.Add(_stagedContainer);
         _previewHint = Ui.Muted(Loc.T("files_preview_hint"), centered: true);
         filesStack.Children.Add(_previewHint);
-        _preparingText = Ui.Muted(Loc.T("processing_files"));
-        filesStack.Children.Add(_preparingText);
+        _filesPreparingText = Ui.Muted(Loc.T("processing_files"));
+        _filesPreparingText.IsVisible = false;
+        filesStack.Children.Add(_filesPreparingText);
         _uploadLimitText = Ui.Muted("");
         filesStack.Children.Add(_uploadLimitText);
         _duplicateWarningBox = Ui.Alert("", p.AlertWarningBg, p.AlertWarningFg);
