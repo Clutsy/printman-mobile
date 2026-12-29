@@ -305,12 +305,15 @@ public sealed class QueueTab : UserControl, ITabHost
             var partialLock = new object();
             var queues = await Task.Run(async () =>
             {
-                IReadOnlyList<string>? known = cachedPrinters?.Select(pr => pr.Name).ToList();
+                IReadOnlyList<string>? known = cachedPrinters
+                    ?.OrderByDescending(pr => pr.IsDefault)
+                    .Select(pr => pr.Name)
+                    .ToList();
                 if (!useAllQueues && (known == null || known.Count == 0))
                 {
                     var fetched = await api.GetPrintersAsync().ConfigureAwait(false);
                     _graph.Printers[server.Id] = fetched;
-                    known = fetched.Select(pr => pr.Name).ToList();
+                    known = fetched.OrderByDescending(pr => pr.IsDefault).Select(pr => pr.Name).ToList();
                 }
                 // Render each queue as soon as it arrives on legacy servers, where every
                 // printer status can take a few seconds.

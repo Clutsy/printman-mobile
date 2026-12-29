@@ -156,6 +156,24 @@ public sealed class PrintmanApi : IDisposable
         }
         var names = knownPrinters?.ToList() ?? (await GetPrintersAsync(ct).ConfigureAwait(false)).Select(p => p.Name).ToList();
         // Legacy servers (Printman 2.6.0) have no /api/queues: fetch each printer queue in parallel.
+        if (onQueue != null && names.Count > 0)
+        {
+            // The caller lists the default printer first; wait for it before starting the rest
+            // so the main queue is shown first even when the server answers slowly.
+            var first = await GetQueueAsync(names[0], ct).ConfigureAwait(false);
+            onQueue(first);
+            if (names.Count == 1) return new List<QueueSnapshot> { first };
+            var restTasks = names.Skip(1).Select(async name =>
+            {
+                var snapshot = await GetQueueAsync(name, ct).ConfigureAwait(false);
+                onQueue(snapshot);
+                return snapshot;
+            }).ToList();
+            var rest = await Task.WhenAll(restTasks).ConfigureAwait(false);
+            var ordered = new List<QueueSnapshot>(rest.Length + 1) { first };
+            ordered.AddRange(rest);
+            return ordered;
+        }
         var tasks = names.Select(async name =>
         {
             var snapshot = await GetQueueAsync(name, ct).ConfigureAwait(false);
