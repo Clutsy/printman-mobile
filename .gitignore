@@ -1,14 +1,14 @@
-# Android / Gradle
-src/Printman.Mobile/local.properties
-src/Printman.Mobile/.gradle/
-src/Printman.Mobile/**/build/
-src/Printman.Mobile/.kotlin/
+# .NET / Android build output
+src/Printman.Mobile/bin/
+src/Printman.Mobile/obj/
 src/Printman.Mobile/dist/
+tests/**/bin/
+tests/**/obj/
+*.user
 *.apk
 *.aab
 *.ap_
 *.dex
-*.class
 
 # IDE / OS
 .idea/

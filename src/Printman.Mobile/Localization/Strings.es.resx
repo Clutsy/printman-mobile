@@ -1,0 +1,294 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="app_name" xml:space="preserve"><value>Printman</value></data>
+  <data name="print_service_name" xml:space="preserve"><value>Printman Mobile</value></data>
+  <data name="print_service_settings" xml:space="preserve"><value>Ajustes de Printman</value></data>
+  <data name="nav_print" xml:space="preserve"><value>Imprimir</value></data>
+  <data name="nav_queue" xml:space="preserve"><value>Cola</value></data>
+  <data name="nav_activity" xml:space="preserve"><value>Actividad</value></data>
+  <data name="nav_settings" xml:space="preserve"><value>Ajustes</value></data>
+  <data name="ok" xml:space="preserve"><value>Aceptar</value></data>
+  <data name="cancel" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="save" xml:space="preserve"><value>Guardar</value></data>
+  <data name="delete" xml:space="preserve"><value>Eliminar</value></data>
+  <data name="edit" xml:space="preserve"><value>Editar</value></data>
+  <data name="add" xml:space="preserve"><value>Añadir</value></data>
+  <data name="retry" xml:space="preserve"><value>Reintentar</value></data>
+  <data name="close" xml:space="preserve"><value>Cerrar</value></data>
+  <data name="refresh" xml:space="preserve"><value>Actualizar</value></data>
+  <data name="loading" xml:space="preserve"><value>Cargando…</value></data>
+  <data name="unknown" xml:space="preserve"><value>Desconocido</value></data>
+  <data name="back" xml:space="preserve"><value>Atrás</value></data>
+  <data name="confirm" xml:space="preserve"><value>Confirmar</value></data>
+  <data name="copy" xml:space="preserve"><value>Copiar</value></data>
+  <data name="clear" xml:space="preserve"><value>Borrar</value></data>
+  <data name="title_print" xml:space="preserve"><value>Imprimir un documento</value></data>
+  <data name="tagline_print" xml:space="preserve"><value>Directo a tu servidor Printman</value></data>
+  <data name="add_files" xml:space="preserve"><value>Añadir archivos</value></data>
+  <data name="choose_files" xml:space="preserve"><value>Elegir archivos</value></data>
+  <data name="choose_files_title" xml:space="preserve"><value>Elige los archivos para imprimir</value></data>
+  <data name="choose_files_hint" xml:space="preserve"><value>PDF, imágenes y archivos de texto</value></data>
+  <data name="files_count_one" xml:space="preserve"><value>{0} archivo</value></data>
+  <data name="files_count_other" xml:space="preserve"><value>{0} archivos</value></data>
+  <data name="no_server_title" xml:space="preserve"><value>No hay servidor configurado</value></data>
+  <data name="no_server_body" xml:space="preserve"><value>Añade un servidor Printman con el código QR, su URL de red o el PIN de emparejamiento. El servidor debe ejecutarse con la interfaz web activada (printman serve o la app de escritorio).</value></data>
+  <data name="add_server" xml:space="preserve"><value>Añadir servidor</value></data>
+  <data name="server_label" xml:space="preserve"><value>Servidor</value></data>
+  <data name="printer_label" xml:space="preserve"><value>Impresora de destino</value></data>
+  <data name="paper_label" xml:space="preserve"><value>Tamaño de papel</value></data>
+  <data name="copies_label" xml:space="preserve"><value>Copias</value></data>
+  <data name="pages_label" xml:space="preserve"><value>Rango de páginas</value></data>
+  <data name="pages_hint" xml:space="preserve"><value>all, 1:3, 1,3,5, 2-</value></data>
+  <data name="orientation_label" xml:space="preserve"><value>Orientación</value></data>
+  <data name="duplex_label" xml:space="preserve"><value>Doble cara</value></data>
+  <data name="color_label" xml:space="preserve"><value>Modo de color</value></data>
+  <data name="orientation_auto" xml:space="preserve"><value>Automática</value></data>
+  <data name="orientation_portrait" xml:space="preserve"><value>Vertical</value></data>
+  <data name="orientation_landscape" xml:space="preserve"><value>Horizontal</value></data>
+  <data name="duplex_default" xml:space="preserve"><value>Predeterminado de la impresora</value></data>
+  <data name="duplex_simplex" xml:space="preserve"><value>Una cara</value></data>
+  <data name="duplex_vertical" xml:space="preserve"><value>Borde largo (libro)</value></data>
+  <data name="duplex_horizontal" xml:space="preserve"><value>Borde corto (calendario)</value></data>
+  <data name="color_default" xml:space="preserve"><value>Predeterminado de la impresora</value></data>
+  <data name="color_color" xml:space="preserve"><value>Color</value></data>
+  <data name="color_mono" xml:space="preserve"><value>Blanco y negro</value></data>
+  <data name="remember_settings" xml:space="preserve"><value>Recordar ajustes</value></data>
+  <data name="print_button" xml:space="preserve"><value>Imprimir</value></data>
+  <data name="reset_button" xml:space="preserve"><value>Restablecer</value></data>
+  <data name="force_mono_note" xml:space="preserve"><value>El servidor fuerza la impresión en blanco y negro. El color está desactivado.</value></data>
+  <data name="duplicate_warning" xml:space="preserve"><value>Aviso: ya hay un archivo con el mismo nombre en la cola de esta impresora.</value></data>
+  <data name="duplicate_in_files" xml:space="preserve"><value>Algunos archivos seleccionados tienen el mismo nombre.</value></data>
+  <data name="files_empty" xml:space="preserve"><value>Se admiten PDF, imágenes, texto y PWG/URF. Para otros formatos, usa Compartir de Android o el menú Imprimir del sistema.</value></data>
+  <data name="files_preview_hint" xml:space="preserve"><value>Toca un archivo o el icono del ojo para ver la vista previa antes de imprimir.</value></data>
+  <data name="file_pages" xml:space="preserve"><value>{0} páginas</value></data>
+  <data name="file_page_one" xml:space="preserve"><value>1 página</value></data>
+  <data name="file_converting" xml:space="preserve"><value>Convirtiendo…</value></data>
+  <data name="file_ready" xml:space="preserve"><value>Listo</value></data>
+  <data name="file_error" xml:space="preserve"><value>No se puede imprimir</value></data>
+  <data name="file_too_large" xml:space="preserve"><value>El archivo supera el límite de subida del servidor ({0}).</value></data>
+  <data name="file_remove" xml:space="preserve"><value>Quitar archivo</value></data>
+  <data name="upload_progress" xml:space="preserve"><value>Subiendo {0} de {1}: {2}%</value></data>
+  <data name="upload_wait" xml:space="preserve"><value>Preparando la subida…</value></data>
+  <data name="processing_files" xml:space="preserve"><value>Preparando archivos…</value></data>
+  <data name="print_starting" xml:space="preserve"><value>Enviando trabajo de impresión…</value></data>
+  <data name="print_queued" xml:space="preserve"><value>Trabajo enviado a la cola.</value></data>
+  <data name="print_success" xml:space="preserve"><value>Impresión completada.</value></data>
+  <data name="print_failed" xml:space="preserve"><value>Error de impresión.</value></data>
+  <data name="print_canceled" xml:space="preserve"><value>Impresión cancelada.</value></data>
+  <data name="batch_progress" xml:space="preserve"><value>Trabajo de impresión en curso</value></data>
+  <data name="cancel_print" xml:space="preserve"><value>Cancelar impresión</value></data>
+  <data name="legacy_queued" xml:space="preserve"><value>Trabajo enviado al servidor. Este servidor antiguo no informa del estado; comprueba la impresora.</value></data>
+  <data name="no_printers" xml:space="preserve"><value>No hay impresoras instaladas en este servidor.</value></data>
+  <data name="select_printer_first" xml:space="preserve"><value>Selecciona una impresora.</value></data>
+  <data name="choose_files_first" xml:space="preserve"><value>Añade al menos un archivo.</value></data>
+  <data name="pages_invalid" xml:space="preserve"><value>Rango de páginas no válido. Usa formatos como all, 1:3, 1-3, 1,3,5, 2- o -4.</value></data>
+  <data name="copies_invalid" xml:space="preserve"><value>Las copias deben estar entre 1 y 99.</value></data>
+  <data name="settings_reset" xml:space="preserve"><value>Ajustes restablecidos.</value></data>
+  <data name="settings_saved" xml:space="preserve"><value>Ajustes de impresión guardados.</value></data>
+  <data name="default_printer_suffix" xml:space="preserve"><value> (predeterminada)</value></data>
+  <data name="server_status_connecting" xml:space="preserve"><value>Conectando…</value></data>
+  <data name="server_status_ready" xml:space="preserve"><value>Conectado a {0}</value></data>
+  <data name="printer_offline" xml:space="preserve"><value>Sin conexión</value></data>
+  <data name="file_progress_status" xml:space="preserve"><value>Subiendo…</value></data>
+  <data name="print_service_file_skipped" xml:space="preserve"><value>No se puede imprimir</value></data>
+  <data name="share_unsupported_office" xml:space="preserve"><value>Los documentos de oficina no se pueden convertir desde Compartir. Abre el archivo en su app y elige Imprimir → Printman.</value></data>
+  <data name="share_unsupported_generic" xml:space="preserve"><value>Este archivo no se puede imprimir directamente. Ábrelo en una app y elige Imprimir → Printman.</value></data>
+  <data name="share_preparing" xml:space="preserve"><value>Preparando archivos compartidos…</value></data>
+  <data name="file_preparing" xml:space="preserve"><value>Preparando…</value></data>
+  <data name="file_unknown_size" xml:space="preserve"><value>Tamaño desconocido</value></data>
+  <data name="max_upload_hint" xml:space="preserve"><value>Límite de subida: {0}</value></data>
+  <data name="options_title" xml:space="preserve"><value>Ajustes de impresión</value></data>
+  <data name="files_title" xml:space="preserve"><value>Archivos</value></data>
+  <data name="server_unreachable_short" xml:space="preserve"><value>Servidor inaccesible</value></data>
+  <data name="refresh_printers" xml:space="preserve"><value>Actualizar impresoras</value></data>
+  <data name="chip_color" xml:space="preserve"><value>Color</value></data>
+  <data name="chip_mono_only" xml:space="preserve"><value>Solo B/N</value></data>
+  <data name="chip_duplex" xml:space="preserve"><value>Doble cara</value></data>
+  <data name="chip_duplex_none" xml:space="preserve"><value>Una cara</value></data>
+  <data name="chip_papers_count" xml:space="preserve"><value>{0} tamaños de papel</value></data>
+  <data name="preview_action" xml:space="preserve"><value>Vista previa</value></data>
+  <data name="preview_close" xml:space="preserve"><value>Cerrar vista previa</value></data>
+  <data name="preview_loading" xml:space="preserve"><value>Cargando vista previa…</value></data>
+  <data name="preview_unavailable" xml:space="preserve"><value>La vista previa no está disponible para este formato.</value></data>
+  <data name="preview_error" xml:space="preserve"><value>No se pudo cargar la vista previa.</value></data>
+  <data name="preview_page_of" xml:space="preserve"><value>Página {0} de {1}</value></data>
+  <data name="preview_prev_page" xml:space="preserve"><value>Página anterior</value></data>
+  <data name="preview_next_page" xml:space="preserve"><value>Página siguiente</value></data>
+  <data name="preview_image_desc" xml:space="preserve"><value>Vista previa del documento</value></data>
+  <data name="preview_text_truncated" xml:space="preserve"><value>
+
+… vista previa truncada …</value></data>
+  <data name="queue_title" xml:space="preserve"><value>Cola</value></data>
+  <data name="queue_empty" xml:space="preserve"><value>No hay trabajos en cola</value></data>
+  <data name="queue_empty_hint" xml:space="preserve"><value>Aquí aparecen los trabajos en la cola de Printman y en la cola del sistema.</value></data>
+  <data name="status_ready" xml:space="preserve"><value>Lista</value></data>
+  <data name="status_offline" xml:space="preserve"><value>Sin conexión</value></data>
+  <data name="status_error" xml:space="preserve"><value>Error</value></data>
+  <data name="status_paper_jam" xml:space="preserve"><value>Atasco de papel</value></data>
+  <data name="status_out_of_paper" xml:space="preserve"><value>Sin papel</value></data>
+  <data name="status_paused" xml:space="preserve"><value>En pausa</value></data>
+  <data name="status_busy" xml:space="preserve"><value>Ocupada</value></data>
+  <data name="status_door_open" xml:space="preserve"><value>Puerta abierta</value></data>
+  <data name="status_printing" xml:space="preserve"><value>Imprimiendo</value></data>
+  <data name="cancel_job" xml:space="preserve"><value>Cancelar trabajo</value></data>
+  <data name="purge_queue" xml:space="preserve"><value>Vaciar cola</value></data>
+  <data name="purge_confirm_title" xml:space="preserve"><value>¿Vaciar la cola?</value></data>
+  <data name="purge_confirm_message" xml:space="preserve"><value>¿Cancelar todos los trabajos de {0}, incluidos los que esperan en la cola de Printman?</value></data>
+  <data name="purge_success" xml:space="preserve"><value>Cola vaciada.</value></data>
+  <data name="job_canceled" xml:space="preserve"><value>Cancelación solicitada.</value></data>
+  <data name="job_cancel_failed" xml:space="preserve"><value>No se pudo cancelar el trabajo.</value></data>
+  <data name="refresh_failed" xml:space="preserve"><value>Error al actualizar: {0}</value></data>
+  <data name="job_status_queued" xml:space="preserve"><value>En cola</value></data>
+  <data name="job_status_spooling" xml:space="preserve"><value>Preparando</value></data>
+  <data name="job_status_printing" xml:space="preserve"><value>Imprimiendo</value></data>
+  <data name="job_status_paused" xml:space="preserve"><value>En pausa</value></data>
+  <data name="job_status_error" xml:space="preserve"><value>Error</value></data>
+  <data name="job_status_paper_jam" xml:space="preserve"><value>Atasco de papel</value></data>
+  <data name="job_status_paper_out" xml:space="preserve"><value>Sin papel</value></data>
+  <data name="job_status_offline" xml:space="preserve"><value>Sin conexión</value></data>
+  <data name="job_status_deleting" xml:space="preserve"><value>Cancelando…</value></data>
+  <data name="job_status_completed" xml:space="preserve"><value>Completado</value></data>
+  <data name="job_status_unknown" xml:space="preserve"><value>Desconocido</value></data>
+  <data name="pipeline_badge" xml:space="preserve"><value>Printman</value></data>
+  <data name="spooler_badge" xml:space="preserve"><value>Cola del sistema</value></data>
+  <data name="pages_progress" xml:space="preserve"><value>{0} / {1} páginas</value></data>
+  <data name="pages_progress_unknown" xml:space="preserve"><value>{0} páginas</value></data>
+  <data name="live_connected" xml:space="preserve"><value>Actualización en vivo activa</value></data>
+  <data name="live_polling" xml:space="preserve"><value>Actualización periódica</value></data>
+  <data name="no_printers_queue" xml:space="preserve"><value>No se encontraron impresoras en este servidor.</value></data>
+  <data name="no_server_queue" xml:space="preserve"><value>Añade un servidor en Ajustes para ver sus colas.</value></data>
+  <data name="queue_for_printer" xml:space="preserve"><value>Cola de {0}</value></data>
+  <data name="activity_title" xml:space="preserve"><value>Actividad</value></data>
+  <data name="activity_empty" xml:space="preserve"><value>Aún no hay actividad</value></data>
+  <data name="activity_empty_hint" xml:space="preserve"><value>Aquí se registran los eventos del servidor y las acciones de esta app.</value></data>
+  <data name="copy_log" xml:space="preserve"><value>Copiar registro</value></data>
+  <data name="clear_log" xml:space="preserve"><value>Borrar registro</value></data>
+  <data name="clear_confirm_title" xml:space="preserve"><value>¿Borrar el registro de actividad?</value></data>
+  <data name="clear_confirm_message" xml:space="preserve"><value>¿Eliminar todas las entradas del registro de este dispositivo?</value></data>
+  <data name="copied" xml:space="preserve"><value>Registro copiado al portapapeles.</value></data>
+  <data name="log_cleared" xml:space="preserve"><value>Registro de actividad borrado.</value></data>
+  <data name="no_server_activity" xml:space="preserve"><value>Añade un servidor en Ajustes para recibir eventos en vivo.</value></data>
+  <data name="settings_title" xml:space="preserve"><value>Ajustes</value></data>
+  <data name="section_servers" xml:space="preserve"><value>Servidores</value></data>
+  <data name="servers_empty" xml:space="preserve"><value>No hay servidores guardados.</value></data>
+  <data name="set_default" xml:space="preserve"><value>Establecer como predeterminado</value></data>
+  <data name="default_badge" xml:space="preserve"><value>Predeterminado</value></data>
+  <data name="edit_server" xml:space="preserve"><value>Editar servidor</value></data>
+  <data name="delete_server" xml:space="preserve"><value>Eliminar servidor</value></data>
+  <data name="delete_server_confirm" xml:space="preserve"><value>¿Eliminar {0} de este dispositivo?</value></data>
+  <data name="section_print_service" xml:space="preserve"><value>Servicio de impresión de Android</value></data>
+  <data name="print_service_info" xml:space="preserve"><value>El servicio de impresión Printman añade todas las impresoras de tus servidores guardados al diálogo de impresión de Android. Los documentos de otras apps (archivos de oficina, correo, páginas web) llegan como PDF y se envían directamente al servidor.</value></data>
+  <data name="print_service_status" xml:space="preserve"><value>Servicio activado: {0}</value></data>
+  <data name="service_enabled_yes" xml:space="preserve"><value>Sí</value></data>
+  <data name="service_enabled_no" xml:space="preserve"><value>No</value></data>
+  <data name="open_android_print_settings" xml:space="preserve"><value>Abrir ajustes de impresión de Android</value></data>
+  <data name="section_appearance" xml:space="preserve"><value>Apariencia</value></data>
+  <data name="theme_label" xml:space="preserve"><value>Tema</value></data>
+  <data name="theme_system" xml:space="preserve"><value>Sistema</value></data>
+  <data name="theme_light" xml:space="preserve"><value>Claro</value></data>
+  <data name="theme_dark" xml:space="preserve"><value>Oscuro</value></data>
+  <data name="language_label" xml:space="preserve"><value>Idioma</value></data>
+  <data name="language_system" xml:space="preserve"><value>Sistema</value></data>
+  <data name="language_english" xml:space="preserve"><value>English</value></data>
+  <data name="language_italian" xml:space="preserve"><value>Italiano</value></data>
+  <data name="language_spanish" xml:space="preserve"><value>Español</value></data>
+  <data name="language_french" xml:space="preserve"><value>Français</value></data>
+  <data name="language_german" xml:space="preserve"><value>Deutsch</value></data>
+  <data name="language_portuguese" xml:space="preserve"><value>Português</value></data>
+  <data name="section_diagnostics" xml:space="preserve"><value>Diagnóstico</value></data>
+  <data name="diagnostics_current_server" xml:space="preserve"><value>Servidor actual</value></data>
+  <data name="diagnostics_none" xml:space="preserve"><value>No hay servidor predeterminado configurado.</value></data>
+  <data name="test_connection" xml:space="preserve"><value>Probar conexión</value></data>
+  <data name="diagnostics_ok" xml:space="preserve"><value>Conexión correcta: {0}</value></data>
+  <data name="diagnostics_printers" xml:space="preserve"><value>Impresoras: {0}</value></data>
+  <data name="diagnostics_capabilities" xml:space="preserve"><value>API ampliada: {0}</value></data>
+  <data name="diagnostics_yes" xml:space="preserve"><value>sí</value></data>
+  <data name="diagnostics_no" xml:space="preserve"><value>no (modo antiguo)</value></data>
+  <data name="diagnostics_url" xml:space="preserve"><value>URL: {0}</value></data>
+  <data name="diagnostics_testing" xml:space="preserve"><value>Probando…</value></data>
+  <data name="section_about" xml:space="preserve"><value>Acerca de</value></data>
+  <data name="about_version" xml:space="preserve"><value>Printman Mobile {0}</value></data>
+  <data name="about_description" xml:space="preserve"><value>Cliente nativo de Android para el servidor LAN de Printman de EslaMx7. Conexión directa, sin nube ni proxy.</value></data>
+  <data name="license_label" xml:space="preserve"><value>Licencia</value></data>
+  <data name="license_text" xml:space="preserve"><value>Licencia MIT. Copyright (c) 2026 Printman Contributors.</value></data>
+  <data name="section_credits" xml:space="preserve"><value>Créditos</value></data>
+  <data name="credit_mobile" xml:space="preserve"><value>Printman Mobile by Clutsy</value></data>
+  <data name="credit_upstream" xml:space="preserve"><value>Printman by EslaMx7</value></data>
+  <data name="cleartext_warning" xml:space="preserve"><value>Las conexiones LAN usan HTTP sin TLS. Usa Printman solo en redes de confianza. El PIN de emparejamiento se guarda cifrado en este dispositivo.</value></data>
+  <data name="add_server_title" xml:space="preserve"><value>Añadir servidor</value></data>
+  <data name="edit_server_title" xml:space="preserve"><value>Editar servidor</value></data>
+  <data name="server_edit_subtitle" xml:space="preserve"><value>Conecta con Printman en tu ordenador</value></data>
+  <data name="server_name_label" xml:space="preserve"><value>Nombre del servidor (opcional)</value></data>
+  <data name="server_url_label" xml:space="preserve"><value>URL del servidor</value></data>
+  <data name="server_url_helper" xml:space="preserve"><value>Ejemplo: http://192.168.1.52:58030</value></data>
+  <data name="server_url_hint" xml:space="preserve"><value>http://192.168.1.52:58030</value></data>
+  <data name="server_pin_label" xml:space="preserve"><value>PIN de emparejamiento (si es necesario)</value></data>
+  <data name="server_pin_hint" xml:space="preserve"><value>De 4 a 8 caracteres</value></data>
+  <data name="scan_qr" xml:space="preserve"><value>Escanear código QR</value></data>
+  <data name="test_connection_button" xml:space="preserve"><value>Probar conexión</value></data>
+  <data name="save_server" xml:space="preserve"><value>Guardar servidor</value></data>
+  <data name="server_testing" xml:space="preserve"><value>Probando conexión…</value></data>
+  <data name="server_ok" xml:space="preserve"><value>Conexión correcta: {0} ({1} impresoras)</value></data>
+  <data name="error_invalid_url" xml:space="preserve"><value>URL no válida. Ejemplo: http://192.168.1.10:5000</value></data>
+  <data name="error_pin_required" xml:space="preserve"><value>Este servidor requiere un PIN. Introduce el PIN que se muestra en el ordenador.</value></data>
+  <data name="error_pin_invalid" xml:space="preserve"><value>PIN incorrecto. Comprueba el PIN en el servidor e inténtalo de nuevo.</value></data>
+  <data name="error_unreachable" xml:space="preserve"><value>Servidor inaccesible. Comprueba que el teléfono y el ordenador estén en la misma red y que el servidor esté en marcha.</value></data>
+  <data name="error_timeout" xml:space="preserve"><value>Tiempo de conexión agotado. Comprueba la dirección del servidor y la red Wi-Fi.</value></data>
+  <data name="error_ipp_only" xml:space="preserve"><value>Este puerto solo comparte impresoras de red (IPP). Inicia Printman con “printman serve” o activa la interfaz web en la app de escritorio.</value></data>
+  <data name="error_web_ui_off" xml:space="preserve"><value>La API web de Printman está desactivada en este servidor. Iníciala con “printman serve” o con la app de escritorio.</value></data>
+  <data name="error_incompatible" xml:space="preserve"><value>Este servidor no responde como un servidor Printman. Comprueba la URL y el puerto.</value></data>
+  <data name="error_http" xml:space="preserve"><value>Error del servidor (HTTP {0}): {1}</value></data>
+  <data name="error_generic" xml:space="preserve"><value>Error de conexión: {0}</value></data>
+  <data name="error_pin_format" xml:space="preserve"><value>El PIN debe tener de 4 a 8 caracteres.</value></data>
+  <data name="save_anyway_title" xml:space="preserve"><value>Servidor no verificado</value></data>
+  <data name="save_anyway_message" xml:space="preserve"><value>{0}
+
+¿Guardar el servidor de todos modos? Puedes probarlo más tarde en Ajustes.</value></data>
+  <data name="saved_server" xml:space="preserve"><value>Servidor guardado.</value></data>
+  <data name="qr_scan_error" xml:space="preserve"><value>No se pudo leer el código QR. Introduce la dirección manualmente.</value></data>
+  <data name="camera_permission_needed" xml:space="preserve"><value>Se necesita permiso de cámara para escanear el código QR.</value></data>
+  <data name="server_name_optional" xml:space="preserve"><value>Servidor</value></data>
+  <data name="server_already_exists" xml:space="preserve"><value>Este servidor ya está guardado. Se actualizará.</value></data>
+  <data name="default_checkbox" xml:space="preserve"><value>Usar como servidor predeterminado</value></data>
+  <data name="print_service_settings_info" xml:space="preserve"><value>Printman añade las impresoras de tus servidores guardados al diálogo de impresión de Android.
+
+Añade o edita servidores aquí o en la app y elige Printman en el menú Imprimir de cualquier app.</value></data>
+  <data name="print_service_service_title" xml:space="preserve"><value>Printman Mobile</value></data>
+  <data name="print_service_add_server" xml:space="preserve"><value>Añadir servidor</value></data>
+  <data name="print_service_refresh" xml:space="preserve"><value>Actualizar impresoras</value></data>
+  <data name="print_service_printers_title" xml:space="preserve"><value>Servidores e impresoras</value></data>
+  <data name="print_service_discovery_hint" xml:space="preserve"><value>Estas impresoras aparecen en Printman Mobile en el diálogo de impresión de Android.</value></data>
+  <data name="print_service_no_servers" xml:space="preserve"><value>Aún no hay servidores configurados. Añade uno para empezar a imprimir.</value></data>
+  <data name="print_service_no_printers" xml:space="preserve"><value>No se encontraron impresoras en este servidor.</value></data>
+  <data name="print_service_refreshing" xml:space="preserve"><value>Actualizando impresoras…</value></data>
+  <data name="print_service_refresh_done" xml:space="preserve"><value>Impresoras actualizadas.</value></data>
+  <data name="print_service_cached" xml:space="preserve"><value>en caché</value></data>
+  <data name="open_app" xml:space="preserve"><value>Abrir Printman</value></data>
+  <data name="paper_default" xml:space="preserve"><value>Predeterminado de la impresora</value></data>
+  <data name="printer_no_color_note" xml:space="preserve"><value>Esta impresora solo imprime en blanco y negro.</value></data>
+  <data name="batch_state_pending" xml:space="preserve"><value>En cola en el servidor…</value></data>
+  <data name="batch_state_processing" xml:space="preserve"><value>Impresión en curso…</value></data>
+  <data name="batch_canceling" xml:space="preserve"><value>Cancelación solicitada…</value></data>
+  <data name="file_empty_error" xml:space="preserve"><value>El archivo está vacío.</value></data>
+  <data name="file_copy_failed" xml:space="preserve"><value>No se pudo leer el archivo.</value></data>
+  <data name="choose_source_title" xml:space="preserve"><value>Elegir origen de los archivos</value></data>
+  <data name="source_gallery" xml:space="preserve"><value>Galería</value></data>
+  <data name="source_files" xml:space="preserve"><value>Archivos</value></data>
+  <data name="source_pdf" xml:space="preserve"><value>PDF</value></data>
+  <data name="pages_mode_all" xml:space="preserve"><value>Todas las páginas</value></data>
+  <data name="pages_mode_even" xml:space="preserve"><value>Solo páginas pares</value></data>
+  <data name="pages_mode_odd" xml:space="preserve"><value>Solo páginas impares</value></data>
+  <data name="pages_mode_range" xml:space="preserve"><value>Intervalo de páginas</value></data>
+  <data name="pages_mode_single" xml:space="preserve"><value>Número de página</value></data>
+  <data name="pages_range_hint" xml:space="preserve"><value>p. ej. 1-3, 5, 7-9</value></data>
+  <data name="pages_single_hint" xml:space="preserve"><value>Número de página</value></data>
+  <data name="pages_value_required" xml:space="preserve"><value>Introduce una página o un intervalo.</value></data>
+  <data name="pages_single_invalid" xml:space="preserve"><value>Introduce un solo número de página.</value></data>
+  <data name="pages_none_match" xml:space="preserve"><value>Ninguna página coincide con esta selección.</value></data>
+  <data name="pages_unknown_count" xml:space="preserve"><value>El número de páginas no está disponible para este archivo.</value></data>
+  <data name="preview_zoom_hint" xml:space="preserve"><value>Pellizca para ampliar</value></data>
+</root>

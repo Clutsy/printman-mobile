@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Printman</string>
+    <string name="print_service_name">Printman Mobile</string>
+    <string name="print_service_settings">Printman settings</string>
+</resources>

@@ -1,13 +1,14 @@
 # Printman Mobile
 
-Native Android client for a Printman LAN print server. The app talks directly to the
-Printman HTTP API. It does not use a cloud service, a proxy, or a WebView for its UI.
+Native Android client for a Printman LAN print server, written in C# with .NET 10 and
+Avalonia 12.2.2. The app talks directly to the Printman HTTP API. It does not use a
+cloud service, a proxy, or a WebView for its UI.
 The interface matches the Printman 2.6.0 design: light and dark palettes, a wash hero
 card, bordered cards, rounded fields, and the same top bar.
 
 ## Screenshots
 
-The screenshots below are from the app in English.
+The screenshots below show the app in English.
 
 | Print | Page options |
 | --- | --- |
@@ -46,16 +47,20 @@ The app does not include the Printman server.
 
 ## Build
 
-Requirements: JDK 17, Android SDK with API 36.1, and Gradle 8.13.
+Requirements: .NET SDK 10, the `.NET Android` workload, and an Android SDK with
+platform API 36 (build-tools and platform-tools).
 
 ```bash
-gradle -p src/Printman.Mobile testDebugUnitTest assembleDebug
+dotnet workload install android
+dotnet build src/Printman.Mobile/Printman.Mobile.csproj -c Debug
 ```
 
-The debug APK is written to:
+If the Android SDK is not found automatically, pass
+`-p:AndroidSdkDirectory="<path to Android SDK>"` (and set `ANDROID_HOME` if you use
+the command-line tools). The debug APK is written to:
 
 ```text
-src/Printman.Mobile/app/build/outputs/apk/debug/app-debug.apk
+src/Printman.Mobile/bin/Debug/net10.0-android/com.eslamx7.printman.mobile-Signed.apk
 ```
 
 A prebuilt debug APK is kept at `src/Printman.Mobile/dist/PrintmanMobile-1.3.0.apk`
@@ -66,18 +71,19 @@ The release APK is attached to [GitHub Releases](https://github.com/Clutsy/print
 ## Tests
 
 ```bash
-gradle -p src/Printman.Mobile testDebugUnitTest
+dotnet test tests/Printman.Mobile.Tests/Printman.Mobile.Tests.csproj
 ```
 
-The unit tests cover API parsing, page-range validation, page-mode helpers, settings,
+The unit tests cover pairing URL parsing, page-range validation, page-mode helpers,
 and print-service mapping. They do not print to a physical printer.
 
 ## Continuous integration
 
-`.github/workflows/android.yml` builds and tests the app on every push and pull
-request, and uploads the debug APK as a workflow artifact. It can also be started
-manually with `workflow_dispatch`. Pushing a tag that starts with `v` (for example
-`v1.3.0`) creates a GitHub Release with `PrintmanMobile-<version>.apk` attached.
+`.github/workflows/android.yml` installs the .NET Android workload, runs the unit
+tests, builds the debug APK on every push and pull request, and uploads the APK as a
+workflow artifact. It can also be started manually with `workflow_dispatch`. Pushing a
+tag that starts with `v` (for example `v1.3.0`) creates a GitHub Release with
+`PrintmanMobile-<version>.apk` attached.
 
 ## Credits
 
@@ -88,28 +94,18 @@ manually with `workflow_dispatch`. Pushing a tag that starts with `v` (for examp
 - The home printer illustration (`home_printer.png`) and the 2.6.0 color tokens come
   from the Printman project (MIT License).
 
-## Relationship with Printman and .NET
+## Relationship with Printman
 
 Printman is one .NET codebase (CLI, server, and Avalonia desktop app). The Printman
 maintainer asked to keep `EslaMx7/printman` .NET-only and to publish this Android client
 as a standalone community project under `Clutsy/printman-mobile`. This repository
 therefore lives outside the upstream repo.
 
-A .NET Android client is technically possible:
-
-- **Avalonia for Android** (`Avalonia.Android` 12.1.6, the same version as
-  `src/Printman.Desktop`) or **.NET MAUI** can build Android apps on .NET 10.
-- Android-specific parts (PrintService, share intents, PDF rendering, WebView, Keystore)
-  are available through the .NET for Android bindings, with Java/Kotlin interop where needed.
-- A test build in this workspace succeeded: .NET SDK 10.0.405, `dotnet workload install
-  android`, `Avalonia.Android` 12.1.6, and the Android API 36 platform produced a signed
-  debug APK from the Avalonia cross-platform template.
-- That test needed a separate setup: this machine had only .NET runtimes 8 and 9, no .NET
-  SDK. The SDK, the Android workload (about 3 GB), and Android API 36 are extra downloads.
-  The Kotlin build here uses Android API 36.1.
-
-This repository keeps the Kotlin/Gradle app: it is already complete and tested, and a
-.NET rewrite would still be a standalone client, not an upstream pull request.
+This Android client is now a .NET app as well: it uses .NET 10 for Android and
+Avalonia 12.2.2 (the same UI toolkit as the Printman desktop app) with C# code for all
+screens. The Android-specific parts (PrintService, share intents, PDF rendering, the
+HTML-to-PDF WebView with network blocked, Keystore encryption, camera capture for QR
+pairing) use the .NET for Android bindings. No Java or Kotlin sources are used.
 
 ## Security and privacy
 
@@ -124,7 +120,8 @@ This repository keeps the Kotlin/Gradle app: it is already complete and tested, 
 
 ## Languages
 
-English, Italian, Spanish, French, German, and Portuguese.
+English, Italian, Spanish, French, German, and Portuguese. Translations live in
+`src/Printman.Mobile/Localization/Strings*.resx`.
 
 ## Limitations
 
