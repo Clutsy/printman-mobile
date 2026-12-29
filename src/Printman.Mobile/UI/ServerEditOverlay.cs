@@ -3,8 +3,6 @@ using CheckBox = Avalonia.Controls.CheckBox;
 using Android.App;
 using Android.Content;
 using Android.Content.PM;
-using Android.Provider;
-using AndroidX.Core.Content;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
@@ -13,9 +11,6 @@ using Avalonia.Media;
 using Avalonia.Threading;
 using Printman.Mobile.Core;
 using Printman.Mobile.Print;
-using ZXing;
-using ZXing.Common;
-using JFile = Java.IO.File;
 
 namespace Printman.Mobile.UI;
 
@@ -246,34 +241,45 @@ public sealed class ServerEditOverlay : UserControl, ISafeAware, IDisposable
     private void LaunchQrScan()
     {
         if (_testing) return;
+        var activity = MainActivity.Current;
+        if (activity == null)
+        {
+            ShowStatus(Loc.T("qr_scan_error"), true);
+            return;
+        }
+        if (activity.CheckSelfPermission(Android.Manifest.Permission.Camera) != Permission.Granted)
+        {
+            MainActivity.PermissionResultHandler = OnQrPermissionResult;
+            activity.RequestPermissions(new[] { Android.Manifest.Permission.Camera }, MainActivity.RequestCodeQrPermission);
+            return;
+        }
+        StartQrScanner(activity);
+    }
+
+    private void OnQrPermissionResult(bool granted)
+    {
+        MainActivity.PermissionResultHandler = null;
+        if (_closed) return;
+        if (!granted)
+        {
+            ShowStatus(Loc.T("camera_permission_needed"), true);
+            return;
+        }
+        var activity = MainActivity.Current;
+        if (activity == null)
+        {
+            ShowStatus(Loc.T("qr_scan_error"), true);
+            return;
+        }
+        StartQrScanner(activity);
+    }
+
+    private void StartQrScanner(MainActivity activity)
+    {
         try
         {
-            var activity = MainActivity.Current;
-            if (activity == null)
-            {
-                ShowStatus(Loc.T("qr_scan_error"), true);
-                return;
-            }
-            var path = QrCaptureProvider.ScanFilePath(activity);
-            var file = new JFile(path);
-            file.ParentFile?.Mkdirs();
-            var uri = FileProvider.GetUriForFile(activity, QrCaptureProvider.Authority, file);
-            var intent = new Intent(MediaStore.ActionImageCapture!);
-            intent.PutExtra(MediaStore.ExtraOutput, uri);
-            intent.AddFlags(ActivityFlags.GrantWriteUriPermission);
-            intent.ClipData = Android.Content.ClipData.NewRawUri("output", uri);
-            var resolved = activity.PackageManager?.QueryIntentActivities(intent, PackageInfoFlags.MatchDefaultOnly);
-            if (resolved != null)
-            {
-                foreach (var info in resolved)
-                {
-                    var package = info.ActivityInfo?.PackageName;
-                    if (!string.IsNullOrEmpty(package))
-                        activity.GrantUriPermission(package, uri, ActivityFlags.GrantWriteUriPermission);
-                }
-            }
             MainActivity.ActivityResultHandler = OnQrActivityResult;
-            activity.StartActivityForResult(intent, MainActivity.RequestCodeQr);
+            activity.StartActivityForResult(new Intent(activity, typeof(QrScannerActivity)), MainActivity.RequestCodeQr);
         }
         catch (Exception)
         {
@@ -285,20 +291,15 @@ public sealed class ServerEditOverlay : UserControl, ISafeAware, IDisposable
     private void OnQrActivityResult(int requestCode, AndroidResult resultCode, Intent? data)
     {
         MainActivity.ActivityResultHandler = null;
-        if (requestCode != MainActivity.RequestCodeQr) return;
-        var activity = MainActivity.Current;
-        if (activity == null || resultCode != AndroidResult.Ok)
+        if (requestCode != MainActivity.RequestCodeQr || _closed) return;
+        if (resultCode == AndroidResult.Ok && data != null)
         {
-            if (resultCode == AndroidResult.Ok && data != null) HandleDecoded(DecodeFromIntent(data));
+            HandleDecoded(DecodeFromIntent(data));
             return;
         }
-        var path = QrCaptureProvider.ScanFilePath(activity);
-        _ = Task.Run(async () =>
-        {
-            var decoded = DecodeQrFile(path);
-            try { if (File.Exists(path)) File.Delete(path); } catch (Exception) { }
-            await Dispatcher.UIThread.InvokeAsync(() => HandleDecoded(decoded));
-        });
+        if (resultCode == AndroidResult.Canceled &&
+            data?.GetBooleanExtra(QrScannerActivity.ExtraError, false) == true)
+            ShowStatus(Loc.T("qr_scan_error"), true);
     }
 
     private static string? DecodeFromIntent(Intent data)
@@ -328,45 +329,6 @@ public sealed class ServerEditOverlay : UserControl, ISafeAware, IDisposable
             return;
         }
         ApplyScannedText(decoded!);
-    }
-
-    private static string? DecodeQrFile(string path)
-    {
-        try
-        {
-            if (!File.Exists(path)) return null;
-            var options = new Android.Graphics.BitmapFactory.Options { InSampleSize = 2 };
-            using var bitmap = Android.Graphics.BitmapFactory.DecodeFile(path, options);
-            if (bitmap == null) return null;
-            var width = bitmap.Width;
-            var height = bitmap.Height;
-            if (width <= 0 || height <= 0) return null;
-            var pixels = new int[width * height];
-            bitmap.GetPixels(pixels, 0, width, 0, 0, width, height);
-            var luminance = new byte[width * height];
-            for (var i = 0; i < pixels.Length; i++)
-            {
-                var pixel = pixels[i];
-                var r = (pixel >> 16) & 0xFF;
-                var g = (pixel >> 8) & 0xFF;
-                var b = pixel & 0xFF;
-                luminance[i] = (byte)((r * 30 + g * 59 + b * 11) / 100);
-            }
-            var source = new PlanarYUVLuminanceSource(luminance, width, height, 0, 0, width, height, false);
-            var reader = new BarcodeReaderGeneric
-            {
-                Options = new DecodingOptions
-                {
-                    TryHarder = true,
-                    PossibleFormats = new List<BarcodeFormat> { BarcodeFormat.QR_CODE },
-                },
-            };
-            return reader.Decode(source)?.Text;
-        }
-        catch (Exception)
-        {
-            return null;
-        }
     }
 
     private void ApplyScannedText(string contents)

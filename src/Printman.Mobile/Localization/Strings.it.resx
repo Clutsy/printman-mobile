@@ -226,6 +226,8 @@ Salvare comunque il server? Puoi provarlo più tardi nelle Impostazioni.</value>
   <data name="saved_server" xml:space="preserve"><value>Server salvato.</value></data>
   <data name="qr_scan_error" xml:space="preserve"><value>Impossibile leggere il codice QR. Inserisci l'indirizzo manualmente.</value></data>
   <data name="camera_permission_needed" xml:space="preserve"><value>Serve il permesso fotocamera per scansionare il codice QR.</value></data>
+  <data name="qr_scanner_hint" xml:space="preserve"><value>Inquadra il codice QR di Printman</value></data>
+  <data name="qr_torch" xml:space="preserve"><value>Torcia</value></data>
   <data name="server_name_optional" xml:space="preserve"><value>Server</value></data>
   <data name="server_already_exists" xml:space="preserve"><value>Questo server è già salvato. Verrà aggiornato.</value></data>
   <data name="default_checkbox" xml:space="preserve"><value>Usa come server predefinito</value></data>

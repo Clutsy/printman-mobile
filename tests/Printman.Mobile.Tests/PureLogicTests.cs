@@ -264,3 +264,66 @@ public class PrintServiceMapperTests
         Assert.Null(PrintServiceMapper.MatchPaperName(null, "iso_a4_210x297mm", 0, 0));
     }
 }
+
+public class QrDecoderTests
+{
+    private const string Payload = "printman://pair?url=http%3A%2F%2F192.168.1.52%3A58030&pin=123456";
+
+    private static ZXing.Common.BitMatrix Encode()
+    {
+        var writer = new ZXing.BarcodeWriterGeneric
+        {
+            Format = ZXing.BarcodeFormat.QR_CODE,
+            Options = new ZXing.QrCode.QrCodeEncodingOptions { Width = 420, Height = 420, Margin = 4 },
+        };
+        return writer.Encode(Payload);
+    }
+
+    private static byte[] FrameWithQr(int width, int height)
+    {
+        var qr = Encode();
+        var luma = new byte[width * height];
+        Array.Fill(luma, (byte)235);
+        var left = (width - qr.Width) / 2;
+        var top = (height - qr.Height) / 2;
+        for (var y = 0; y < qr.Height; y++)
+        {
+            for (var x = 0; x < qr.Width; x++)
+            {
+                if (qr[x, y]) luma[(top + y) * width + left + x] = 20;
+            }
+        }
+        return luma;
+    }
+
+    [Fact]
+    public void DecodesQrInLandscapePreviewFrame()
+    {
+        const int width = 1280, height = 720;
+        Assert.Equal(Payload, QrDecoder.DecodeLuminance(FrameWithQr(width, height), width, height));
+    }
+
+    [Fact]
+    public void DecodesQrInRotatedPortraitFrame()
+    {
+        const int width = 1280, height = 720;
+        var landscape = FrameWithQr(width, height);
+        var portrait = new byte[width * height];
+        for (var y = 0; y < height; y++)
+        {
+            for (var x = 0; x < width; x++)
+            {
+                portrait[x * height + (height - 1 - y)] = landscape[y * width + x];
+            }
+        }
+        Assert.Equal(Payload, QrDecoder.DecodeLuminance(portrait, height, width));
+    }
+
+    [Fact]
+    public void IgnoresBlankFrame()
+    {
+        var luma = new byte[1280 * 720];
+        Array.Fill(luma, (byte)200);
+        Assert.Null(QrDecoder.DecodeLuminance(luma, 1280, 720));
+    }
+}

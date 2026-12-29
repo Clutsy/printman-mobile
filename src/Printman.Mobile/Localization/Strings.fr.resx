@@ -251,6 +251,8 @@ Enregistrer quand même le serveur ? Vous pourrez le tester plus tard dans Param
   <data name="saved_server" xml:space="preserve"><value>Serveur enregistré.</value></data>
   <data name="qr_scan_error" xml:space="preserve"><value>Impossible de lire le code QR. Saisissez l’adresse manuellement.</value></data>
   <data name="camera_permission_needed" xml:space="preserve"><value>L’autorisation de la caméra est nécessaire pour scanner le code QR.</value></data>
+  <data name="qr_scanner_hint" xml:space="preserve"><value>Visez le code QR Printman avec la caméra</value></data>
+  <data name="qr_torch" xml:space="preserve"><value>Torche</value></data>
   <data name="server_name_optional" xml:space="preserve"><value>Serveur</value></data>
   <data name="server_already_exists" xml:space="preserve"><value>Ce serveur est déjà enregistré. Il sera mis à jour.</value></data>
   <data name="default_checkbox" xml:space="preserve"><value>Utiliser comme serveur par défaut</value></data>

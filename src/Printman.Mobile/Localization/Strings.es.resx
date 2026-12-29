@@ -251,6 +251,8 @@
   <data name="saved_server" xml:space="preserve"><value>Servidor guardado.</value></data>
   <data name="qr_scan_error" xml:space="preserve"><value>No se pudo leer el código QR. Introduce la dirección manualmente.</value></data>
   <data name="camera_permission_needed" xml:space="preserve"><value>Se necesita permiso de cámara para escanear el código QR.</value></data>
+  <data name="qr_scanner_hint" xml:space="preserve"><value>Apunta la cámara al código QR de Printman</value></data>
+  <data name="qr_torch" xml:space="preserve"><value>Linterna</value></data>
   <data name="server_name_optional" xml:space="preserve"><value>Servidor</value></data>
   <data name="server_already_exists" xml:space="preserve"><value>Este servidor ya está guardado. Se actualizará.</value></data>
   <data name="default_checkbox" xml:space="preserve"><value>Usar como servidor predeterminado</value></data>

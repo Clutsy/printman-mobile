@@ -29,9 +29,11 @@ public class MainActivity : AvaloniaMainActivity
 {
     public const string ExtraOpenPrintServiceSettings = "open_print_service_settings";
     public const int RequestCodeQr = 4001;
+    public const int RequestCodeQrPermission = 4002;
 
     public static MainActivity? Current { get; private set; }
     public static Action<int, Result, Intent?>? ActivityResultHandler { get; set; }
+    public static Action<bool>? PermissionResultHandler { get; set; }
 
     protected override void OnCreate(Bundle? savedInstanceState)
     {
@@ -64,8 +66,20 @@ public class MainActivity : AvaloniaMainActivity
 
     protected override void OnDestroy()
     {
+        ActivityResultHandler = null;
+        PermissionResultHandler = null;
         if (ReferenceEquals(Current, this)) Current = null;
         base.OnDestroy();
+    }
+
+    public override void OnRequestPermissionsResult(int requestCode, string[] permissions, Permission[] grantResults)
+    {
+        base.OnRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == RequestCodeQrPermission)
+        {
+            var granted = grantResults.Length > 0 && grantResults[0] == Permission.Granted;
+            PermissionResultHandler?.Invoke(granted);
+        }
     }
 
     public override void OnBackPressed()

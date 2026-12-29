@@ -25,6 +25,7 @@ The screenshots below show the app in English.
 ## Features
 
 - Multiple Printman servers with URL, QR code, and PIN pairing.
+- In-app QR scanner with a live camera preview, continuous detection and a torch toggle.
 - Automatic discovery of nearby Printman servers and Printman Desktop instances on the
   same network, through the DNS-SD records that Printman advertises for its shared printers.
 - Pairing links (`printman://pair?...`) and QR payloads made by Printman Desktop or the server.
@@ -48,6 +49,7 @@ The screenshots below show the app in English.
 - Android 6.0 (API 23) or newer.
 - A reachable Printman server with the web API enabled.
 - The phone and the server on the same local network, or a reachable VPN/tunnel.
+- The camera permission is optional; the app asks for it only when you open the QR scanner.
 
 The server must be started with its web UI/API, for example `printman serve`.
 The app does not include the Printman server.
@@ -79,11 +81,10 @@ For development, `dotnet build src/Printman.Mobile/Printman.Mobile.csproj -c Deb
 skips linking and AOT and writes the Debug APK to
 `src/Printman.Mobile/bin/Debug/net10.0-android/com.eslamx7.printman.mobile-Signed.apk`.
 
-A prebuilt Release APK is kept at `src/Printman.Mobile/dist/PrintmanMobile-1.4.1.apk`
-when it is present locally. For 32-bit ARM phones such as the Galaxy Note 3, an
-`armeabi-v7a`-only build is kept at
-`src/Printman.Mobile/dist/PrintmanMobile-1.4.1-armeabi-v7a.apk`; build it with
-`-p:RuntimeIdentifiers=android-arm`. The `dist/` folder is ignored by Git.
+A prebuilt Release APK is kept at `src/Printman.Mobile/dist/PrintmanMobile-1.5.0.apk`
+when it is present locally. This one universal APK contains the `armeabi-v7a`,
+`arm64-v8a` and `x86_64` libraries, so the same file works on every supported phone.
+The `dist/` folder is ignored by Git.
 
 Release APKs are also attached to [GitHub Releases](https://github.com/Clutsy/printman-mobile/releases).
 
@@ -101,7 +102,7 @@ validation, page-mode helpers, and print-service mapping. They do not print to a
 `.github/workflows/android.yml` installs the .NET Android workload, runs the unit
 tests, builds the Release APK on every push and pull request, and uploads the APK as a
 workflow artifact. It can also be started manually with `workflow_dispatch`. Pushing a
-tag that starts with `v` (for example `v1.4.1`) creates a GitHub Release with
+tag that starts with `v` (for example `v1.5.0`) creates a GitHub Release with
 `PrintmanMobile-<version>.apk` attached.
 
 ## Credits
@@ -127,8 +128,8 @@ desktop theme dictionary (`Themes/AppTheme.axaml`, copied from
 instances from the mDNS records that Printman publishes for its shared printers, and
 opens `printman://pair` pairing links and QR payloads. The Android-specific parts
 (PrintService, share intents, PDF rendering, the HTML-to-PDF WebView with network
-blocked, Keystore encryption, camera capture and network service discovery for QR
-pairing) use the .NET for Android bindings. No Java or Kotlin sources are used.
+blocked, Keystore encryption, the in-app QR scanner and network service discovery for
+QR pairing) use the .NET for Android bindings. No Java or Kotlin sources are used.
 
 ## Security and privacy
 

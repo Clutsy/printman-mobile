@@ -251,6 +251,8 @@ Server trotzdem speichern? Du kannst ihn später in den Einstellungen testen.</v
   <data name="saved_server" xml:space="preserve"><value>Server gespeichert.</value></data>
   <data name="qr_scan_error" xml:space="preserve"><value>QR-Code konnte nicht gelesen werden. Gib die Adresse manuell ein.</value></data>
   <data name="camera_permission_needed" xml:space="preserve"><value>Für das Scannen des QR-Codes ist die Kameraberechtigung nötig.</value></data>
+  <data name="qr_scanner_hint" xml:space="preserve"><value>Richte die Kamera auf den Printman-QR-Code</value></data>
+  <data name="qr_torch" xml:space="preserve"><value>Taschenlampe</value></data>
   <data name="server_name_optional" xml:space="preserve"><value>Server</value></data>
   <data name="server_already_exists" xml:space="preserve"><value>Dieser Server ist bereits gespeichert. Er wird aktualisiert.</value></data>
   <data name="default_checkbox" xml:space="preserve"><value>Als Standardserver verwenden</value></data>
