@@ -1,30 +1,51 @@
-# .NET / Android build output
-src/Printman.Mobile/bin/
-src/Printman.Mobile/obj/
-src/Printman.Mobile/dist/
-tests/**/bin/
-tests/**/obj/
+## .NET Core / C# gitignore
+[Bb]in/
+[Oo]bj/
+[Pp]ublish/
+[Dd]ist/
 *.user
-*.apk
-*.aab
-*.ap_
-*.dex
-
-# IDE / OS
-.idea/
+*.userosscache
+*.sln.docstates
+.vs/
 .vscode/
-.DS_Store
-Thumbs.db
-Desktop.ini
-*.swp
-*~
+.idea/
 
-# Secrets
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Test output prints
+*.xps
+
+# Test results / coverage output
+TestResults/
+*.trx
+*.coverage
+coverage.xml
+coverage.cobertura.xml
+*.coveragexml
+*.pdf.tmp
+[Cc]ache/
+
+# Internal tooling
+.agents/*
+!.agents/skills/
+
+# Secrets & credentials
 .env
 .env.*
 *.pem
 *.key
-*.pfx
-*.snk
+*.certSigningRequest
 credentials.json
 secrets.json
+*.snk
+*.pfx
+
+# OS / editor
+.DS_Store
+*.swp
+*~
+.web-inspector/

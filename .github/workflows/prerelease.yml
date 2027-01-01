@@ -1,0 +1,477 @@
+name: Alpha Pre-release
+
+# Rolls every push to `alpha` into a single pre-release under the fixed tag `alpha-latest`.
+# The tag never starts with `v`, so `release.yml` (which matches `v*.*.*`) never touches it.
+on:
+  push:
+    branches:
+      - alpha
+  workflow_dispatch:
+
+concurrency:
+  group: prerelease-alpha
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      tag: ${{ steps.version.outputs.tag }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Determine alpha version
+        id: version
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --tags --force
+
+          latest_tag="$(git tag -l "v*.*.*" --sort=-v:refname | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | head -n 1 || true)"
+
+          if [ -z "$latest_tag" ]; then
+            base="1.0.0"
+            echo "No stable tag found. Starting from 1.0.0."
+          else
+            clean="${latest_tag#v}"
+            major="${clean%%.*}"
+            rest="${clean#*.}"
+            minor="${rest%%.*}"
+            base="${major}.$((minor + 1)).0"
+            echo "Latest stable tag ${latest_tag} -> base ${base}."
+          fi
+
+          version="${base}-alpha.${{ github.run_number }}"
+          tag="alpha-latest"
+
+          version_pattern='^[0-9]+\.[0-9]+\.[0-9]+-alpha\.[0-9]+$'
+          if [[ ! "$version" =~ $version_pattern ]]; then
+            echo "::error::Computed version '$version' does not match the alpha version pattern."
+            exit 1
+          fi
+
+          echo "Version: $version"
+          echo "Tag: $tag"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+  windows:
+    needs: prepare
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Restore dependencies
+        run: dotnet restore Printman.slnx
+
+      - name: Test with coverage
+        run: dotnet test --project tests/Printman.Tests/Printman.Tests.csproj --configuration Release --no-restore --coverage --coverage-output-format cobertura --coverage-settings coverage.runsettings
+
+      - name: Test Desktop UI
+        run: dotnet test --project tests/Printman.Desktop.Tests/Printman.Desktop.Tests.csproj --configuration Release --no-restore
+
+      - name: Enforce coverage ratchet
+        shell: pwsh
+        run: ./eng/check-coverage.ps1
+
+      - name: Publish Standalone x64 (Self-Contained Single File)
+        shell: pwsh
+        run: |
+          $ver = "${{ needs.prepare.outputs.version }}"
+          dotnet publish src/Printman/Printman.csproj -c Release -r win-x64 --self-contained true `
+            -p:PublishSingleFile=true `
+            -p:Version=$ver `
+            -o ./dist/standalone-x64
+          dotnet publish src/Printman.Desktop/Printman.Desktop.csproj -c Release -r win-x64 --self-contained true `
+            -p:PublishSingleFile=true `
+            -p:IncludeNativeLibrariesForSelfExtract=true `
+            -p:Version=$ver `
+            -o ./dist/standalone-x64-desktop
+
+          # Direct standalone executables
+          Copy-Item "./dist/standalone-x64/printman.exe" -Destination "./printman-v$ver-win-x64.exe"
+          Copy-Item "./dist/standalone-x64-desktop/printman-desktop.exe" -Destination "./printman-desktop-v$ver-win-x64.exe"
+
+          Copy-Item -Path "README.md", "LICENSE" -Destination "./dist/standalone-x64"
+          Compress-Archive -Path "./dist/standalone-x64/*" -DestinationPath "./printman-v$ver-win-x64.zip" -Force
+
+      - name: Publish Standalone ARM64 (Self-Contained Single File)
+        shell: pwsh
+        run: |
+          $ver = "${{ needs.prepare.outputs.version }}"
+          dotnet publish src/Printman/Printman.csproj -c Release -r win-arm64 --self-contained true `
+            -p:PublishSingleFile=true `
+            -p:Version=$ver `
+            -o ./dist/standalone-arm64
+          dotnet publish src/Printman.Desktop/Printman.Desktop.csproj -c Release -r win-arm64 --self-contained true `
+            -p:PublishSingleFile=true `
+            -p:IncludeNativeLibrariesForSelfExtract=true `
+            -p:Version=$ver `
+            -o ./dist/standalone-arm64-desktop
+
+          # Direct standalone executables
+          Copy-Item "./dist/standalone-arm64/printman.exe" -Destination "./printman-v$ver-win-arm64.exe"
+          Copy-Item "./dist/standalone-arm64-desktop/printman-desktop.exe" -Destination "./printman-desktop-v$ver-win-arm64.exe"
+
+          Copy-Item -Path "README.md", "LICENSE" -Destination "./dist/standalone-arm64"
+          Compress-Archive -Path "./dist/standalone-arm64/*" -DestinationPath "./printman-v$ver-win-arm64.zip" -Force
+
+      - name: Publish Portable (Framework-Dependent)
+        shell: pwsh
+        run: |
+          $ver = "${{ needs.prepare.outputs.version }}"
+          dotnet publish src/Printman/Printman.csproj -c Release -r win-x64 --self-contained false `
+            -p:Version=$ver `
+            -o ./dist/portable
+          dotnet publish src/Printman.Desktop/Printman.Desktop.csproj -c Release -r win-x64 --self-contained false `
+            -p:Version=$ver `
+            -o ./dist/portable
+
+          Copy-Item -Path "README.md", "LICENSE" -Destination "./dist/portable"
+          Compress-Archive -Path "./dist/portable/*" -DestinationPath "./printman-v$ver-win-x64-framework-dependent.zip" -Force
+
+      - name: Upload Windows assets
+        uses: actions/upload-artifact@v4
+        with:
+          name: assets-windows
+          if-no-files-found: error
+          retention-days: 7
+          path: |
+            ./printman-desktop-v${{ needs.prepare.outputs.version }}-win-x64.exe
+            ./printman-desktop-v${{ needs.prepare.outputs.version }}-win-arm64.exe
+            ./printman-v${{ needs.prepare.outputs.version }}-win-x64.exe
+            ./printman-v${{ needs.prepare.outputs.version }}-win-arm64.exe
+            ./printman-v${{ needs.prepare.outputs.version }}-win-x64.zip
+            ./printman-v${{ needs.prepare.outputs.version }}-win-arm64.zip
+            ./printman-v${{ needs.prepare.outputs.version }}-win-x64-framework-dependent.zip
+
+  # Linux / macOS builds mirror release.yml so an alpha asset is byte-for-byte the shape of a stable one.
+  # macOS archives are built on macOS so the SDK can ad-hoc sign the executable
+  # (Apple Silicon refuses to run unsigned binaries).
+  unix:
+    needs: prepare
+    strategy:
+      matrix:
+        include:
+          - os: ubuntu-latest
+            rids: linux-x64 linux-arm64 linux-arm
+            is_mac: false
+          - os: macos-latest
+            rids: osx-arm64 osx-x64
+            is_mac: true
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Publish and package
+        shell: bash
+        env:
+          VERSION: ${{ needs.prepare.outputs.version }}
+        run: |
+          set -euo pipefail
+          mkdir -p ./upload
+
+          for rid in ${{ matrix.rids }}; do
+            out="./dist/$rid"
+            dotnet publish src/Printman/Printman.csproj -c Release -r "$rid" --self-contained true \
+              -p:PublishSingleFile=true -p:Version="$VERSION" -o "$out"
+            rm -f "$out"/*.pdb
+            chmod +x "$out/printman"
+
+            # 1. Direct standalone CLI binary
+            cp "$out/printman" "./upload/printman-v$VERSION-$rid"
+
+            # 2. Build Printman.Desktop for desktop RIDs (skip 32-bit linux-arm)
+            if [ "$rid" != "linux-arm" ]; then
+              out_desktop="./dist/$rid-desktop"
+              if [ "${{ matrix.is_mac }}" = "true" ]; then
+                # Do NOT set IncludeNativeLibrariesForSelfExtract on macOS (causes CoreCLR failure)
+                dotnet publish src/Printman.Desktop/Printman.Desktop.csproj -c Release -r "$rid" --self-contained true \
+                  -p:PublishSingleFile=true -p:Version="$VERSION" -o "$out_desktop"
+                rm -f "$out_desktop"/*.pdb
+                chmod +x "$out_desktop/printman-desktop"
+
+                app_bundle="./dist/$rid-app/Printman.app"
+                mkdir -p "$app_bundle/Contents/MacOS" "$app_bundle/Contents/Resources"
+                cp -R "$out_desktop"/. "$app_bundle/Contents/MacOS/"
+                rm -f "$app_bundle/Contents/MacOS/"*.runtimeconfig.json
+                sed "s/<string>1.0.0<\/string>/<string>$VERSION<\/string>/g" \
+                  src/Printman.Desktop/Assets/Info.plist > "$app_bundle/Contents/Info.plist"
+                cp src/Printman.Desktop/Assets/app.icns "$app_bundle/Contents/Resources/app.icns"
+
+                # Sign nested native libraries first, then the main executable, then the .app bundle
+                find "$app_bundle/Contents/MacOS" -type f -name "*.dylib" -exec codesign --force --sign - {} \;
+                codesign --force --sign - "$app_bundle/Contents/MacOS/printman-desktop"
+                codesign --force --sign - "$app_bundle"
+
+                dmg_dir="./dmg_$rid"
+                mkdir -p "$dmg_dir"
+                cp -R "$app_bundle" "$dmg_dir/"
+                cp "$out/printman" README.md LICENSE "$dmg_dir/"
+                hdiutil create -volname "Printman" -srcfolder "$dmg_dir" -ov -format UDZO "./upload/printman-v$VERSION-$rid.dmg"
+                rm -rf "$dmg_dir"
+              else
+                dotnet publish src/Printman.Desktop/Printman.Desktop.csproj -c Release -r "$rid" --self-contained true \
+                  -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:Version="$VERSION" -o "$out_desktop"
+                rm -f "$out_desktop"/*.pdb
+                chmod +x "$out_desktop/printman-desktop"
+                cp "$out_desktop/printman-desktop" "./upload/printman-desktop-v$VERSION-$rid"
+              fi
+            fi
+
+            # 3. Lean CLI compressed archive
+            cp README.md LICENSE "$out/"
+            tar -czf "./upload/printman-v$VERSION-$rid.tar.gz" -C "$out" .
+          done
+
+          ls -l ./upload
+
+      - name: Upload assets
+        uses: actions/upload-artifact@v4
+        with:
+          name: assets-${{ matrix.os }}
+          if-no-files-found: error
+          retention-days: 7
+          path: ./upload/*
+
+  publish:
+    needs: [prepare, windows, unix]
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: ./release_assets
+          merge-multiple: true
+
+      - name: Verify assets
+        shell: bash
+        env:
+          VERSION: ${{ needs.prepare.outputs.version }}
+        run: |
+          set -euo pipefail
+          expected=(
+            "printman-desktop-v$VERSION-win-x64.exe"
+            "printman-desktop-v$VERSION-win-arm64.exe"
+            "printman-v$VERSION-win-x64.exe"
+            "printman-v$VERSION-win-arm64.exe"
+            "printman-v$VERSION-win-x64.zip"
+            "printman-v$VERSION-win-arm64.zip"
+            "printman-v$VERSION-win-x64-framework-dependent.zip"
+            "printman-v$VERSION-linux-x64"
+            "printman-desktop-v$VERSION-linux-x64"
+            "printman-v$VERSION-linux-x64.tar.gz"
+            "printman-v$VERSION-linux-arm64"
+            "printman-desktop-v$VERSION-linux-arm64"
+            "printman-v$VERSION-linux-arm64.tar.gz"
+            "printman-v$VERSION-linux-arm"
+            "printman-v$VERSION-linux-arm.tar.gz"
+            "printman-v$VERSION-osx-arm64"
+            "printman-v$VERSION-osx-arm64.dmg"
+            "printman-v$VERSION-osx-arm64.tar.gz"
+            "printman-v$VERSION-osx-x64"
+            "printman-v$VERSION-osx-x64.dmg"
+            "printman-v$VERSION-osx-x64.tar.gz"
+          )
+
+          missing=0
+          for f in "${expected[@]}"; do
+            if [ ! -f "./release_assets/$f" ]; then
+              echo "::error::Missing expected asset: $f"
+              missing=1
+            fi
+          done
+          if [ "$missing" -ne 0 ]; then
+            echo "::error::Release assets are incomplete; the release and tag are left untouched."
+            ls -l ./release_assets
+            exit 1
+          fi
+
+          count="$(find ./release_assets -maxdepth 1 -type f | wc -l)"
+          if [ "$count" -ne 21 ]; then
+            echo "::error::Expected 21 assets, found $count. Leaving the release and tag untouched."
+            ls -l ./release_assets
+            exit 1
+          fi
+          echo "All 21 assets are present."
+
+      - name: Generate checksums
+        working-directory: ./release_assets
+        run: |
+          set -euo pipefail
+          sha256sum printman-* > checksums.txt
+          cat checksums.txt
+
+      - name: Build release notes
+        shell: bash
+        env:
+          VERSION: ${{ needs.prepare.outputs.version }}
+        run: |
+          set -euo pipefail
+          short_sha="${GITHUB_SHA:0:7}"
+
+          if [ -f CHANGELOG.md ]; then
+            awk '
+              /^## \[Unreleased\]/ { capture = 1; next }
+              capture && /^## \[/ { exit }
+              capture { line[++n] = $0 }
+              END {
+                start = 1; finish = n
+                while (start <= finish && line[start] ~ /^[[:space:]]*$/) start++
+                while (finish >= start && line[finish] ~ /^[[:space:]]*$/) finish--
+                for (i = start; i <= finish; i++) print line[i]
+              }
+            ' CHANGELOG.md > ./unreleased_notes.md
+          else
+            : > ./unreleased_notes.md
+          fi
+
+          {
+            echo "## Printman Alpha ($VERSION)"
+            echo
+            echo "> **Rolling alpha pre-release.** Built from branch \`alpha\` at commit \`${short_sha}\`."
+            echo "> This tag moves on every alpha build. Stable releases live at"
+            echo "> https://github.com/${GITHUB_REPOSITORY}/releases/latest."
+            echo
+            echo "### What's Changed"
+            echo
+            if [ -s ./unreleased_notes.md ]; then
+              cat ./unreleased_notes.md
+            else
+              echo "Rolling alpha pre-release built from commit ${short_sha}."
+            fi
+            echo
+            echo "---"
+            echo
+            echo "### Assets"
+            echo
+            echo "Binary version: \`$VERSION\`. Asset names include this version so you can tell alpha builds apart."
+            echo
+            echo "#### Desktop App (Recommended)"
+            echo "- \`printman-desktop-v$VERSION-win-x64.exe\` (Standalone x64 Windows tray app)"
+            echo "- \`printman-desktop-v$VERSION-win-arm64.exe\` (Standalone ARM64 Windows tray app)"
+            echo "- \`printman-v$VERSION-osx-arm64.dmg\` (Apple Silicon macOS disk image: \`Printman.app\` + CLI)"
+            echo "- \`printman-v$VERSION-osx-x64.dmg\` (Intel macOS disk image: \`Printman.app\` + CLI)"
+            echo "- \`printman-desktop-v$VERSION-linux-x64\` (Standalone x86_64 Linux tray app)"
+            echo "- \`printman-desktop-v$VERSION-linux-arm64\` (Standalone ARM64 Linux tray app)"
+            echo
+            echo "#### CLI, Servers & Raspberry Pi"
+            echo "- Windows: \`printman-v$VERSION-win-x64\` / \`-arm64\` executables and \`.zip\` archives"
+            echo "- Linux: \`printman-v$VERSION-linux-x64\`, \`-linux-arm64\`, \`-linux-arm\` plus \`.tar.gz\` archives"
+            echo "- macOS: \`printman-v$VERSION-osx-arm64\` and \`-osx-x64\` plus \`.tar.gz\` archives"
+            echo
+            echo "#### Portable (Framework-Dependent)"
+            echo "- \`printman-v$VERSION-win-x64-framework-dependent.zip\` (CLI + Desktop, requires the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download))"
+            echo
+            echo "#### Verification"
+            echo "- \`checksums.txt\`: SHA-256 hashes of all assets."
+          } > ./release_notes.md
+
+          cat ./release_notes.md
+
+      - name: Publish prerelease
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ needs.prepare.outputs.version }}
+          TAG: ${{ needs.prepare.outputs.tag }}
+        run: |
+          set -euo pipefail
+
+          assets=(
+            "./release_assets/printman-desktop-v$VERSION-win-x64.exe#printman-desktop-v$VERSION-win-x64.exe (Desktop Tray App - Recommended)"
+            "./release_assets/printman-desktop-v$VERSION-win-arm64.exe#printman-desktop-v$VERSION-win-arm64.exe (ARM64 Desktop Tray App)"
+            "./release_assets/printman-v$VERSION-win-x64.exe#printman-v$VERSION-win-x64.exe (Standalone CLI Executable)"
+            "./release_assets/printman-v$VERSION-win-arm64.exe#printman-v$VERSION-win-arm64.exe (Standalone ARM64 CLI Executable)"
+            "./release_assets/printman-v$VERSION-win-x64.zip#printman-v$VERSION-win-x64.zip (CLI x64 ZIP)"
+            "./release_assets/printman-v$VERSION-win-arm64.zip#printman-v$VERSION-win-arm64.zip (CLI ARM64 ZIP)"
+            "./release_assets/printman-v$VERSION-win-x64-framework-dependent.zip#printman-v$VERSION-win-x64-framework-dependent.zip (Framework-Dependent CLI + Desktop)"
+            "./release_assets/printman-v$VERSION-linux-x64"
+            "./release_assets/printman-desktop-v$VERSION-linux-x64"
+            "./release_assets/printman-v$VERSION-linux-x64.tar.gz"
+            "./release_assets/printman-v$VERSION-linux-arm64"
+            "./release_assets/printman-desktop-v$VERSION-linux-arm64"
+            "./release_assets/printman-v$VERSION-linux-arm64.tar.gz"
+            "./release_assets/printman-v$VERSION-linux-arm"
+            "./release_assets/printman-v$VERSION-linux-arm.tar.gz"
+            "./release_assets/printman-v$VERSION-osx-arm64"
+            "./release_assets/printman-v$VERSION-osx-arm64.dmg"
+            "./release_assets/printman-v$VERSION-osx-arm64.tar.gz"
+            "./release_assets/printman-v$VERSION-osx-x64"
+            "./release_assets/printman-v$VERSION-osx-x64.dmg"
+            "./release_assets/printman-v$VERSION-osx-x64.tar.gz"
+            "./release_assets/checksums.txt"
+          )
+
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            echo "Release $TAG exists. Uploading new assets before pruning stale ones."
+            gh release upload "$TAG" "${assets[@]}" --clobber
+
+            keep_names=$'\n'
+            for f in ./release_assets/*; do
+              keep_names+="$(basename "$f")"$'\n'
+            done
+
+            while IFS= read -r name; do
+              if [ -n "$name" ] && [[ "$keep_names" != *$'\n'"$name"$'\n'* ]]; then
+                gh release delete-asset "$TAG" "$name" -y
+              fi
+            done < <(gh release view "$TAG" --json assets --jq '.assets[].name')
+
+            gh release edit "$TAG" \
+              --title "Printman Alpha ($VERSION)" \
+              --notes-file ./release_notes.md \
+              --prerelease \
+              --latest=false \
+              --draft=false \
+              --target "$GITHUB_SHA"
+          else
+            echo "Creating prerelease $TAG."
+            gh release create "$TAG" "${assets[@]}" \
+              --title "Printman Alpha ($VERSION)" \
+              --notes-file ./release_notes.md \
+              --prerelease \
+              --latest=false \
+              --draft=false \
+              --target "$GITHUB_SHA"
+          fi
+
+      - name: Move alpha-latest tag
+        shell: bash
+        env:
+          TAG: ${{ needs.prepare.outputs.tag }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -f "$TAG" "$GITHUB_SHA"
+          git push -f origin "refs/tags/$TAG"

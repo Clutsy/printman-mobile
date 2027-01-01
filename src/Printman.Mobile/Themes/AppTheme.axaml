@@ -8,8 +8,6 @@
         Light status badges: white text on a dark fill.    Dark status badges: dark text on a light fill.
         Light alerts: dark text on a pale tint.            Dark alerts: white text on a deep tint.
         QR colors stay black on white in both variants because scanners need a light quiet zone.
-
-        Shared verbatim with Printman Desktop: src/Printman.Desktop/Themes/AppTheme.axaml.
     -->
     <ResourceDictionary.ThemeDictionaries>
 
